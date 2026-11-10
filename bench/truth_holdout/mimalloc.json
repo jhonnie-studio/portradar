@@ -1,0 +1,24 @@
+{
+ "repo": "mimalloc",
+ "upstream": "microsoft/mimalloc",
+ "branch": "qnx-v3.1.5",
+ "merge_base": "dfa50c37d951128b1e77167dd9291081aa88eea4",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "include/mimalloc/prim.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -263,6 +263,7 @@"
+  },
+  {
+   "filename": "src/alloc-override.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -275,7 +275,11 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

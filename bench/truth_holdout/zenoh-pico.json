@@ -1,0 +1,38 @@
+{
+ "repo": "zenoh-pico",
+ "upstream": "eclipse-zenoh/zenoh-pico",
+ "branch": "qnx-1.5.0",
+ "merge_base": "5e4c6c22e80f868c49a03bc7755f8b9889078549",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 2,
+   "patch": "@@ -87,14 +87,18 @@\n@@ -175,6 +179,8 @@\n@@ -399,7 +405,7 @@"
+  },
+  {
+   "filename": "include/zenoh-pico/system/common/platform.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -25,7 +25,7 @@"
+  },
+  {
+   "filename": "src/system/unix/network.c",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 0,
+   "patch": "@@ -197,6 +197,15 @@\n@@ -249,6 +258,15 @@"
+  },
+  {
+   "filename": "src/system/unix/system.c",
+   "status": "modified",
+   "additions": 29,
+   "deletions": 0,
+   "patch": "@@ -32,6 +32,25 @@\n@@ -40,6 +59,8 @@\n@@ -53,6 +74,8 @@\n@@ -66,6 +89,8 @@\n@@ -81,6 +106,8 @@\n@@ -93,6 +120,8 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

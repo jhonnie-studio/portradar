@@ -1,0 +1,143 @@
+{
+ "repo": "mosquitto",
+ "upstream": "eclipse-mosquitto/mosquitto",
+ "branch": "qnx_v2.0.15",
+ "merge_base": "b0277869d9806f6fab8e1bc11c4a4987c9a79ded",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": "client/CMakeLists.txt",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 0,
+   "patch": "@@ -48,3 +48,9 @@"
+  },
+  {
+   "filename": "cmake/FindOpenSSL.cmake",
+   "status": "added",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,4 @@"
+  },
+  {
+   "filename": "src/CMakeLists.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -78,7 +78,7 @@"
+  },
+  {
+   "filename": "test/broker/02-subpub-qos2-receive-maximum-1.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -3,6 +3,7 @@\n@@ -43,7 +44,10 @@"
+  },
+  {
+   "filename": "test/broker/02-subpub-qos2-receive-maximum-2.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -3,6 +3,7 @@\n@@ -46,7 +47,10 @@"
+  },
+  {
+   "filename": "test/broker/06-bridge-clean-session-csF-lcsF.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,9 +1,13 @@"
+  },
+  {
+   "filename": "test/broker/06-bridge-clean-session-csF-lcsN.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,9 +1,13 @@"
+  },
+  {
+   "filename": "test/broker/06-bridge-clean-session-csF-lcsT.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,9 +1,13 @@"
+  },
+  {
+   "filename": "test/broker/06-bridge-clean-session-csT-lcsF.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,9 +1,13 @@"
+  },
+  {
+   "filename": "test/broker/06-bridge-clean-session-csT-lcsN.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,9 +1,13 @@"
+  },
+  {
+   "filename": "test/broker/06-bridge-clean-session-csT-lcsT.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,9 +1,13 @@"
+  },
+  {
+   "filename": "test/broker/08-ssl-bridge.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,5 +1,6 @@\n@@ -53,7 +54,10 @@"
+  },
+  {
+   "filename": "test/broker/c/Makefile.qnx",
+   "status": "added",
+   "additions": 47,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,47 @@"
+  },
+  {
+   "filename": "test/broker/test_qnx.py",
+   "status": "added",
+   "additions": 201,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,201 @@"
+  },
+  {
+   "filename": "test/client/test_qnx.sh",
+   "status": "added",
+   "additions": 46,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,46 @@"
+  },
+  {
+   "filename": "test/lib/c/Makefile.qnx",
+   "status": "added",
+   "additions": 78,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,78 @@"
+  },
+  {
+   "filename": "test/lib/cpp/Makefile.qnx",
+   "status": "added",
+   "additions": 96,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,96 @@"
+  },
+  {
+   "filename": "test/lib/test_qnx.py",
+   "status": "added",
+   "additions": 93,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,93 @@"
+  },
+  {
+   "filename": "test/ptest.py",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 3,
+   "patch": "@@ -4,6 +4,8 @@\n@@ -62,12 +64,12 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

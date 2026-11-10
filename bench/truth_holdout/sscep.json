@@ -1,0 +1,31 @@
+{
+ "repo": "sscep",
+ "upstream": "certnanny/sscep",
+ "branch": "qnx-v0.10.0",
+ "merge_base": "b3f9798d56d0f6474b491204ff426d80fd4010a7",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -57,9 +57,13 @@"
+  },
+  {
+   "filename": "src/net.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -271,7 +271,11 @@"
+  },
+  {
+   "filename": "src/sscep.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -22,6 +22,10 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

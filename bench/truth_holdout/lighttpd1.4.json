@@ -1,0 +1,556 @@
+{
+ "repo": "lighttpd1.4",
+ "upstream": "lighttpd/lighttpd1.4",
+ "branch": "qnx_1.4.73",
+ "merge_base": "a45bc54d182fe097981e365a09f90c47a8f68933",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": "AUTHORS",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -3,5 +3,5 @@"
+  },
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1,6 +1,6 @@"
+  },
+  {
+   "filename": "NEWS",
+   "status": "modified",
+   "additions": 138,
+   "deletions": 0,
+   "patch": "@@ -3,6 +3,144 @@"
+  },
+  {
+   "filename": "SConstruct",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -12,7 +12,7 @@"
+  },
+  {
+   "filename": "configure.ac",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -14,7 +14,7 @@"
+  },
+  {
+   "filename": "doc/scripts/create-mime.conf.pl",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 5,
+   "patch": "@@ -1,7 +1,7 @@\n@@ -168,7 +168,7 @@\n@@ -178,10 +178,10 @@\n@@ -217,7 +217,8 @@"
+  },
+  {
+   "filename": "meson.build",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1,7 +1,7 @@"
+  },
+  {
+   "filename": "packdist.sh",
+   "status": "modified",
+   "additions": 42,
+   "deletions": 50,
+   "patch": "@@ -70,78 +70,72 @@\n@@ -154,20 +148,20 @@\n@@ -225,19 +219,20 @@\n@@ -251,7 +246,7 @@\n@@ -283,10 +278,7 @@"
+  },
+  {
+   "filename": "scripts/ci-build.sh",
+   "status": "modified",
+   "additions": 59,
+   "deletions": 28,
+   "patch": "@@ -11,46 +11,37 @@\n@@ -62,24 +53,64 @@"
+  },
+  {
+   "filename": "src/CMakeLists.txt",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 4,
+   "patch": "@@ -528,13 +528,19 @@\n@@ -1005,6 +1011,7 @@"
+  },
+  {
+   "filename": "src/Makefile.am",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -506,6 +506,7 @@"
+  },
+  {
+   "filename": "src/SConscript",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 2,
+   "patch": "@@ -187,8 +187,6 @@"
+  },
+  {
+   "filename": "src/algo_splaytree.c",
+   "status": "modified",
+   "additions": 39,
+   "deletions": 36,
+   "patch": "@@ -52,26 +52,27 @@\n@@ -81,9 +82,9 @@\n@@ -106,22 +107,14 @@\n@@ -135,22 +128,32 @@"
+  },
+  {
+   "filename": "src/algo_splaytree.h",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 3,
+   "patch": "@@ -8,9 +8,25 @@\n@@ -20,8 +36,7 @@"
+  },
+  {
+   "filename": "src/algo_xxhash.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -5,7 +5,7 @@"
+  },
+  {
+   "filename": "src/algo_xxhash.h",
+   "status": "modified",
+   "additions": 2063,
+   "deletions": 941,
+   "patch": ""
+  },
+  {
+   "filename": "src/chunk.c",
+   "status": "modified",
+   "additions": 33,
+   "deletions": 14,
+   "patch": "@@ -69,6 +69,7 @@\n@@ -100,7 +101,6 @@\n@@ -669,16 +669,26 @@\n@@ -762,21 +772,23 @@\n@@ -805,7 +817,10 @@\n@@ -826,8 +841,9 @@\n@@ -893,6 +909,9 @@\n@@ -1390,7 +1409,7 @@\n@@ -1677,7 +1696,7 @@\n@@ -1687,7 +1706,7 @@\n@@ -1701,7 +1720,7 @@"
+  },
+  {
+   "filename": "src/chunk.h",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 3,
+   "patch": "@@ -49,7 +49,6 @@\n@@ -81,7 +80,10 @@\n@@ -162,7 +164,7 @@"
+  },
+  {
+   "filename": "src/configfile-glue.c",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 5,
+   "patch": "@@ -197,10 +197,6 @@\n@@ -218,10 +214,17 @@"
+  },
+  {
+   "filename": "src/configfile.c",
+   "status": "modified",
+   "additions": 214,
+   "deletions": 145,
+   "patch": "@@ -463,6 +463,10 @@\n@@ -550,7 +554,8 @@\n@@ -612,14 +617,15 @@\n@@ -936,9 +942,25 @@\n@@ -947,19 +969,95 @@\n@@ -1236,6 +1334,8 @@\n@@ -1270,6 +1370,9 @@\n@@ -2197,35 +2300,28 @@\n@@ -2437,18 +2533,7 @@\n@@ -2659,112 +2744,96 @@"
+  },
+  {
+   "filename": "src/connections.c",
+   "status": "modified",
+   "additions": 37,
+   "deletions": 78,
+   "patch": "@@ -35,6 +35,7 @@\n@@ -83,6 +84,7 @@\n@@ -91,11 +93,6 @@\n@@ -154,13 +151,8 @@\n@@ -227,10 +219,12 @@\n@@ -251,16 +245,6 @@\n@@ -269,7 +253,8 @@\n@@ -306,9 +291,6 @@\n@@ -324,7 +306,10 @@\n@@ -335,10 +320,6 @@\n@@ -348,19 +329,15 @@\n@@ -374,28 +351,28 @@\n@@ -466,6 +443,11 @@\n@@ -606,11 +588,6 @@\n@@ -627,6 +604,10 @@\n@@ -644,28 +625,11 @@\n@@ -698,8 +662,7 @@\n@@ -713,7 +676,7 @@\n@@ -724,17 +687,13 @@"
+  },
+  {
+   "filename": "src/fdevent.c",
+   "status": "modified",
+   "additions": 53,
+   "deletions": 1,
+   "patch": "@@ -677,6 +677,56 @@\n@@ -821,7 +871,9 @@"
+  },
+  {
+   "filename": "src/fdevent.h",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 1,
+   "patch": "@@ -1,3 +1,7 @@\n@@ -30,6 +34,16 @@\n@@ -115,6 +129,7 @@\n@@ -123,9 +138,9 @@"
+  },
+  {
+   "filename": "src/fdevent_win32.c",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 0,
+   "patch": "@@ -767,6 +767,18 @@"
+  },
+  {
+   "filename": "src/fdlog_maint.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 9,
+   "patch": "@@ -58,20 +58,12 @@"
+  },
+  {
+   "filename": "src/fs_win32.c",
+   "status": "modified",
+   "additions": 42,
+   "deletions": 1,
+   "patch": "@@ -57,11 +57,52 @@"
+  },
+  {
+   "filename": "src/fs_win32.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -65,6 +65,10 @@"
+  },
+  {
+   "filename": "src/gw_backend.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1667,7 +1667,7 @@"
+  },
+  {
+   "filename": "src/gw_backend.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -342,6 +342,7 @@"
+  },
+  {
+   "filename": "src/h2.c",
+   "status": "modified",
+   "additions": 329,
+   "deletions": 165,
+   "patch": "@@ -233,6 +233,7 @@\n@@ -434,6 +435,22 @@\n@@ -442,13 +459,31 @@\n@@ -471,6 +506,30 @@\n@@ -536,6 +595,27 @@\n@@ -791,7 +871,7 @@\n@@ -1391,6 +1471,11 @@\n@@ -1412,15 +1497,42 @@\n@@ -1441,11 +1553,11 @@\n@@ -1465,6 +1577,9 @@\n@@ -1494,19 +1609,22 @@\n@@ -1518,14 +1636,69 @@\n@@ -1540,7 +1713,6 @@\n@@ -1554,49 +1726,6 @@\n@@ -1606,23 +1735,26 @@\n@@ -1636,38 +1768,85 @@\n@@ -1702,32 +1881,10 @@\n@@ -1749,6 +1906,11 @@\n@@ -2720,9 +2882,11 @@\n@@ -2812,8 +2976,12 @@\n@@ -2847,6 +3015,7 @@\n@@ -3122,13 +3291,16 @@\n@@ -3194,21 +3366,20 @@\n@@ -3217,42 +3388,19 @@\n@@ -3267,19 +3415,20 @@\n@@ -3308,21 +3457,36 @@"
+  },
+  {
+   "filename": "src/h2.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 1,
+   "patch": "@@ -76,7 +76,7 @@\n@@ -88,6 +88,9 @@"
+  },
+  {
+   "filename": "src/http-header-glue.c",
+   "status": "modified",
+   "additions": 36,
+   "deletions": 11,
+   "patch": "@@ -236,6 +236,38 @@\n@@ -259,14 +291,9 @@\n@@ -277,8 +304,7 @@\n@@ -336,7 +362,6 @@"
+  },
+  {
+   "filename": "src/http_kv.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -67,9 +67,11 @@"
+  },
+  {
+   "filename": "src/http_range.c",
+   "status": "modified",
+   "additions": 36,
+   "deletions": 9,
+   "patch": "@@ -1,7 +1,7 @@\n@@ -17,7 +17,9 @@\n@@ -35,17 +37,18 @@\n@@ -130,21 +133,44 @@\n@@ -286,6 +312,7 @@"
+  },
+  {
+   "filename": "src/meson.build",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -381,7 +381,7 @@\n@@ -402,7 +402,7 @@\n@@ -700,6 +700,7 @@"
+  },
+  {
+   "filename": "src/mod_auth.c",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 10,
+   "patch": "@@ -97,7 +97,7 @@\n@@ -117,14 +117,15 @@\n@@ -141,7 +142,7 @@\n@@ -176,12 +177,9 @@\n@@ -273,6 +271,7 @@"
+  },
+  {
+   "filename": "src/mod_auth_api.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -49,6 +49,7 @@"
+  },
+  {
+   "filename": "src/mod_authn_ldap.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -693,7 +693,7 @@"
+  },
+  {
+   "filename": "src/mod_cgi.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -106,6 +106,7 @@\n@@ -485,8 +486,7 @@"
+  },
+  {
+   "filename": "src/mod_deflate.c",
+   "status": "modified",
+   "additions": 23,
+   "deletions": 13,
+   "patch": "@@ -239,6 +239,7 @@\n@@ -1517,16 +1518,24 @@\n@@ -1893,16 +1902,17 @@"
+  },
+  {
+   "filename": "src/mod_dirlisting.c",
+   "status": "modified",
+   "additions": 85,
+   "deletions": 26,
+   "patch": "@@ -19,6 +19,7 @@\n@@ -142,6 +143,7 @@\n@@ -633,8 +635,10 @@\n@@ -654,6 +658,25 @@\n@@ -1450,11 +1473,29 @@\n@@ -1510,10 +1551,25 @@\n@@ -1573,6 +1629,20 @@\n@@ -1627,6 +1697,8 @@\n@@ -1701,33 +1773,15 @@\n@@ -1763,10 +1817,15 @@"
+  },
+  {
+   "filename": "src/mod_evhost.c",
+   "status": "modified",
+   "additions": 15,
+   "deletions": 15,
+   "patch": "@@ -1,6 +1,7 @@\n@@ -180,7 +181,7 @@\n@@ -212,7 +213,7 @@\n@@ -273,7 +274,7 @@\n@@ -287,14 +288,10 @@\n@@ -325,14 +322,17 @@"
+  },
+  {
+   "filename": "src/mod_extforward.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -121,6 +121,8 @@\n@@ -130,6 +132,8 @@\n@@ -380,6 +384,7 @@"
+  },
+  {
+   "filename": "src/mod_magnet.c",
+   "status": "modified",
+   "additions": 35,
+   "deletions": 11,
+   "patch": "@@ -22,6 +22,12 @@\n@@ -348,6 +354,19 @@\n@@ -1567,6 +1586,18 @@\n@@ -2307,13 +2338,8 @@\n@@ -2447,10 +2473,7 @@\n@@ -3090,6 +3113,7 @@"
+  },
+  {
+   "filename": "src/mod_magnet_cache.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -12,6 +12,8 @@"
+  },
+  {
+   "filename": "src/mod_mbedtls.c",
+   "status": "modified",
+   "additions": 49,
+   "deletions": 2,
+   "patch": "@@ -62,11 +62,15 @@\n@@ -168,10 +172,12 @@\n@@ -407,6 +413,14 @@\n@@ -422,6 +436,7 @@\n@@ -438,8 +453,12 @@\n@@ -977,11 +996,18 @@\n@@ -1024,9 +1050,14 @@\n@@ -1437,7 +1468,12 @@\n@@ -1527,9 +1563,17 @@\n@@ -1993,6 +2037,9 @@\n@@ -2009,8 +2056,8 @@"
+  },
+  {
+   "filename": "src/mod_nss.c",
+   "status": "modified",
+   "additions": 49,
+   "deletions": 14,
+   "patch": "@@ -77,25 +77,36 @@\n@@ -104,6 +115,26 @@\n@@ -2940,10 +2971,14 @@"
+  },
+  {
+   "filename": "src/mod_openssl.c",
+   "status": "modified",
+   "additions": 29,
+   "deletions": 4,
+   "patch": "@@ -82,6 +82,7 @@\n@@ -670,7 +671,11 @@\n@@ -2000,6 +2005,10 @@\n@@ -2183,7 +2192,8 @@\n@@ -2246,6 +2256,7 @@\n@@ -2357,6 +2368,11 @@\n@@ -2988,11 +3004,12 @@\n@@ -3597,7 +3614,13 @@\n@@ -3659,7 +3682,9 @@"
+  },
+  {
+   "filename": "src/mod_setenv.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -30,6 +30,8 @@"
+  },
+  {
+   "filename": "src/mod_simple_vhost.c",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 12,
+   "patch": "@@ -2,12 +2,12 @@\n@@ -31,7 +31,7 @@\n@@ -133,15 +133,9 @@\n@@ -183,7 +177,11 @@"
+  },
+  {
+   "filename": "src/mod_skeleton.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -41,6 +41,7 @@"
+  },
+  {
+   "filename": "src/mod_ssi.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 13,
+   "patch": "@@ -68,13 +68,15 @@\n@@ -1132,7 +1134,6 @@\n@@ -1160,17 +1161,12 @@\n@@ -1606,12 +1602,7 @@"
+  },
+  {
+   "filename": "src/mod_vhostdb.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 8,
+   "patch": "@@ -74,7 +74,7 @@\n@@ -118,7 +118,7 @@\n@@ -344,12 +344,9 @@"
+  },
+  {
+   "filename": "src/mod_webdav.c",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 12,
+   "patch": "@@ -3743,7 +3743,8 @@\n@@ -6057,15 +6058,31 @@\n@@ -6103,8 +6120,7 @@"
+  },
+  {
+   "filename": "src/mod_wstunnel.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -822,7 +822,7 @@"
+  },
+  {
+   "filename": "src/network.c",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 0,
+   "patch": "@@ -540,6 +540,16 @@\n@@ -949,6 +959,7 @@"
+  },
+  {
+   "filename": "src/plugin.c",
+   "status": "modified",
+   "additions": 14,
+   "deletions": 8,
+   "patch": "@@ -131,13 +131,15 @@\n@@ -180,14 +182,16 @@\n@@ -206,14 +210,16 @@"
+  },
+  {
+   "filename": "src/rand.c",
+   "status": "modified",
+   "additions": 50,
+   "deletions": 0,
+   "patch": "@@ -41,9 +41,13 @@\n@@ -219,13 +223,15 @@\n@@ -334,6 +340,11 @@\n@@ -346,6 +357,7 @@\n@@ -382,13 +394,28 @@\n@@ -420,12 +447,19 @@\n@@ -466,10 +500,14 @@\n@@ -479,6 +517,7 @@\n@@ -516,12 +555,17 @@\n@@ -533,6 +577,7 @@\n@@ -549,12 +594,17 @@"
+  },
+  {
+   "filename": "src/reqpool.c",
+   "status": "modified",
+   "additions": 38,
+   "deletions": 18,
+   "patch": "@@ -42,23 +42,28 @@\n@@ -73,12 +78,17 @@\n@@ -281,6 +291,24 @@\n@@ -298,25 +326,17 @@"
+  },
+  {
+   "filename": "src/request.c",
+   "status": "modified",
+   "additions": 35,
+   "deletions": 18,
+   "patch": "@@ -445,6 +445,9 @@\n@@ -464,7 +467,8 @@\n@@ -476,6 +480,13 @@\n@@ -499,6 +510,7 @@\n@@ -529,6 +541,7 @@\n@@ -574,6 +587,8 @@\n@@ -673,7 +688,6 @@\n@@ -684,17 +698,14 @@\n@@ -796,15 +807,14 @@\n@@ -1192,8 +1202,11 @@\n@@ -1252,6 +1265,14 @@\n@@ -1355,12 +1376,6 @@\n@@ -1374,9 +1389,11 @@"
+  },
+  {
+   "filename": "src/request.h",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 0,
+   "patch": "@@ -43,6 +43,8 @@\n@@ -223,6 +225,22 @@"
+  },
+  {
+   "filename": "src/response.c",
+   "status": "modified",
+   "additions": 134,
+   "deletions": 101,
+   "patch": "@@ -20,12 +20,90 @@\n@@ -72,6 +150,12 @@\n@@ -80,65 +164,9 @@\n@@ -230,31 +258,38 @@\n@@ -299,7 +334,12 @@\n@@ -328,11 +368,6 @@\n@@ -361,17 +396,10 @@\n@@ -384,11 +412,12 @@\n@@ -405,9 +434,6 @@\n@@ -581,12 +607,17 @@\n@@ -605,9 +636,7 @@\n@@ -656,7 +685,7 @@\n@@ -744,7 +773,6 @@\n@@ -760,6 +788,11 @@"
+  },
+  {
+   "filename": "src/server.c",
+   "status": "modified",
+   "additions": 37,
+   "deletions": 0,
+   "patch": "@@ -1,3 +1,7 @@\n@@ -361,6 +365,15 @@\n@@ -913,11 +926,19 @@\n@@ -1397,6 +1418,7 @@\n@@ -1430,6 +1452,9 @@\n@@ -1868,6 +1893,18 @@"
+  },
+  {
+   "filename": "src/stat_cache.c",
+   "status": "modified",
+   "additions": 151,
+   "deletions": 164,
+   "patch": "@@ -51,15 +51,24 @@\n@@ -300,11 +309,10 @@\n@@ -630,8 +638,7 @@\n@@ -640,9 +647,8 @@\n@@ -670,12 +676,11 @@\n@@ -731,7 +736,7 @@\n@@ -756,7 +761,7 @@\n@@ -831,6 +836,12 @@\n@@ -841,8 +852,13 @@\n@@ -879,8 +895,7 @@\n@@ -1133,8 +1148,7 @@\n@@ -1211,12 +1225,8 @@\n@@ -1245,147 +1255,128 @@\n@@ -1504,12 +1495,8 @@"
+  },
+  {
+   "filename": "src/sys-crypto-md.h",
+   "status": "modified",
+   "additions": 125,
+   "deletions": 0,
+   "patch": "@@ -153,6 +153,102 @@\n@@ -321,6 +417,8 @@\n@@ -912,8 +1010,34 @@\n@@ -924,6 +1048,7 @@"
+  },
+  {
+   "filename": "src/t/test_common.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -9,6 +9,7 @@\n@@ -19,6 +20,7 @@"
+  },
+  {
+   "filename": "src/t/test_http_range.c",
+   "status": "added",
+   "additions": 92,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,92 @@"
+  },
+  {
+   "filename": "src/t/test_mod.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -3,6 +3,8 @@\n@@ -13,6 +15,8 @@"
+  },
+  {
+   "filename": "src/t/test_mod_alias.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -11,6 +11,9 @@"
+  },
+  {
+   "filename": "src/t/test_mod_indexfile.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -105,6 +105,9 @@"
+  },
+  {
+   "filename": "src/t/test_mod_ssi.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -169,6 +169,9 @@"
+  },
+  {
+   "filename": "src/t/test_mod_staticfile.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -403,6 +403,9 @@"
+  },
+  {
+   "filename": "src/t/test_mod_userdir.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -173,6 +173,9 @@"
+  },
+  {
+   "filename": "src/t/test_request.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -301,7 +301,7 @@"
+  },
+  {
+   "filename": "tests/LightyTest.pm",
+   "status": "modified",
+   "additions": 40,
+   "deletions": 71,
+   "patch": "@@ -5,40 +5,9 @@\n@@ -76,6 +45,11 @@\n@@ -220,51 +194,30 @@\n@@ -299,6 +252,22 @@"
+  },
+  {
+   "filename": "tests/lighttpd.htpasswd",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 3,
+   "patch": "@@ -1,6 +1,4 @@"
+  },
+  {
+   "filename": "tests/mod-fastcgi.t",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 3,
+   "patch": "@@ -1,4 +1,9 @@\n@@ -80,20 +85,21 @@"
+  },
+  {
+   "filename": "tests/request.t",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 36,
+   "patch": "@@ -1,4 +1,9 @@\n@@ -8,7 +13,7 @@\n@@ -1105,27 +1110,6 @@\n@@ -1162,20 +1146,6 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

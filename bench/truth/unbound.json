@@ -1,0 +1,80 @@
+{
+ "repo": "unbound",
+ "upstream": "NLnetLabs/unbound",
+ "branch": "qnx-release-1.24.1",
+ "merge_base": "a33f0638e1dacf2633cf2292078a674576bca852",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "compat/arc4random.c",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 0,
+   "patch": "@@ -38,6 +38,9 @@\n@@ -187,7 +190,11 @@"
+  },
+  {
+   "filename": "compat/getentropy_linux.c",
+   "status": "modified",
+   "additions": 20,
+   "deletions": 0,
+   "patch": "@@ -29,7 +29,9 @@\n@@ -42,7 +44,9 @@\n@@ -60,12 +64,14 @@\n@@ -94,8 +100,10 @@\n@@ -178,13 +186,17 @@\n@@ -214,7 +226,11 @@\n@@ -241,10 +257,12 @@\n@@ -265,6 +283,7 @@\n@@ -537,3 +556,4 @@"
+  },
+  {
+   "filename": "services/outside_network.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -48,6 +48,10 @@"
+  },
+  {
+   "filename": "testcode/replay.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -142,6 +142,10 @@"
+  },
+  {
+   "filename": "testcode/unitldns.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -207,7 +207,11 @@"
+  },
+  {
+   "filename": "testcode/unitmsgparse.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -498,7 +498,11 @@"
+  },
+  {
+   "filename": "testcode/unitverify.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 1,
+   "patch": "@@ -513,8 +513,11 @@"
+  },
+  {
+   "filename": "testcode/unitzonemd.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -50,7 +50,11 @@"
+  },
+  {
+   "filename": "util/data/msgreply.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -44,6 +44,10 @@"
+  },
+  {
+   "filename": "util/timehist.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -42,6 +42,10 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

@@ -1,0 +1,31 @@
+{
+ "repo": "libffi",
+ "upstream": "libffi/libffi",
+ "branch": "qnx-v3.8.0",
+ "merge_base": "12ffd1f9dc56fcea79d2f742f424301ae668d663",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "configure.ac",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -410,7 +410,8 @@"
+  },
+  {
+   "filename": "src/closures.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -135,10 +135,11 @@"
+  },
+  {
+   "filename": "src/tramp.c",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 12,
+   "patch": "@@ -35,7 +35,7 @@\n@@ -55,7 +55,7 @@\n@@ -199,7 +199,7 @@\n@@ -268,9 +268,9 @@\n@@ -293,11 +293,11 @@\n@@ -307,11 +307,11 @@\n@@ -327,7 +327,7 @@\n@@ -346,7 +346,7 @@\n@@ -383,7 +383,7 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

@@ -1,0 +1,73 @@
+{
+ "repo": "libusb",
+ "upstream": "libusb/libusb",
+ "branch": "qnx-1.0.23",
+ "merge_base": "e782eeb2514266f6738e242cdcb18e3ae1ed06fa",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": "Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -14,6 +14,10 @@"
+  },
+  {
+   "filename": "configure.ac",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 0,
+   "patch": "@@ -89,6 +89,12 @@\n@@ -170,6 +176,12 @@\n@@ -196,6 +208,7 @@"
+  },
+  {
+   "filename": "examples/dpfp_threaded.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -30,7 +30,9 @@"
+  },
+  {
+   "filename": "examples/sam3u_benchmark.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -29,7 +29,9 @@"
+  },
+  {
+   "filename": "libusb/Makefile.am",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 0,
+   "patch": "@@ -22,13 +22,15 @@\n@@ -85,6 +87,10 @@"
+  },
+  {
+   "filename": "libusb/core.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -21,7 +21,7 @@"
+  },
+  {
+   "filename": "libusb/libusbi.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -575,7 +575,7 @@"
+  },
+  {
+   "filename": "libusb/os/nto_qnx_usbfs.c",
+   "status": "added",
+   "additions": 2499,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,2499 @@"
+  },
+  {
+   "filename": "libusb/os/nto_qnx_usbfs.h",
+   "status": "added",
+   "additions": 98,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,98 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

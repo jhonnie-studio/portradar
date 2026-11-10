@@ -1,0 +1,2110 @@
+{
+ "repo": "neovim",
+ "upstream": "neovim/neovim",
+ "branch": "qnx-v0.11.4",
+ "merge_base": "a99c469e547fc59472d6d105c0fae323958297a1",
+ "ahead_by": 334,
+ "files": [
+  {
+   "filename": ".github/workflows/notes.md",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 2,
+   "patch": "@@ -75,5 +75,3 @@"
+  },
+  {
+   "filename": ".github/workflows/release.yml",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 15,
+   "patch": "@@ -132,7 +132,7 @@\n@@ -193,25 +193,13 @@"
+  },
+  {
+   "filename": "BUILD.md",
+   "status": "modified",
+   "additions": 23,
+   "deletions": 0,
+   "patch": "@@ -259,6 +259,29 @@"
+  },
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -141,7 +141,7 @@"
+  },
+  {
+   "filename": "CONTRIBUTING.md",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -273,7 +273,7 @@"
+  },
+  {
+   "filename": "INSTALL.md",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 4,
+   "patch": "@@ -66,11 +66,13 @@"
+  },
+  {
+   "filename": "cmake.config/CMakeLists.txt",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -117,6 +117,11 @@"
+  },
+  {
+   "filename": "cmake.deps/CMakeLists.txt",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 3,
+   "patch": "@@ -73,7 +73,7 @@\n@@ -96,10 +96,10 @@"
+  },
+  {
+   "filename": "cmake.deps/cmake/BuildWasmtime.cmake",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -7,5 +7,6 @@"
+  },
+  {
+   "filename": "cmake.deps/deps.txt",
+   "status": "modified",
+   "additions": 14,
+   "deletions": 14,
+   "patch": "@@ -34,20 +34,20 @@"
+  },
+  {
+   "filename": "runtime/autoload/provider/clipboard.vim",
+   "status": "modified",
+   "additions": 155,
+   "deletions": 85,
+   "patch": "@@ -5,11 +5,11 @@\n@@ -67,6 +67,113 @@\n@@ -78,9 +185,34 @@\n@@ -102,88 +234,29 @@\n@@ -195,13 +268,11 @@\n@@ -221,13 +292,12 @@\n@@ -284,4 +354,4 @@"
+  },
+  {
+   "filename": "runtime/autoload/provider/node.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -1,7 +1,7 @@\n@@ -152,7 +152,7 @@"
+  },
+  {
+   "filename": "runtime/autoload/provider/perl.vim",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -11,5 +11,5 @@"
+  },
+  {
+   "filename": "runtime/autoload/provider/python3.vim",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -11,5 +11,5 @@"
+  },
+  {
+   "filename": "runtime/autoload/provider/ruby.vim",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -11,6 +11,6 @@"
+  },
+  {
+   "filename": "runtime/autoload/tutor.vim",
+   "status": "modified",
+   "additions": 36,
+   "deletions": 48,
+   "patch": "@@ -77,49 +77,11 @@\n@@ -132,8 +94,6 @@\n@@ -167,15 +127,21 @@\n@@ -197,7 +163,7 @@\n@@ -220,15 +186,37 @@"
+  },
+  {
+   "filename": "runtime/doc/api.txt",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 9,
+   "patch": "@@ -1183,10 +1183,7 @@\n@@ -2777,8 +2774,11 @@\n@@ -3536,7 +3536,8 @@\n@@ -3773,8 +3774,8 @@"
+  },
+  {
+   "filename": "runtime/doc/dev_vimpatch.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -311,7 +311,7 @@"
+  },
+  {
+   "filename": "runtime/doc/develop.txt",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -441,6 +441,7 @@\n@@ -452,6 +453,7 @@"
+  },
+  {
+   "filename": "runtime/doc/diagnostic.txt",
+   "status": "modified",
+   "additions": 35,
+   "deletions": 2,
+   "patch": "@@ -69,6 +69,16 @@\n@@ -269,6 +279,26 @@\n@@ -574,8 +604,8 @@\n@@ -607,6 +637,9 @@"
+  },
+  {
+   "filename": "runtime/doc/editing.txt",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 4,
+   "patch": "@@ -714,11 +714,14 @@\n@@ -740,16 +743,22 @@\n@@ -759,13 +768,16 @@"
+  },
+  {
+   "filename": "runtime/doc/faq.txt",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 15,
+   "patch": "@@ -187,35 +187,28 @@"
+  },
+  {
+   "filename": "runtime/doc/health.txt",
+   "status": "modified",
+   "additions": 39,
+   "deletions": 30,
+   "patch": "@@ -9,18 +9,18 @@\n@@ -56,7 +56,6 @@\n@@ -65,52 +64,62 @@"
+  },
+  {
+   "filename": "runtime/doc/helphelp.txt",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 4,
+   "patch": "@@ -373,11 +373,17 @@"
+  },
+  {
+   "filename": "runtime/doc/insert.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1923,7 +1923,7 @@"
+  },
+  {
+   "filename": "runtime/doc/lsp.txt",
+   "status": "modified",
+   "additions": 364,
+   "deletions": 265,
+   "patch": "@@ -28,38 +28,42 @@\n@@ -76,6 +80,18 @@\n@@ -87,21 +103,11 @@\n@@ -129,7 +135,7 @@\n@@ -250,8 +256,14 @@\n@@ -263,6 +275,11 @@\n@@ -286,38 +303,33 @@\n@@ -552,28 +564,40 @@\n@@ -595,8 +619,9 @@\n@@ -642,8 +667,9 @@\n@@ -670,8 +696,9 @@\n@@ -694,28 +721,52 @@\n@@ -871,19 +922,36 @@\n@@ -993,6 +1061,18 @@\n@@ -1128,65 +1208,17 @@\n@@ -1203,9 +1235,41 @@\n@@ -1235,125 +1299,138 @@\n@@ -1539,7 +1616,8 @@\n@@ -2502,6 +2580,27 @@"
+  },
+  {
+   "filename": "runtime/doc/lua-guide.txt",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 4,
+   "patch": "@@ -93,10 +93,9 @@"
+  },
+  {
+   "filename": "runtime/doc/lua.txt",
+   "status": "modified",
+   "additions": 90,
+   "deletions": 108,
+   "patch": "@@ -171,7 +171,7 @@\n@@ -188,15 +188,19 @@\n@@ -214,56 +218,9 @@\n@@ -683,6 +640,12 @@\n@@ -1503,43 +1466,42 @@\n@@ -1816,7 +1778,9 @@\n@@ -2059,7 +2023,7 @@\n@@ -2152,7 +2116,7 @@\n@@ -2407,7 +2371,7 @@\n@@ -2707,7 +2671,7 @@\n@@ -2935,7 +2899,7 @@\n@@ -2977,11 +2941,13 @@\n@@ -2990,7 +2956,8 @@\n@@ -3015,16 +2982,17 @@\n@@ -3041,7 +3009,7 @@\n@@ -3124,19 +3092,20 @@\n@@ -3188,7 +3157,7 @@\n@@ -3199,6 +3168,10 @@\n@@ -3208,10 +3181,13 @@\n@@ -3774,19 +3750,25 @@"
+  },
+  {
+   "filename": "runtime/doc/luaref.txt",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -4150,7 +4150,7 @@\n@@ -4207,6 +4207,7 @@\n@@ -4221,7 +4222,7 @@"
+  },
+  {
+   "filename": "runtime/doc/mbyte.txt",
+   "status": "modified",
+   "additions": 21,
+   "deletions": 27,
+   "patch": "@@ -19,12 +19,7 @@\n@@ -54,14 +49,14 @@\n@@ -184,9 +179,9 @@\n@@ -609,25 +604,25 @@\n@@ -698,7 +693,7 @@\n@@ -730,7 +725,7 @@\n@@ -741,7 +736,6 @@"
+  },
+  {
+   "filename": "runtime/doc/news.txt",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 12,
+   "patch": "@@ -119,10 +119,6 @@\n@@ -136,12 +132,11 @@\n@@ -176,7 +171,11 @@\n@@ -189,6 +188,7 @@\n@@ -242,8 +242,7 @@\n@@ -283,12 +282,16 @@\n@@ -302,7 +305,10 @@\n@@ -312,7 +318,9 @@\n@@ -345,6 +353,13 @@\n@@ -439,6 +454,7 @@"
+  },
+  {
+   "filename": "runtime/doc/nvim.txt",
+   "status": "modified",
+   "additions": 32,
+   "deletions": 20,
+   "patch": "@@ -11,15 +11,43 @@\n@@ -72,21 +100,5 @@"
+  },
+  {
+   "filename": "runtime/doc/options.txt",
+   "status": "modified",
+   "additions": 21,
+   "deletions": 8,
+   "patch": "@@ -2357,10 +2357,18 @@\n@@ -5004,9 +5012,14 @@\n@@ -5946,8 +5959,7 @@\n@@ -7155,12 +7167,13 @@"
+  },
+  {
+   "filename": "runtime/doc/pi_tutor.txt",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 9,
+   "patch": "@@ -4,6 +4,8 @@\n@@ -39,12 +41,5 @@"
+  },
+  {
+   "filename": "runtime/doc/provider.txt",
+   "status": "modified",
+   "additions": 103,
+   "deletions": 96,
+   "patch": "@@ -11,7 +11,7 @@\n@@ -35,22 +35,19 @@\n@@ -65,20 +62,18 @@\n@@ -182,100 +177,112 @@\n@@ -292,7 +299,7 @@"
+  },
+  {
+   "filename": "runtime/doc/quickfix.txt",
+   "status": "modified",
+   "additions": 48,
+   "deletions": 12,
+   "patch": "@@ -91,28 +91,40 @@\n@@ -171,52 +183,76 @@"
+  },
+  {
+   "filename": "runtime/doc/starting.txt",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 5,
+   "patch": "@@ -1382,8 +1382,8 @@\n@@ -1437,12 +1437,17 @@"
+  },
+  {
+   "filename": "runtime/doc/tagsrch.txt",
+   "status": "modified",
+   "additions": 24,
+   "deletions": 6,
+   "patch": "@@ -274,27 +274,39 @@\n@@ -335,12 +347,18 @@"
+  },
+  {
+   "filename": "runtime/doc/treesitter.txt",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 2,
+   "patch": "@@ -120,7 +120,7 @@\n@@ -573,7 +573,10 @@"
+  },
+  {
+   "filename": "runtime/doc/usr_02.txt",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 21,
+   "patch": "@@ -25,9 +25,9 @@\n@@ -50,20 +50,6 @@\n@@ -580,7 +566,7 @@\n@@ -660,10 +646,13 @@"
+  },
+  {
+   "filename": "runtime/doc/various.txt",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 2,
+   "patch": "@@ -103,11 +103,11 @@\n@@ -611,6 +611,8 @@"
+  },
+  {
+   "filename": "runtime/doc/vim_diff.txt",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 3,
+   "patch": "@@ -134,7 +134,8 @@\n@@ -152,6 +153,7 @@\n@@ -383,6 +385,7 @@\n@@ -854,9 +857,8 @@\n@@ -874,6 +876,8 @@"
+  },
+  {
+   "filename": "runtime/doc/vimeval.txt",
+   "status": "renamed",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -1,10 +1,10 @@"
+  },
+  {
+   "filename": "runtime/doc/vimfn.txt",
+   "status": "renamed",
+   "additions": 47,
+   "deletions": 39,
+   "patch": "@@ -1,10 +1,10 @@\n@@ -110,7 +110,7 @@\n@@ -1047,7 +1047,7 @@\n@@ -1637,7 +1637,7 @@\n@@ -1654,7 +1654,7 @@\n@@ -2040,7 +2040,8 @@\n@@ -2563,7 +2564,7 @@\n@@ -2576,7 +2577,7 @@\n@@ -2594,7 +2595,7 @@\n@@ -2629,7 +2630,7 @@\n@@ -3244,7 +3245,7 @@\n@@ -4093,6 +4094,10 @@\n@@ -5706,7 +5711,7 @@\n@@ -5719,7 +5724,7 @@\n@@ -6090,7 +6095,7 @@\n@@ -6990,7 +6995,7 @@\n@@ -7124,7 +7129,7 @@\n@@ -7392,7 +7397,8 @@\n@@ -8937,7 +8943,7 @@\n@@ -10851,7 +10857,7 @@\n@@ -10956,7 +10962,7 @@\n@@ -10982,7 +10988,7 @@\n@@ -11972,14 +11978,13 @@\n@@ -12029,7 +12034,7 @@\n@@ -12146,18 +12151,21 @@"
+  },
+  {
+   "filename": "runtime/doc/windows.txt",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 15,
+   "patch": "@@ -69,8 +69,9 @@\n@@ -438,18 +439,17 @@\n@@ -1272,7 +1272,7 @@\n@@ -1284,13 +1284,20 @@\n@@ -1304,11 +1311,14 @@\n@@ -1322,11 +1332,14 @@"
+  },
+  {
+   "filename": "runtime/example_init.lua",
+   "status": "added",
+   "additions": 88,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,88 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/astro.vim",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 1,
+   "patch": "@@ -3,6 +3,7 @@\n@@ -52,13 +53,19 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/checkhealth.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1,5 +1,5 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/gpg.vim",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -1,7 +1,8 @@\n@@ -17,7 +18,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/lua.vim",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 2,
+   "patch": "@@ -5,7 +5,9 @@\n@@ -28,14 +30,15 @@\n@@ -78,4 +81,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/modconf.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -2,7 +2,7 @@\n@@ -19,7 +19,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/muttrc.vim",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -1,7 +1,8 @@\n@@ -20,7 +21,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/ps1.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -5,6 +5,7 @@\n@@ -51,7 +52,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/readline.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -3,6 +3,7 @@\n@@ -36,7 +37,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/sh.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -7,6 +7,7 @@\n@@ -53,7 +54,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/sshconfig.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -2,7 +2,7 @@\n@@ -17,7 +17,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/sudoers.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -2,7 +2,7 @@\n@@ -18,7 +18,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/tutor.vim",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 14,
+   "patch": "@@ -1,19 +1,18 @@\n@@ -39,7 +38,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/udevrules.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -2,7 +2,7 @@\n@@ -18,7 +18,7 @@"
+  },
+  {
+   "filename": "runtime/ftplugin/zsh.vim",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -5,6 +5,8 @@\n@@ -20,7 +22,7 @@"
+  },
+  {
+   "filename": "runtime/indent/typescript.vim",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 63,
+   "patch": "@@ -3,6 +3,7 @@\n@@ -18,10 +19,9 @@\n@@ -443,64 +443,3 @@"
+  },
+  {
+   "filename": "runtime/lua/editorconfig.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -245,7 +245,7 @@"
+  },
+  {
+   "filename": "runtime/lua/man.lua",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 1,
+   "patch": "@@ -8,6 +8,10 @@\n@@ -577,7 +581,10 @@\n@@ -803,6 +810,8 @@"
+  },
+  {
+   "filename": "runtime/lua/nvim/tutor.lua",
+   "status": "added",
+   "additions": 86,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,86 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_defaults.lua",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 3,
+   "patch": "@@ -191,7 +191,7 @@\n@@ -209,6 +209,10 @@\n@@ -622,10 +626,10 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_editor.lua",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 18,
+   "patch": "@@ -106,7 +106,7 @@\n@@ -399,45 +399,43 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_ftplugin/lua.lua",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 5,
+   "patch": "@@ -3,13 +3,15 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_inspector.lua",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -200,7 +200,9 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_meta/api.lua",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 9,
+   "patch": "@@ -369,8 +369,11 @@\n@@ -939,8 +942,8 @@\n@@ -1659,10 +1662,7 @@\n@@ -1840,7 +1840,8 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_meta/builtin_types.lua",
+   "status": "modified",
+   "additions": 17,
+   "deletions": 2,
+   "patch": "@@ -184,14 +184,14 @@\n@@ -297,3 +297,18 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_meta/options.lua",
+   "status": "modified",
+   "additions": 35,
+   "deletions": 19,
+   "patch": "@@ -655,8 +655,8 @@\n@@ -2015,10 +2015,21 @@\n@@ -3151,8 +3162,8 @@\n@@ -3491,8 +3502,8 @@\n@@ -5239,9 +5250,14 @@\n@@ -5627,8 +5643,8 @@\n@@ -6198,8 +6214,8 @@\n@@ -6343,8 +6359,7 @@\n@@ -7834,14 +7849,15 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_meta/vimfn.lua",
+   "status": "modified",
+   "additions": 48,
+   "deletions": 40,
+   "patch": "@@ -85,7 +85,7 @@\n@@ -907,7 +907,7 @@\n@@ -1244,7 +1244,7 @@\n@@ -1441,7 +1441,7 @@\n@@ -1455,7 +1455,7 @@\n@@ -1801,7 +1801,8 @@\n@@ -2282,7 +2283,7 @@\n@@ -2292,7 +2293,7 @@\n@@ -2307,7 +2308,7 @@\n@@ -2338,7 +2339,7 @@\n@@ -3284,7 +3285,7 @@\n@@ -3692,6 +3693,10 @@\n@@ -5170,7 +5175,7 @@\n@@ -5180,7 +5185,7 @@\n@@ -5479,7 +5484,7 @@\n@@ -5519,7 +5524,7 @@\n@@ -6352,7 +6357,7 @@\n@@ -6451,7 +6456,7 @@\n@@ -6717,7 +6722,8 @@\n@@ -8060,7 +8066,7 @@\n@@ -8139,7 +8145,7 @@\n@@ -9895,7 +9901,7 @@\n@@ -9991,7 +9997,7 @@\n@@ -10014,7 +10020,7 @@\n@@ -10878,14 +10884,13 @@\n@@ -10929,7 +10934,7 @@\n@@ -11037,18 +11042,21 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/_system.lua",
+   "status": "modified",
+   "additions": 14,
+   "deletions": 5,
+   "patch": "@@ -210,12 +210,15 @@\n@@ -245,7 +248,13 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/diagnostic.lua",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 1,
+   "patch": "@@ -241,6 +241,10 @@\n@@ -252,7 +256,7 @@\n@@ -1438,6 +1442,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/filetype.lua",
+   "status": "modified",
+   "additions": 21,
+   "deletions": 3,
+   "patch": "@@ -2427,8 +2427,26 @@\n@@ -2587,7 +2605,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/fs.lua",
+   "status": "modified",
+   "additions": 53,
+   "deletions": 31,
+   "patch": "@@ -6,7 +6,7 @@\n@@ -19,21 +19,21 @@\n@@ -55,7 +55,7 @@\n@@ -124,20 +124,31 @@\n@@ -234,16 +245,17 @@\n@@ -255,7 +267,7 @@\n@@ -374,7 +386,7 @@\n@@ -387,14 +399,21 @@\n@@ -414,16 +433,19 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/health.lua",
+   "status": "modified",
+   "additions": 105,
+   "deletions": 65,
+   "patch": "@@ -1,16 +1,16 @@\n@@ -46,7 +46,6 @@\n@@ -55,57 +54,69 @@\n@@ -275,7 +286,7 @@\n@@ -284,17 +295,19 @@\n@@ -341,6 +354,23 @@\n@@ -353,25 +383,29 @@\n@@ -383,7 +417,6 @@\n@@ -397,9 +430,9 @@\n@@ -420,10 +453,12 @@\n@@ -449,14 +484,19 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/health/health.lua",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 5,
+   "patch": "@@ -87,9 +87,9 @@\n@@ -318,9 +318,11 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/hl.lua",
+   "status": "modified",
+   "additions": 35,
+   "deletions": 25,
+   "patch": "@@ -17,9 +17,6 @@\n@@ -47,6 +44,10 @@\n@@ -108,38 +109,41 @@\n@@ -179,8 +183,14 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/iter.lua",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -957,6 +957,9 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp.lua",
+   "status": "modified",
+   "additions": 150,
+   "deletions": 40,
+   "patch": "@@ -147,7 +147,7 @@\n@@ -275,26 +275,47 @@\n@@ -362,6 +383,19 @@\n@@ -371,11 +405,16 @@\n@@ -385,12 +424,12 @@\n@@ -410,8 +449,9 @@\n@@ -420,8 +460,9 @@\n@@ -480,6 +521,17 @@\n@@ -502,20 +554,40 @@\n@@ -528,21 +600,44 @@\n@@ -564,7 +659,7 @@\n@@ -611,10 +706,23 @@\n@@ -1181,7 +1289,9 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/_folding_range.lua",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 4,
+   "patch": "@@ -3,6 +3,13 @@\n@@ -39,7 +46,7 @@\n@@ -49,9 +56,14 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/buf.lua",
+   "status": "modified",
+   "additions": 38,
+   "deletions": 23,
+   "patch": "@@ -71,7 +71,7 @@\n@@ -215,7 +215,13 @@\n@@ -303,6 +309,7 @@\n@@ -317,15 +324,19 @@\n@@ -341,26 +352,27 @@\n@@ -375,15 +387,19 @@\n@@ -427,7 +443,7 @@\n@@ -957,7 +973,7 @@\n@@ -981,7 +997,7 @@\n@@ -1198,8 +1214,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/client.lua",
+   "status": "modified",
+   "additions": 120,
+   "deletions": 112,
+   "patch": "@@ -30,133 +30,156 @@\n@@ -166,34 +189,25 @@\n@@ -203,26 +217,8 @@\n@@ -392,6 +388,7 @@\n@@ -458,7 +455,7 @@\n@@ -675,6 +672,12 @@\n@@ -685,11 +688,15 @@\n@@ -799,12 +806,13 @@\n@@ -930,7 +938,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/completion.lua",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 3,
+   "patch": "@@ -370,7 +370,7 @@\n@@ -506,14 +506,19 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/diagnostic.lua",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -93,12 +93,16 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/health.lua",
+   "status": "modified",
+   "additions": 26,
+   "deletions": 20,
+   "patch": "@@ -111,8 +111,8 @@\n@@ -187,26 +187,32 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/inlay_hint.lua",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -94,10 +94,10 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/log.lua",
+   "status": "modified",
+   "additions": 22,
+   "deletions": 1,
+   "patch": "@@ -1,4 +1,25 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/protocol.lua",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 2,
+   "patch": "@@ -162,14 +162,13 @@\n@@ -329,6 +328,7 @@\n@@ -340,6 +340,9 @@\n@@ -436,6 +439,9 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/lsp/util.lua",
+   "status": "modified",
+   "additions": 29,
+   "deletions": 25,
+   "patch": "@@ -24,6 +24,7 @@\n@@ -744,6 +745,10 @@\n@@ -860,7 +865,7 @@\n@@ -1138,10 +1143,8 @@\n@@ -1156,7 +1159,7 @@\n@@ -1166,30 +1169,23 @@\n@@ -1220,7 +1216,7 @@\n@@ -1348,26 +1344,34 @@\n@@ -1614,7 +1618,7 @@\n@@ -1801,7 +1805,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/provider/health.lua",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 8,
+   "patch": "@@ -107,9 +107,22 @@\n@@ -144,6 +157,8 @@\n@@ -247,6 +262,8 @@\n@@ -256,7 +273,7 @@\n@@ -547,7 +564,7 @@\n@@ -561,6 +578,8 @@\n@@ -595,7 +614,7 @@\n@@ -705,10 +724,9 @@\n@@ -734,7 +752,7 @@\n@@ -840,6 +858,8 @@\n@@ -860,7 +880,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/provider/python.lua",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -1,5 +1,5 @@\n@@ -83,6 +83,10 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/secure.lua",
+   "status": "modified",
+   "additions": 66,
+   "deletions": 21,
+   "patch": "@@ -21,6 +21,50 @@\n@@ -37,17 +81,22 @@\n@@ -62,26 +111,25 @@\n@@ -169,13 +217,10 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/shared.lua",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 11,
+   "patch": "@@ -95,7 +95,7 @@\n@@ -784,7 +784,7 @@\n@@ -793,7 +793,7 @@\n@@ -854,7 +854,7 @@\n@@ -866,18 +866,18 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/snippet.lua",
+   "status": "modified",
+   "additions": 25,
+   "deletions": 21,
+   "patch": "@@ -119,7 +119,7 @@\n@@ -170,7 +170,7 @@\n@@ -257,10 +257,21 @@\n@@ -278,17 +289,6 @@\n@@ -309,17 +309,21 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/_headings.lua",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 8,
+   "patch": "@@ -40,10 +40,6 @@\n@@ -53,7 +49,7 @@\n@@ -85,11 +81,13 @@\n@@ -105,7 +103,10 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/_meta/misc.lua",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 3,
+   "patch": "@@ -18,11 +18,14 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/_meta/tstree.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -26,6 +26,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/dev.lua",
+   "status": "modified",
+   "additions": 15,
+   "deletions": 7,
+   "patch": "@@ -1,5 +1,7 @@\n@@ -96,16 +98,20 @@\n@@ -445,6 +451,8 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/health.lua",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 5,
+   "patch": "@@ -23,23 +23,24 @@\n@@ -51,10 +52,15 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/highlighter.lua",
+   "status": "modified",
+   "additions": 114,
+   "deletions": 41,
+   "patch": "@@ -52,26 +52,30 @@\n@@ -131,6 +135,8 @@\n@@ -176,19 +182,23 @@\n@@ -211,19 +221,21 @@\n@@ -237,7 +249,7 @@\n@@ -306,14 +318,44 @@\n@@ -322,6 +364,12 @@\n@@ -361,7 +409,7 @@\n@@ -370,7 +418,9 @@\n@@ -380,6 +430,7 @@\n@@ -388,58 +439,62 @@\n@@ -459,20 +514,38 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/languagetree.lua",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 9,
+   "patch": "@@ -956,7 +956,9 @@\n@@ -1080,8 +1082,8 @@\n@@ -1268,12 +1270,13 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/treesitter/query.lua",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 4,
+   "patch": "@@ -979,8 +979,7 @@\n@@ -1079,8 +1078,7 @@"
+  },
+  {
+   "filename": "runtime/lua/vim/version.lua",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 5,
+   "patch": "@@ -238,8 +238,8 @@\n@@ -310,9 +310,7 @@"
+  },
+  {
+   "filename": "runtime/nvim.appdata.xml",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -26,6 +26,10 @@"
+  },
+  {
+   "filename": "runtime/plugin/man.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -8,7 +8,7 @@"
+  },
+  {
+   "filename": "runtime/plugin/tutor.vim",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 0,
+   "patch": "@@ -1,3 +1,9 @@"
+  },
+  {
+   "filename": "runtime/queries/vim/highlights.scm",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 0,
+   "patch": "@@ -127,6 +127,7 @@\n@@ -252,6 +253,9 @@\n@@ -313,6 +317,9 @@"
+  },
+  {
+   "filename": "runtime/syntax/checkhealth.vim",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 3,
+   "patch": "@@ -14,8 +14,8 @@"
+  },
+  {
+   "filename": "runtime/syntax/help.vim",
+   "status": "modified",
+   "additions": 25,
+   "deletions": 4,
+   "patch": "@@ -1,7 +1,7 @@\n@@ -12,15 +12,36 @@"
+  },
+  {
+   "filename": "runtime/syntax/qf.vim",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -19,7 +19,7 @@"
+  },
+  {
+   "filename": "runtime/syntax/tutor.lua",
+   "status": "added",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,3 @@"
+  },
+  {
+   "filename": "runtime/tutor/en/vim-01-beginner.tutor",
+   "status": "modified",
+   "additions": 53,
+   "deletions": 30,
+   "patch": "@@ -1,5 +1,7 @@\n@@ -302,7 +304,7 @@\n@@ -366,7 +368,7 @@\n@@ -376,10 +378,10 @@\n@@ -464,7 +466,7 @@\n@@ -905,42 +907,55 @@\n@@ -953,13 +968,21 @@"
+  },
+  {
+   "filename": "runtime/tutor/en/vim-01-beginner.tutor.json",
+   "status": "modified",
+   "additions": 36,
+   "deletions": 40,
+   "patch": "@@ -1,44 +1,40 @@"
+  },
+  {
+   "filename": "runtime/tutor/en/vim-02-beginner.tutor",
+   "status": "added",
+   "additions": 194,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,194 @@"
+  },
+  {
+   "filename": "runtime/tutor/en/vim-02-beginner.tutor.json",
+   "status": "added",
+   "additions": 10,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,10 @@"
+  },
+  {
+   "filename": "runtime/tutor/ja/vim-01-beginner.tutor",
+   "status": "modified",
+   "additions": 44,
+   "deletions": 32,
+   "patch": "@@ -31,7 +31,7 @@\n@@ -368,7 +368,7 @@\n@@ -378,10 +378,10 @@\n@@ -465,8 +465,8 @@\n@@ -875,7 +875,7 @@\n@@ -895,43 +895,54 @@\n@@ -943,11 +954,12 @@"
+  },
+  {
+   "filename": "runtime/tutor/ja/vim-01-beginner.tutor.json",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 11,
+   "patch": "@@ -11,18 +11,14 @@"
+  },
+  {
+   "filename": "runtime/tutor/tutor.tutor",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 9,
+   "patch": "@@ -17,15 +17,8 @@"
+  },
+  {
+   "filename": "runtime/tutor/tutor.tutor.json",
+   "status": "modified",
+   "additions": 31,
+   "deletions": 31,
+   "patch": "@@ -1,35 +1,35 @@"
+  },
+  {
+   "filename": "runtime/tutor/zh/vim-01-beginner.tutor",
+   "status": "added",
+   "additions": 967,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,967 @@"
+  },
+  {
+   "filename": "runtime/tutor/zh/vim-01-beginner.tutor.json",
+   "status": "added",
+   "additions": 43,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,43 @@"
+  },
+  {
+   "filename": "runtime/tutor/zh/vim-02-beginner.tutor",
+   "status": "added",
+   "additions": 189,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,189 @@"
+  },
+  {
+   "filename": "runtime/tutor/zh/vim-02-beginner.tutor.json",
+   "status": "added",
+   "additions": 10,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,10 @@"
+  },
+  {
+   "filename": "scripts/vim-patch.sh",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -293,6 +293,10 @@"
+  },
+  {
+   "filename": "src/cjson/lua_cjson.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -82,7 +82,7 @@"
+  },
+  {
+   "filename": "src/gen/gen_eval_files.lua",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 5,
+   "patch": "@@ -359,11 +359,11 @@\n@@ -949,17 +949,17 @@"
+  },
+  {
+   "filename": "src/gen/gen_help_html.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -92,7 +92,7 @@"
+  },
+  {
+   "filename": "src/gen/gen_keycodes.lua",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 25,
+   "patch": "@@ -38,43 +38,26 @@"
+  },
+  {
+   "filename": "src/nvim/CMakeLists.txt",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 2,
+   "patch": "@@ -145,7 +145,7 @@\n@@ -742,7 +742,11 @@\n@@ -975,7 +979,7 @@"
+  },
+  {
+   "filename": "src/nvim/api/autocmd.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -369,8 +369,8 @@"
+  },
+  {
+   "filename": "src/nvim/api/command.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -636,6 +636,7 @@\n@@ -647,6 +648,7 @@\n@@ -657,6 +659,7 @@\n@@ -1073,6 +1076,7 @@"
+  },
+  {
+   "filename": "src/nvim/api/deprecated.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -62,7 +62,7 @@"
+  },
+  {
+   "filename": "src/nvim/api/extmark.c",
+   "status": "modified",
+   "additions": 25,
+   "deletions": 10,
+   "patch": "@@ -241,8 +241,11 @@\n@@ -327,8 +330,6 @@\n@@ -341,17 +342,31 @@"
+  },
+  {
+   "filename": "src/nvim/api/ui.c",
+   "status": "modified",
+   "additions": 39,
+   "deletions": 12,
+   "patch": "@@ -45,6 +45,7 @@\n@@ -71,14 +72,33 @@\n@@ -176,6 +196,7 @@\n@@ -192,6 +213,11 @@\n@@ -231,12 +257,7 @@\n@@ -536,7 +557,7 @@\n@@ -578,7 +599,7 @@\n@@ -804,7 +825,7 @@\n@@ -877,11 +898,12 @@\n@@ -912,11 +934,16 @@"
+  },
+  {
+   "filename": "src/nvim/api/ui_events.in.h",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 1,
+   "patch": "@@ -173,5 +173,13 @@"
+  },
+  {
+   "filename": "src/nvim/api/vim.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 5,
+   "patch": "@@ -514,7 +514,7 @@\n@@ -989,10 +989,7 @@\n@@ -2360,6 +2357,8 @@"
+  },
+  {
+   "filename": "src/nvim/api/vimscript.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -72,6 +72,7 @@\n@@ -83,6 +84,7 @@\n@@ -92,6 +94,7 @@"
+  },
+  {
+   "filename": "src/nvim/api/win_config.c",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 5,
+   "patch": "@@ -202,7 +202,8 @@\n@@ -235,8 +236,9 @@\n@@ -408,8 +410,8 @@\n@@ -943,6 +945,7 @@"
+  },
+  {
+   "filename": "src/nvim/arglist.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -525,7 +525,7 @@"
+  },
+  {
+   "filename": "src/nvim/autocmd.c",
+   "status": "modified",
+   "additions": 15,
+   "deletions": 10,
+   "patch": "@@ -1050,9 +1050,10 @@\n@@ -1267,9 +1268,10 @@\n@@ -1359,9 +1361,11 @@\n@@ -1634,11 +1638,12 @@"
+  },
+  {
+   "filename": "src/nvim/buffer.c",
+   "status": "modified",
+   "additions": 36,
+   "deletions": 23,
+   "patch": "@@ -480,11 +480,6 @@\n@@ -684,10 +679,6 @@\n@@ -794,6 +785,11 @@\n@@ -940,7 +936,7 @@\n@@ -1260,21 +1256,25 @@\n@@ -1300,11 +1300,17 @@\n@@ -1772,6 +1778,10 @@\n@@ -1899,18 +1909,21 @@"
+  },
+  {
+   "filename": "src/nvim/buffer_defs.h",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 1,
+   "patch": "@@ -366,7 +366,7 @@\n@@ -718,6 +718,11 @@"
+  },
+  {
+   "filename": "src/nvim/bufwrite.c",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 8,
+   "patch": "@@ -740,23 +740,24 @@\n@@ -766,7 +767,7 @@"
+  },
+  {
+   "filename": "src/nvim/change.c",
+   "status": "modified",
+   "additions": 20,
+   "deletions": 28,
+   "patch": "@@ -186,6 +186,14 @@\n@@ -194,12 +202,7 @@\n@@ -208,8 +211,7 @@\n@@ -411,32 +413,14 @@\n@@ -457,7 +441,7 @@\n@@ -522,6 +506,14 @@"
+  },
+  {
+   "filename": "src/nvim/cmdexpand.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -378,6 +378,7 @@\n@@ -1886,6 +1887,7 @@\n@@ -2151,7 +2153,6 @@\n@@ -3242,7 +3243,7 @@"
+  },
+  {
+   "filename": "src/nvim/decoration.c",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 2,
+   "patch": "@@ -493,7 +493,7 @@\n@@ -513,6 +513,11 @@\n@@ -525,7 +530,7 @@"
+  },
+  {
+   "filename": "src/nvim/decoration_provider.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -118,6 +118,8 @@\n@@ -220,7 +222,6 @@"
+  },
+  {
+   "filename": "src/nvim/diff.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -87,10 +87,10 @@"
+  },
+  {
+   "filename": "src/nvim/drawline.c",
+   "status": "modified",
+   "additions": 19,
+   "deletions": 8,
+   "patch": "@@ -1151,7 +1151,8 @@\n@@ -1446,7 +1447,9 @@\n@@ -1489,12 +1492,14 @@\n@@ -1683,6 +1688,7 @@\n@@ -1898,6 +1904,7 @@\n@@ -1909,11 +1916,15 @@\n@@ -2219,7 +2230,8 @@\n@@ -2670,7 +2682,7 @@\n@@ -2788,7 +2800,6 @@"
+  },
+  {
+   "filename": "src/nvim/drawline.h",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 2,
+   "patch": "@@ -19,8 +19,6 @@"
+  },
+  {
+   "filename": "src/nvim/drawscreen.c",
+   "status": "modified",
+   "additions": 67,
+   "deletions": 59,
+   "patch": "@@ -135,6 +135,7 @@\n@@ -256,7 +257,7 @@\n@@ -267,12 +268,19 @@\n@@ -349,7 +357,7 @@\n@@ -365,8 +373,11 @@\n@@ -452,7 +463,7 @@\n@@ -491,7 +502,7 @@\n@@ -596,6 +607,11 @@\n@@ -693,6 +709,7 @@\n@@ -1700,6 +1717,17 @@\n@@ -1712,12 +1740,12 @@\n@@ -2036,6 +2064,9 @@\n@@ -2112,21 +2143,13 @@\n@@ -2178,20 +2201,10 @@\n@@ -2305,22 +2318,19 @@\n@@ -2340,17 +2350,15 @@"
+  },
+  {
+   "filename": "src/nvim/edit.c",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 1,
+   "patch": "@@ -381,6 +381,12 @@\n@@ -3244,7 +3250,7 @@"
+  },
+  {
+   "filename": "src/nvim/errors.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -188,6 +188,7 @@"
+  },
+  {
+   "filename": "src/nvim/eval.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 4,
+   "patch": "@@ -2552,7 +2552,6 @@\n@@ -2649,11 +2648,11 @@\n@@ -8530,7 +8529,7 @@"
+  },
+  {
+   "filename": "src/nvim/eval.lua",
+   "status": "modified",
+   "additions": 49,
+   "deletions": 43,
+   "patch": "@@ -153,7 +153,7 @@\n@@ -1235,7 +1235,7 @@\n@@ -1663,7 +1663,7 @@\n@@ -1898,7 +1898,7 @@\n@@ -1918,7 +1918,7 @@\n@@ -2342,7 +2342,8 @@\n@@ -2915,7 +2916,7 @@\n@@ -2931,7 +2932,7 @@\n@@ -2952,7 +2953,7 @@\n@@ -2993,7 +2994,7 @@\n@@ -3652,7 +3653,7 @@\n@@ -4126,7 +4127,7 @@\n@@ -4578,6 +4579,10 @@\n@@ -6374,7 +6379,7 @@\n@@ -6390,7 +6395,7 @@\n@@ -6762,7 +6767,7 @@\n@@ -6806,7 +6811,7 @@\n@@ -7748,7 +7753,7 @@\n@@ -7896,7 +7901,7 @@\n@@ -8166,7 +8171,8 @@\n@@ -9772,7 +9778,7 @@\n@@ -9867,7 +9873,7 @@\n@@ -11936,7 +11942,7 @@\n@@ -12043,7 +12049,7 @@\n@@ -12069,7 +12075,7 @@\n@@ -13182,16 +13188,14 @@\n@@ -13240,7 +13244,7 @@\n@@ -13374,19 +13378,21 @@"
+  },
+  {
+   "filename": "src/nvim/eval/funcs.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 6,
+   "patch": "@@ -4437,17 +4437,15 @@"
+  },
+  {
+   "filename": "src/nvim/eval/userfunc.c",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 12,
+   "patch": "@@ -2408,19 +2408,14 @@"
+  },
+  {
+   "filename": "src/nvim/event/proc.c",
+   "status": "modified",
+   "additions": 10,
+   "deletions": 5,
+   "patch": "@@ -5,6 +5,7 @@\n@@ -437,16 +438,20 @@"
+  },
+  {
+   "filename": "src/nvim/ex_cmds.c",
+   "status": "modified",
+   "additions": 32,
+   "deletions": 24,
+   "patch": "@@ -2064,6 +2064,29 @@\n@@ -2197,20 +2220,7 @@\n@@ -2260,14 +2270,16 @@\n@@ -2500,13 +2512,11 @@\n@@ -2716,6 +2726,9 @@\n@@ -3686,12 +3699,7 @@\n@@ -3788,7 +3796,6 @@\n@@ -3797,6 +3804,7 @@"
+  },
+  {
+   "filename": "src/nvim/ex_cmds2.c",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 0,
+   "patch": "@@ -888,6 +888,17 @@"
+  },
+  {
+   "filename": "src/nvim/ex_cmds_defs.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 3,
+   "patch": "@@ -31,9 +31,8 @@"
+  },
+  {
+   "filename": "src/nvim/ex_docmd.c",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 8,
+   "patch": "@@ -407,6 +407,7 @@\n@@ -577,7 +578,9 @@\n@@ -683,8 +686,7 @@\n@@ -3021,13 +3023,16 @@\n@@ -3060,6 +3065,9 @@\n@@ -5551,8 +5559,8 @@\n@@ -5569,7 +5577,7 @@"
+  },
+  {
+   "filename": "src/nvim/ex_getln.c",
+   "status": "modified",
+   "additions": 24,
+   "deletions": 1,
+   "patch": "@@ -608,6 +608,16 @@\n@@ -792,7 +802,6 @@\n@@ -1461,6 +1470,17 @@\n@@ -1484,6 +1504,9 @@"
+  },
+  {
+   "filename": "src/nvim/ex_session.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 3,
+   "patch": "@@ -323,7 +323,8 @@\n@@ -339,6 +340,7 @@\n@@ -835,7 +837,7 @@\n@@ -1053,7 +1055,7 @@"
+  },
+  {
+   "filename": "src/nvim/extmark.c",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 20,
+   "patch": "@@ -259,11 +259,9 @@\n@@ -281,29 +279,21 @@\n@@ -580,8 +570,9 @@"
+  },
+  {
+   "filename": "src/nvim/fold.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 3,
+   "patch": "@@ -3099,7 +3099,7 @@\n@@ -3121,9 +3121,10 @@\n@@ -3164,7 +3165,7 @@"
+  },
+  {
+   "filename": "src/nvim/getchar.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -1866,6 +1866,9 @@\n@@ -2197,7 +2200,6 @@"
+  },
+  {
+   "filename": "src/nvim/getchar.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -17,6 +17,8 @@"
+  },
+  {
+   "filename": "src/nvim/input.c",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 2,
+   "patch": "@@ -41,8 +41,6 @@"
+  },
+  {
+   "filename": "src/nvim/insexpand.c",
+   "status": "modified",
+   "additions": 26,
+   "deletions": 10,
+   "patch": "@@ -265,6 +265,9 @@\n@@ -1242,6 +1245,12 @@\n@@ -1290,7 +1299,7 @@\n@@ -1747,6 +1756,8 @@\n@@ -1767,7 +1778,7 @@\n@@ -2170,9 +2181,10 @@\n@@ -2255,10 +2267,6 @@\n@@ -2298,6 +2306,12 @@\n@@ -2446,8 +2460,8 @@\n@@ -3938,7 +3952,7 @@\n@@ -4849,6 +4863,8 @@"
+  },
+  {
+   "filename": "src/nvim/keycodes.c",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 8,
+   "patch": "@@ -326,10 +326,11 @@\n@@ -338,10 +339,7 @@\n@@ -593,7 +591,7 @@"
+  },
+  {
+   "filename": "src/nvim/linematch.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -345,10 +345,11 @@"
+  },
+  {
+   "filename": "src/nvim/lua/executor.c",
+   "status": "modified",
+   "additions": 26,
+   "deletions": 3,
+   "patch": "@@ -1493,7 +1493,7 @@\n@@ -1507,17 +1507,20 @@\n@@ -2249,6 +2252,26 @@"
+  },
+  {
+   "filename": "src/nvim/lua/executor.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -26,7 +26,7 @@"
+  },
+  {
+   "filename": "src/nvim/lua/stdlib.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -565,7 +565,7 @@"
+  },
+  {
+   "filename": "src/nvim/lua/treesitter.c",
+   "status": "modified",
+   "additions": 43,
+   "deletions": 25,
+   "patch": "@@ -49,7 +49,8 @@\n@@ -490,7 +491,7 @@\n@@ -765,29 +766,18 @@\n@@ -818,9 +808,12 @@\n@@ -841,7 +834,12 @@\n@@ -854,8 +852,23 @@\n@@ -902,22 +915,23 @@\n@@ -1304,8 +1318,12 @@"
+  },
+  {
+   "filename": "src/nvim/main.c",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 6,
+   "patch": "@@ -811,7 +811,7 @@\n@@ -958,7 +958,7 @@\n@@ -1646,9 +1646,8 @@\n@@ -2060,7 +2059,8 @@"
+  },
+  {
+   "filename": "src/nvim/mapping.c",
+   "status": "modified",
+   "additions": 59,
+   "deletions": 17,
+   "patch": "@@ -681,12 +681,7 @@\n@@ -799,11 +794,6 @@\n@@ -962,6 +952,7 @@\n@@ -1935,7 +1926,17 @@\n@@ -2637,16 +2638,47 @@\n@@ -2805,7 +2837,14 @@\n@@ -2855,7 +2894,10 @@"
+  },
+  {
+   "filename": "src/nvim/mark.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1796,7 +1796,7 @@"
+  },
+  {
+   "filename": "src/nvim/memline.c",
+   "status": "modified",
+   "additions": 80,
+   "deletions": 86,
+   "patch": "@@ -1402,7 +1402,10 @@\n@@ -1500,7 +1503,7 @@\n@@ -1515,75 +1518,74 @@\n@@ -2088,6 +2090,9 @@\n@@ -2573,6 +2578,9 @@\n@@ -3239,50 +3247,47 @@\n@@ -3456,8 +3461,11 @@\n@@ -3466,40 +3474,26 @@"
+  },
+  {
+   "filename": "src/nvim/menu.c",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 15,
+   "patch": "@@ -708,9 +708,12 @@\n@@ -726,13 +729,15 @@\n@@ -759,31 +764,29 @@"
+  },
+  {
+   "filename": "src/nvim/message.c",
+   "status": "modified",
+   "additions": 15,
+   "deletions": 6,
+   "patch": "@@ -29,6 +29,7 @@\n@@ -2011,6 +2012,11 @@\n@@ -3046,13 +3052,17 @@\n@@ -3355,8 +3365,8 @@\n@@ -3522,8 +3532,6 @@\n@@ -3580,6 +3588,8 @@\n@@ -3660,7 +3670,6 @@"
+  },
+  {
+   "filename": "src/nvim/mouse.c",
+   "status": "modified",
+   "additions": 23,
+   "deletions": 8,
+   "patch": "@@ -9,6 +9,7 @@\n@@ -502,15 +503,16 @@\n@@ -655,6 +657,7 @@\n@@ -671,7 +674,7 @@\n@@ -681,7 +684,11 @@\n@@ -827,7 +834,8 @@\n@@ -849,7 +857,7 @@\n@@ -1654,6 +1662,13 @@"
+  },
+  {
+   "filename": "src/nvim/move.c",
+   "status": "modified",
+   "additions": 59,
+   "deletions": 46,
+   "patch": "@@ -1331,61 +1331,68 @@\n@@ -2325,6 +2332,7 @@\n@@ -2415,11 +2423,16 @@"
+  },
+  {
+   "filename": "src/nvim/msgpack_rpc/channel.c",
+   "status": "modified",
+   "additions": 15,
+   "deletions": 6,
+   "patch": "@@ -247,8 +247,7 @@\n@@ -499,18 +498,22 @@\n@@ -599,6 +602,12 @@"
+  },
+  {
+   "filename": "src/nvim/msgpack_rpc/channel_defs.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -5,6 +5,7 @@\n@@ -38,6 +39,7 @@"
+  },
+  {
+   "filename": "src/nvim/ops.c",
+   "status": "modified",
+   "additions": 23,
+   "deletions": 15,
+   "patch": "@@ -966,16 +966,23 @@\n@@ -1322,7 +1329,7 @@\n@@ -1353,7 +1360,9 @@\n@@ -6606,10 +6615,17 @@\n@@ -6711,15 +6727,7 @@"
+  },
+  {
+   "filename": "src/nvim/option.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -1277,10 +1277,10 @@\n@@ -6278,7 +6278,8 @@"
+  },
+  {
+   "filename": "src/nvim/options.lua",
+   "status": "modified",
+   "additions": 25,
+   "deletions": 10,
+   "patch": "@@ -2668,10 +2668,18 @@\n@@ -4789,7 +4797,9 @@\n@@ -7019,9 +7029,14 @@\n@@ -8418,8 +8433,7 @@\n@@ -10190,16 +10204,17 @@"
+  },
+  {
+   "filename": "src/nvim/os/env.c",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 3,
+   "patch": "@@ -127,9 +127,6 @@"
+  },
+  {
+   "filename": "src/nvim/os/os_win_console.c",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 13,
+   "patch": "@@ -29,6 +29,11 @@\n@@ -53,20 +58,17 @@\n@@ -78,9 +80,6 @@\n@@ -90,7 +89,8 @@"
+  },
+  {
+   "filename": "src/nvim/os/pty_proc_unix.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -21,6 +21,8 @@"
+  },
+  {
+   "filename": "src/nvim/os/shell.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 4,
+   "patch": "@@ -856,7 +856,7 @@\n@@ -1211,7 +1211,6 @@\n@@ -1220,11 +1219,11 @@"
+  },
+  {
+   "filename": "src/nvim/os/signal.c",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 1,
+   "patch": "@@ -22,6 +22,11 @@\n@@ -195,12 +200,15 @@"
+  },
+  {
+   "filename": "src/nvim/po/af.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3575,12 +3575,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/ca.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 4,
+   "patch": "@@ -3976,10 +3976,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/cs.cp1250.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -4036,12 +4036,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/cs.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -4036,12 +4036,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/da.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3636,12 +3636,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/de.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3399,12 +3399,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/en_GB.po",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 3,
+   "patch": "@@ -3817,9 +3817,7 @@"
+  },
+  {
+   "filename": "src/nvim/po/eo.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3504,12 +3504,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/es.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -4035,12 +4035,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/fi.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3633,12 +3633,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/fr.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3213,12 +3213,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/ga.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3667,12 +3667,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/it.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -4001,12 +4001,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/ja.euc-jp.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3438,12 +3438,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/ja.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -5061,12 +5061,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/ko.UTF-8.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3916,12 +3916,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/nb.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3937,12 +3937,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/nl.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3943,12 +3943,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/no.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3937,12 +3937,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/pl.UTF-8.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3909,12 +3909,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/pt_BR.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -584,12 +584,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/ru.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3946,12 +3946,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/sk.cp1250.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3934,12 +3934,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/sr.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -4021,12 +4021,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/sv.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -6135,12 +6135,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/tr.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3917,12 +3917,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/uk.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -5078,12 +5078,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/vi.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3004,12 +3004,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/zh_CN.UTF-8.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -4741,12 +4741,8 @@"
+  },
+  {
+   "filename": "src/nvim/po/zh_TW.UTF-8.po",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 6,
+   "patch": "@@ -3977,12 +3977,8 @@"
+  },
+  {
+   "filename": "src/nvim/popupmenu.c",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 13,
+   "patch": "@@ -139,10 +139,10 @@\n@@ -154,7 +154,7 @@\n@@ -244,7 +244,7 @@\n@@ -268,7 +268,7 @@\n@@ -404,7 +404,7 @@\n@@ -418,15 +418,15 @@\n@@ -686,13 +686,13 @@"
+  },
+  {
+   "filename": "src/nvim/quickfix.c",
+   "status": "modified",
+   "additions": 22,
+   "deletions": 11,
+   "patch": "@@ -5789,7 +5789,9 @@\n@@ -5813,11 +5815,11 @@\n@@ -5835,7 +5837,7 @@\n@@ -5852,14 +5854,23 @@"
+  },
+  {
+   "filename": "src/nvim/regexp.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 2,
+   "patch": "@@ -1582,6 +1582,7 @@\n@@ -1619,7 +1620,8 @@\n@@ -1727,7 +1729,8 @@"
+  },
+  {
+   "filename": "src/nvim/search.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 8,
+   "patch": "@@ -1213,13 +1213,10 @@\n@@ -2722,12 +2719,9 @@"
+  },
+  {
+   "filename": "src/nvim/state.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 3,
+   "patch": "@@ -184,12 +184,12 @@"
+  },
+  {
+   "filename": "src/nvim/state_defs.h",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 1,
+   "patch": "@@ -41,5 +41,4 @@"
+  },
+  {
+   "filename": "src/nvim/strings.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1027,7 +1027,7 @@"
+  },
+  {
+   "filename": "src/nvim/terminal.c",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 15,
+   "patch": "@@ -283,31 +283,22 @@"
+  },
+  {
+   "filename": "src/nvim/tui/input.c",
+   "status": "modified",
+   "additions": 27,
+   "deletions": 17,
+   "patch": "@@ -21,6 +21,7 @@\n@@ -144,8 +145,8 @@\n@@ -248,6 +249,20 @@\n@@ -256,10 +271,10 @@\n@@ -444,7 +459,7 @@\n@@ -642,24 +657,19 @@"
+  },
+  {
+   "filename": "src/nvim/tui/input.h",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 2,
+   "patch": "@@ -17,15 +17,18 @@"
+  },
+  {
+   "filename": "src/nvim/tui/termkey/driver-csi.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -507,7 +507,7 @@"
+  },
+  {
+   "filename": "src/nvim/tui/termkey/termkey.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -719,7 +719,7 @@\n@@ -750,7 +750,7 @@"
+  },
+  {
+   "filename": "src/nvim/tui/termkey/termkey_defs.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -151,6 +151,7 @@"
+  },
+  {
+   "filename": "src/nvim/tui/tui.c",
+   "status": "modified",
+   "additions": 126,
+   "deletions": 49,
+   "patch": "@@ -18,6 +18,7 @@\n@@ -46,6 +47,10 @@\n@@ -100,14 +105,23 @@\n@@ -141,7 +155,6 @@\n@@ -164,7 +177,6 @@\n@@ -242,15 +254,25 @@\n@@ -287,7 +309,8 @@\n@@ -353,6 +376,10 @@\n@@ -372,6 +399,7 @@\n@@ -381,10 +409,12 @@\n@@ -505,12 +535,14 @@\n@@ -523,24 +555,17 @@\n@@ -549,6 +574,31 @@\n@@ -583,37 +633,49 @@\n@@ -644,7 +706,7 @@\n@@ -1572,25 +1634,34 @@\n@@ -1615,12 +1686,16 @@\n@@ -2464,7 +2539,9 @@"
+  },
+  {
+   "filename": "src/nvim/ui.c",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 2,
+   "patch": "@@ -536,7 +536,21 @@\n@@ -590,8 +604,8 @@"
+  },
+  {
+   "filename": "src/nvim/ui_client.c",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 0,
+   "patch": "@@ -186,6 +186,7 @@\n@@ -283,6 +284,16 @@"
+  },
+  {
+   "filename": "src/nvim/ui_client.h",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 4,
+   "patch": "@@ -17,11 +17,12 @@"
+  },
+  {
+   "filename": "src/nvim/ui_defs.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -72,6 +72,7 @@"
+  },
+  {
+   "filename": "src/nvim/vterm/vterm_internal_defs.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -15,7 +15,7 @@"
+  },
+  {
+   "filename": "src/nvim/window.c",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 15,
+   "patch": "@@ -196,6 +196,10 @@\n@@ -343,12 +347,23 @@\n@@ -513,7 +528,7 @@\n@@ -2726,15 +2741,7 @@\n@@ -3505,10 +3512,6 @@\n@@ -6634,7 +6637,7 @@"
+  },
+  {
+   "filename": "src/nvim/winfloat.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 3,
+   "patch": "@@ -367,13 +367,15 @@"
+  },
+  {
+   "filename": "test/functional/api/command_spec.lua",
+   "status": "modified",
+   "additions": 30,
+   "deletions": 0,
+   "patch": "@@ -227,6 +227,7 @@\n@@ -267,6 +268,7 @@\n@@ -307,6 +309,7 @@\n@@ -347,6 +350,7 @@\n@@ -387,6 +391,7 @@\n@@ -427,6 +432,7 @@\n@@ -479,6 +485,7 @@\n@@ -520,6 +527,7 @@\n@@ -572,6 +580,7 @@\n@@ -612,6 +621,7 @@\n@@ -681,6 +691,19 @@\n@@ -759,6 +782,13 @@"
+  },
+  {
+   "filename": "test/functional/api/extmark_spec.lua",
+   "status": "modified",
+   "additions": 19,
+   "deletions": 11,
+   "patch": "@@ -331,30 +331,30 @@\n@@ -363,7 +363,7 @@\n@@ -372,7 +372,7 @@\n@@ -428,6 +428,14 @@\n@@ -973,7 +981,7 @@\n@@ -984,7 +992,7 @@"
+  },
+  {
+   "filename": "test/functional/api/keymap_spec.lua",
+   "status": "modified",
+   "additions": 41,
+   "deletions": 15,
+   "patch": "@@ -316,7 +316,11 @@\n@@ -339,16 +343,6 @@\n@@ -357,19 +351,19 @@\n@@ -803,11 +797,23 @@\n@@ -1453,4 +1459,24 @@"
+  },
+  {
+   "filename": "test/functional/api/vim_spec.lua",
+   "status": "modified",
+   "additions": 50,
+   "deletions": 0,
+   "patch": "@@ -385,6 +385,9 @@\n@@ -1586,6 +1589,17 @@\n@@ -2170,6 +2184,11 @@\n@@ -4882,6 +4901,9 @@\n@@ -5511,4 +5533,32 @@"
+  },
+  {
+   "filename": "test/functional/api/window_spec.lua",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 2,
+   "patch": "@@ -745,6 +745,32 @@\n@@ -1769,10 +1795,10 @@"
+  },
+  {
+   "filename": "test/functional/autocmd/cursormoved_spec.lua",
+   "status": "modified",
+   "additions": 25,
+   "deletions": 1,
+   "patch": "@@ -7,6 +7,7 @@\n@@ -49,11 +50,34 @@"
+  },
+  {
+   "filename": "test/functional/core/startup_spec.lua",
+   "status": "modified",
+   "additions": 103,
+   "deletions": 29,
+   "patch": "@@ -761,7 +761,8 @@\n@@ -774,6 +775,81 @@\n@@ -788,20 +864,12 @@\n@@ -1108,6 +1176,7 @@\n@@ -1118,6 +1187,7 @@\n@@ -1181,6 +1251,12 @@\n@@ -1441,20 +1517,18 @@"
+  },
+  {
+   "filename": "test/functional/editor/completion_spec.lua",
+   "status": "modified",
+   "additions": 22,
+   "deletions": 0,
+   "patch": "@@ -1351,4 +1351,26 @@"
+  },
+  {
+   "filename": "test/functional/editor/defaults_spec.lua",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 3,
+   "patch": "@@ -19,12 +19,11 @@"
+  },
+  {
+   "filename": "test/functional/editor/ftplugin_spec.lua",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 4,
+   "patch": "@@ -10,18 +10,18 @@\n@@ -59,7 +59,12 @@\n@@ -94,4 +99,11 @@"
+  },
+  {
+   "filename": "test/functional/ex_cmds/drop_spec.lua",
+   "status": "modified",
+   "additions": 21,
+   "deletions": 0,
+   "patch": "@@ -75,4 +75,25 @@"
+  },
+  {
+   "filename": "test/functional/ex_cmds/menu_spec.lua",
+   "status": "modified",
+   "additions": 70,
+   "deletions": 16,
+   "patch": "@@ -59,26 +59,80 @@"
+  },
+  {
+   "filename": "test/functional/ex_cmds/print_commands_spec.lua",
+   "status": "modified",
+   "additions": 19,
+   "deletions": 0,
+   "patch": "@@ -1,7 +1,9 @@\n@@ -11,3 +13,20 @@"
+  },
+  {
+   "filename": "test/functional/ex_cmds/swapfile_preserve_recover_spec.lua",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 21,
+   "patch": "@@ -185,6 +185,8 @@\n@@ -321,11 +323,6 @@\n@@ -334,13 +331,18 @@\n@@ -353,16 +355,16 @@\n@@ -372,11 +374,6 @@\n@@ -436,8 +433,8 @@\n@@ -449,10 +446,10 @@"
+  },
+  {
+   "filename": "test/functional/fixtures/diff/startup_new.txt",
+   "status": "added",
+   "additions": 31,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,31 @@"
+  },
+  {
+   "filename": "test/functional/fixtures/diff/startup_old.txt",
+   "status": "added",
+   "additions": 27,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,27 @@"
+  },
+  {
+   "filename": "test/functional/legacy/autocmd_spec.lua",
+   "status": "modified",
+   "additions": 24,
+   "deletions": 0,
+   "patch": "@@ -11,6 +11,30 @@"
+  },
+  {
+   "filename": "test/functional/legacy/search_spec.lua",
+   "status": "modified",
+   "additions": 105,
+   "deletions": 0,
+   "patch": "@@ -731,6 +731,111 @@"
+  },
+  {
+   "filename": "test/functional/legacy/search_stat_spec.lua",
+   "status": "modified",
+   "additions": 24,
+   "deletions": 0,
+   "patch": "@@ -184,4 +184,28 @@"
+  },
+  {
+   "filename": "test/functional/legacy/window_cmd_spec.lua",
+   "status": "modified",
+   "additions": 27,
+   "deletions": 0,
+   "patch": "@@ -326,4 +326,31 @@"
+  },
+  {
+   "filename": "test/functional/lua/buffer_updates_spec.lua",
+   "status": "modified",
+   "additions": 139,
+   "deletions": 0,
+   "patch": "@@ -14,6 +14,8 @@\n@@ -1384,3 +1386,140 @@"
+  },
+  {
+   "filename": "test/functional/lua/fs_spec.lua",
+   "status": "modified",
+   "additions": 30,
+   "deletions": 0,
+   "patch": "@@ -357,6 +357,36 @@"
+  },
+  {
+   "filename": "test/functional/lua/hl_spec.lua",
+   "status": "modified",
+   "additions": 83,
+   "deletions": 4,
+   "patch": "@@ -139,6 +139,80 @@\n@@ -148,6 +222,7 @@\n@@ -184,9 +259,9 @@\n@@ -209,9 +284,9 @@\n@@ -246,5 +321,9 @@"
+  },
+  {
+   "filename": "test/functional/lua/iter_spec.lua",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 0,
+   "patch": "@@ -339,6 +339,15 @@"
+  },
+  {
+   "filename": "test/functional/lua/json_spec.lua",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -77,6 +77,7 @@\n@@ -208,6 +209,7 @@"
+  },
+  {
+   "filename": "test/functional/lua/luaeval_spec.lua",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -16,6 +16,7 @@\n@@ -266,6 +267,8 @@"
+  },
+  {
+   "filename": "test/functional/lua/secure_spec.lua",
+   "status": "modified",
+   "additions": 200,
+   "deletions": 101,
+   "patch": "@@ -20,160 +20,247 @@\n@@ -190,10 +277,12 @@\n@@ -305,5 +394,15 @@"
+  },
+  {
+   "filename": "test/functional/lua/snippet_spec.lua",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 1,
+   "patch": "@@ -240,6 +240,23 @@\n@@ -249,7 +266,11 @@\n@@ -307,4 +328,10 @@"
+  },
+  {
+   "filename": "test/functional/lua/system_spec.lua",
+   "status": "modified",
+   "additions": 53,
+   "deletions": 0,
+   "patch": "@@ -53,6 +53,18 @@\n@@ -61,6 +73,47 @@"
+  },
+  {
+   "filename": "test/functional/lua/version_spec.lua",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 3,
+   "patch": "@@ -55,9 +55,9 @@\n@@ -100,17 +100,25 @@\n@@ -138,6 +146,7 @@"
+  },
+  {
+   "filename": "test/functional/lua/vim_spec.lua",
+   "status": "modified",
+   "additions": 17,
+   "deletions": 1,
+   "patch": "@@ -1528,11 +1528,16 @@\n@@ -3925,6 +3930,17 @@"
+  },
+  {
+   "filename": "test/functional/plugin/editorconfig_spec.lua",
+   "status": "modified",
+   "additions": 20,
+   "deletions": 0,
+   "patch": "@@ -106,6 +106,10 @@\n@@ -240,4 +244,20 @@"
+  },
+  {
+   "filename": "test/functional/plugin/health_spec.lua",
+   "status": "modified",
+   "additions": 97,
+   "deletions": 51,
+   "patch": "@@ -67,8 +67,19 @@\n@@ -77,6 +88,23 @@\n@@ -86,12 +114,39 @@\n@@ -114,28 +169,28 @@\n@@ -144,13 +199,13 @@\n@@ -159,9 +214,9 @@\n@@ -182,13 +237,13 @@\n@@ -200,13 +255,13 @@\n@@ -218,10 +273,10 @@\n@@ -236,26 +291,15 @@\n@@ -281,14 +325,14 @@\n@@ -324,16 +368,18 @@\n@@ -381,15 +427,15 @@"
+  },
+  {
+   "filename": "test/functional/plugin/lsp/completion_spec.lua",
+   "status": "modified",
+   "additions": 41,
+   "deletions": 12,
+   "patch": "@@ -618,24 +618,53 @@"
+  },
+  {
+   "filename": "test/functional/plugin/lsp/diagnostic_spec.lua",
+   "status": "modified",
+   "additions": 31,
+   "deletions": 1,
+   "patch": "@@ -108,7 +108,7 @@\n@@ -283,6 +283,36 @@"
+  },
+  {
+   "filename": "test/functional/plugin/lsp/inlay_hint_spec.lua",
+   "status": "modified",
+   "additions": 44,
+   "deletions": 0,
+   "patch": "@@ -297,6 +297,50 @@"
+  },
+  {
+   "filename": "test/functional/plugin/lsp/testutil.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -54,7 +54,7 @@"
+  },
+  {
+   "filename": "test/functional/plugin/lsp/utils_spec.lua",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 0,
+   "patch": "@@ -267,6 +267,14 @@"
+  },
+  {
+   "filename": "test/functional/plugin/lsp_spec.lua",
+   "status": "modified",
+   "additions": 445,
+   "deletions": 43,
+   "patch": "@@ -5,7 +5,6 @@\n@@ -219,6 +218,25 @@\n@@ -290,7 +308,6 @@\n@@ -573,40 +590,41 @@\n@@ -637,7 +655,6 @@\n@@ -812,7 +829,6 @@\n@@ -837,7 +853,6 @@\n@@ -1252,6 +1267,65 @@\n@@ -3586,7 +3660,7 @@\n@@ -3810,7 +3884,6 @@\n@@ -3958,7 +4031,6 @@\n@@ -4059,7 +4131,6 @@\n@@ -4208,7 +4279,6 @@\n@@ -4562,7 +4632,6 @@\n@@ -4607,7 +4676,6 @@\n@@ -4817,7 +4885,6 @@\n@@ -5230,7 +5297,7 @@\n@@ -5256,8 +5323,10 @@\n@@ -5269,6 +5338,15 @@\n@@ -5316,7 +5394,6 @@\n@@ -5657,7 +5734,7 @@\n@@ -6236,7 +6313,7 @@\n@@ -6252,6 +6329,15 @@\n@@ -6269,7 +6355,7 @@\n@@ -6318,6 +6404,67 @@\n@@ -6346,7 +6493,7 @@\n@@ -6360,7 +6507,10 @@\n@@ -6383,6 +6533,64 @@\n@@ -6414,5 +6622,199 @@"
+  },
+  {
+   "filename": "test/functional/plugin/shada_spec.lua",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -3170,8 +3170,8 @@"
+  },
+  {
+   "filename": "test/functional/plugin/tutor_spec.lua",
+   "status": "modified",
+   "additions": 157,
+   "deletions": 6,
+   "patch": "@@ -16,16 +16,21 @@\n@@ -93,14 +98,14 @@\n@@ -131,7 +136,153 @@"
+  },
+  {
+   "filename": "test/functional/provider/clipboard_spec.lua",
+   "status": "modified",
+   "additions": 15,
+   "deletions": 1,
+   "patch": "@@ -537,7 +537,7 @@\n@@ -550,6 +550,20 @@"
+  },
+  {
+   "filename": "test/functional/terminal/buffer_spec.lua",
+   "status": "modified",
+   "additions": 21,
+   "deletions": 0,
+   "patch": "@@ -322,6 +322,27 @@"
+  },
+  {
+   "filename": "test/functional/terminal/highlight_spec.lua",
+   "status": "modified",
+   "additions": 26,
+   "deletions": 7,
+   "patch": "@@ -3,6 +3,7 @@\n@@ -398,12 +399,30 @@"
+  },
+  {
+   "filename": "test/functional/terminal/tui_spec.lua",
+   "status": "modified",
+   "additions": 89,
+   "deletions": 11,
+   "patch": "@@ -33,6 +33,28 @@\n@@ -104,19 +126,22 @@\n@@ -440,19 +465,32 @@\n@@ -461,6 +499,7 @@\n@@ -486,6 +525,38 @@\n@@ -1198,7 +1269,6 @@\n@@ -2073,15 +2143,20 @@\n@@ -3332,6 +3407,11 @@\n@@ -3340,8 +3420,6 @@"
+  },
+  {
+   "filename": "test/functional/terminal/window_split_tab_spec.lua",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 0,
+   "patch": "@@ -125,4 +125,32 @@"
+  },
+  {
+   "filename": "test/functional/treesitter/fold_spec.lua",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 0,
+   "patch": "@@ -853,4 +853,16 @@"
+  },
+  {
+   "filename": "test/functional/treesitter/highlight_spec.lua",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 0,
+   "patch": "@@ -5,6 +5,7 @@\n@@ -197,6 +198,14 @@"
+  },
+  {
+   "filename": "test/functional/treesitter/language_spec.lua",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -66,6 +66,7 @@"
+  },
+  {
+   "filename": "test/functional/treesitter/node_spec.lua",
+   "status": "modified",
+   "additions": 36,
+   "deletions": 0,
+   "patch": "@@ -205,4 +205,40 @@"
+  },
+  {
+   "filename": "test/functional/treesitter/parser_spec.lua",
+   "status": "modified",
+   "additions": 22,
+   "deletions": 22,
+   "patch": "@@ -303,7 +303,7 @@\n@@ -337,7 +337,7 @@\n@@ -363,7 +363,7 @@\n@@ -380,7 +380,7 @@\n@@ -407,7 +407,7 @@\n@@ -429,7 +429,7 @@\n@@ -461,7 +461,7 @@\n@@ -495,7 +495,7 @@\n@@ -513,7 +513,7 @@\n@@ -535,7 +535,7 @@\n@@ -557,8 +557,8 @@\n@@ -596,7 +596,7 @@\n@@ -777,7 +777,7 @@\n@@ -815,7 +815,7 @@\n@@ -838,7 +838,7 @@\n@@ -862,7 +862,7 @@\n@@ -912,7 +912,7 @@\n@@ -930,7 +930,7 @@\n@@ -950,7 +950,7 @@\n@@ -1206,7 +1206,7 @@\n@@ -1349,7 +1349,7 @@"
+  },
+  {
+   "filename": "test/functional/ui/cmdline_spec.lua",
+   "status": "modified",
+   "additions": 62,
+   "deletions": 7,
+   "patch": "@@ -886,7 +886,7 @@\n@@ -897,20 +897,34 @@\n@@ -1092,7 +1106,7 @@\n@@ -1102,6 +1116,41 @@\n@@ -1352,6 +1401,12 @@"
+  },
+  {
+   "filename": "test/functional/ui/decorations_spec.lua",
+   "status": "modified",
+   "additions": 269,
+   "deletions": 17,
+   "patch": "@@ -811,6 +811,53 @@\n@@ -2858,11 +2905,13 @@\n@@ -2901,6 +2950,22 @@\n@@ -2956,6 +3021,72 @@\n@@ -4682,6 +4813,67 @@\n@@ -5266,7 +5458,7 @@\n@@ -5279,16 +5471,16 @@\n@@ -5301,17 +5493,17 @@\n@@ -5324,7 +5516,40 @@\n@@ -5759,6 +5984,33 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

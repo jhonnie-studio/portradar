@@ -1,0 +1,17 @@
+{
+ "repo": "jansson",
+ "upstream": "akheron/jansson",
+ "branch": "qnx-v2.14",
+ "merge_base": "684e18c927e89615c2d501737e90018f4930d6c5",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 0,
+   "patch": "@@ -630,6 +630,7 @@\n@@ -656,6 +657,21 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

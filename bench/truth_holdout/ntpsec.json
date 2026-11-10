@@ -1,0 +1,73 @@
+{
+ "repo": "ntpsec",
+ "upstream": "ntpsec/ntpsec",
+ "branch": "qnx-ntpsec-1.2.4",
+ "merge_base": "a9e66af44c0be47e8e32a972b3f3fb7cea65f808",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": "include/ntp_syscall.h",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 0,
+   "patch": "@@ -10,8 +10,15 @@"
+  },
+  {
+   "filename": "include/ntp_types.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -47,8 +47,9 @@"
+  },
+  {
+   "filename": "libntp/clockwork.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -6,7 +6,9 @@"
+  },
+  {
+   "filename": "libntp/ntp_c.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -90,7 +90,12 @@"
+  },
+  {
+   "filename": "libntp/statestr.c",
+   "status": "modified",
+   "additions": 24,
+   "deletions": 12,
+   "patch": "@@ -189,6 +189,7 @@\n@@ -214,6 +215,7 @@\n@@ -315,17 +317,23 @@\n@@ -359,14 +367,18 @@"
+  },
+  {
+   "filename": "ntpd/ntp_control.c",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 1,
+   "patch": "@@ -37,7 +37,9 @@\n@@ -382,6 +384,7 @@\n@@ -399,7 +402,7 @@\n@@ -1402,7 +1405,9 @@\n@@ -1415,13 +1420,15 @@"
+  },
+  {
+   "filename": "ntpd/ntp_loopfilter.c",
+   "status": "modified",
+   "additions": 39,
+   "deletions": 6,
+   "patch": "@@ -131,13 +131,17 @@\n@@ -154,7 +158,9 @@\n@@ -172,6 +178,7 @@\n@@ -199,6 +206,7 @@\n@@ -216,6 +224,7 @@\n@@ -411,7 +420,7 @@\n@@ -444,7 +453,9 @@\n@@ -485,7 +496,12 @@\n@@ -641,7 +657,11 @@\n@@ -716,6 +736,7 @@\n@@ -810,6 +831,7 @@\n@@ -958,7 +980,12 @@\n@@ -1024,6 +1051,7 @@\n@@ -1036,10 +1064,12 @@\n@@ -1075,7 +1105,7 @@\n@@ -1100,7 +1130,9 @@\n@@ -1158,8 +1190,9 @@"
+  },
+  {
+   "filename": "tests/libntp/statestr.c",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 1,
+   "patch": "@@ -4,7 +4,9 @@\n@@ -30,10 +32,12 @@\n@@ -67,7 +71,9 @@"
+  },
+  {
+   "filename": "wscript",
+   "status": "modified",
+   "additions": 17,
+   "deletions": 6,
+   "patch": "@@ -251,7 +251,10 @@\n@@ -578,7 +581,7 @@\n@@ -613,9 +616,16 @@\n@@ -743,7 +753,8 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

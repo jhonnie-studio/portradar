@@ -1,0 +1,59 @@
+{
+ "repo": "dlt-daemon",
+ "upstream": "COVESA/dlt-daemon",
+ "branch": "qnx-v2.18.10",
+ "merge_base": "0f2d4cfffada6f8448a2cb27995b38eb4271044f",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": ".gitmodules",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1,3 +1,3 @@"
+  },
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 3,
+   "patch": "@@ -49,6 +49,8 @@\n@@ -81,6 +83,7 @@\n@@ -250,8 +253,8 @@\n@@ -354,7 +357,7 @@\n@@ -381,6 +384,9 @@"
+  },
+  {
+   "filename": "googletest",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1 +1 @@"
+  },
+  {
+   "filename": "src/console/dlt-control-common.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -827,8 +827,12 @@"
+  },
+  {
+   "filename": "src/offlinelogstorage/dlt_offline_logstorage.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -22,7 +22,9 @@"
+  },
+  {
+   "filename": "src/tests/CMakeLists.txt",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 3,
+   "patch": "@@ -34,9 +34,6 @@"
+  },
+  {
+   "filename": "tests/CMakeLists.txt",
+   "status": "modified",
+   "additions": 31,
+   "deletions": 2,
+   "patch": "@@ -8,6 +8,13 @@\n@@ -17,6 +24,8 @@\n@@ -27,7 +36,11 @@\n@@ -49,6 +62,9 @@\n@@ -71,6 +87,10 @@\n@@ -81,6 +101,9 @@\n@@ -93,9 +116,15 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

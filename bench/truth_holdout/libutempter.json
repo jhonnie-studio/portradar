@@ -1,0 +1,24 @@
+{
+ "repo": "libutempter",
+ "upstream": "altlinux/libutempter",
+ "branch": "qnx-v1.2.3",
+ "merge_base": "4caa8ab94ff8b207228fa723a89214bf5e929321",
+ "ahead_by": 8,
+ "files": [
+  {
+   "filename": "libutempter/iface.c",
+   "status": "modified",
+   "additions": 22,
+   "deletions": 14,
+   "patch": "@@ -22,6 +22,11 @@\n@@ -62,21 +67,24 @@"
+  },
+  {
+   "filename": "libutempter/utempter.c",
+   "status": "modified",
+   "additions": 29,
+   "deletions": 6,
+   "patch": "@@ -91,10 +91,12 @@\n@@ -108,16 +110,37 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

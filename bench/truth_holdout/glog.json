@@ -1,0 +1,87 @@
+{
+ "repo": "glog",
+ "upstream": "google/glog",
+ "branch": "qnx-v0.6.0",
+ "merge_base": "b33e3bad4c46c8a6345525fd822af355e5ef9446",
+ "ahead_by": 4,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 39,
+   "deletions": 8,
+   "patch": "@@ -65,7 +65,7 @@\n@@ -195,7 +195,9 @@\n@@ -725,9 +727,15 @@\n@@ -818,27 +826,27 @@\n@@ -1078,3 +1086,26 @@"
+  },
+  {
+   "filename": "cmake/DetermineGflagsNamespace.cmake",
+   "status": "modified",
+   "additions": 16,
+   "deletions": 6,
+   "patch": "@@ -31,12 +31,22 @@"
+  },
+  {
+   "filename": "cmake/FindUnwind.cmake",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 2,
+   "patch": "@@ -6,8 +6,13 @@"
+  },
+  {
+   "filename": "src/glog/platform.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -50,6 +50,8 @@"
+  },
+  {
+   "filename": "src/logging.cc",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 5,
+   "patch": "@@ -94,10 +94,6 @@\n@@ -1046,6 +1042,9 @@\n@@ -2386,9 +2385,13 @@"
+  },
+  {
+   "filename": "src/logging_custom_prefix_unittest.cc",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 1,
+   "patch": "@@ -1266,7 +1266,7 @@\n@@ -1302,6 +1302,7 @@\n@@ -1315,18 +1316,43 @@\n@@ -1343,6 +1369,7 @@"
+  },
+  {
+   "filename": "src/logging_unittest.cc",
+   "status": "modified",
+   "additions": 28,
+   "deletions": 1,
+   "patch": "@@ -1373,7 +1373,7 @@\n@@ -1409,6 +1409,7 @@\n@@ -1422,18 +1423,43 @@\n@@ -1450,6 +1476,7 @@"
+  },
+  {
+   "filename": "src/signalhandler_unittest.cc",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 0,
+   "patch": "@@ -51,6 +51,16 @@\n@@ -63,6 +73,7 @@"
+  },
+  {
+   "filename": "src/symbolize.cc",
+   "status": "modified",
+   "additions": 248,
+   "deletions": 1,
+   "patch": "@@ -115,6 +115,9 @@\n@@ -165,6 +168,30 @@\n@@ -309,6 +336,10 @@\n@@ -400,7 +431,15 @@\n@@ -409,7 +448,12 @@\n@@ -427,7 +471,11 @@\n@@ -501,6 +549,204 @@\n@@ -663,6 +909,7 @@"
+  },
+  {
+   "filename": "src/symbolize.h",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -63,11 +63,13 @@"
+  },
+  {
+   "filename": "src/symbolize_unittest.cc",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 1,
+   "patch": "@@ -270,7 +270,10 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

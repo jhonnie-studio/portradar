@@ -1,0 +1,24 @@
+{
+ "repo": "restbed",
+ "upstream": "Corvusoft/restbed",
+ "branch": "qnx-4.8",
+ "merge_base": "5817f080886ce72b91afe390aa9c274b5a8b0da1",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -43,7 +43,7 @@"
+  },
+  {
+   "filename": "source/corvusoft/restbed/detail/socket_impl.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -301,7 +301,7 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

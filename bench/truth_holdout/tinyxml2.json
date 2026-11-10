@@ -1,0 +1,24 @@
+{
+ "repo": "tinyxml2",
+ "upstream": "leethomason/tinyxml2",
+ "branch": "qnx_10.0.0",
+ "merge_base": "321ea883b7190d4e85cae5512a12e5eaa8f8731f",
+ "ahead_by": 3,
+ "files": [
+  {
+   "filename": "tinyxml2.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -24,7 +24,7 @@"
+  },
+  {
+   "filename": "xmltest.cpp",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 3,
+   "patch": "@@ -45,13 +45,16 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

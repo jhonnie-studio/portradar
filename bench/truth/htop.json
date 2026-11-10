@@ -1,0 +1,87 @@
+{
+ "repo": "htop",
+ "upstream": "htop-dev/htop",
+ "branch": "qnx-3.5.0",
+ "merge_base": "a21f043b253a6dfa89df1ff4130fe7d2e505000f",
+ "ahead_by": 3,
+ "files": [
+  {
+   "filename": "Makefile.am",
+   "status": "modified",
+   "additions": 27,
+   "deletions": 0,
+   "patch": "@@ -486,6 +486,33 @@"
+  },
+  {
+   "filename": "configure.ac",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 0,
+   "patch": "@@ -60,6 +60,10 @@\n@@ -229,6 +233,13 @@\n@@ -1840,6 +1851,7 @@"
+  },
+  {
+   "filename": "qnx/Platform.c",
+   "status": "added",
+   "additions": 310,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,310 @@"
+  },
+  {
+   "filename": "qnx/Platform.h",
+   "status": "added",
+   "additions": 141,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,141 @@"
+  },
+  {
+   "filename": "qnx/ProcessField.h",
+   "status": "added",
+   "additions": 17,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,17 @@"
+  },
+  {
+   "filename": "qnx/QNXMachine.c",
+   "status": "added",
+   "additions": 176,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,176 @@"
+  },
+  {
+   "filename": "qnx/QNXMachine.h",
+   "status": "added",
+   "additions": 49,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,49 @@"
+  },
+  {
+   "filename": "qnx/QNXProcess.c",
+   "status": "added",
+   "additions": 103,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,103 @@"
+  },
+  {
+   "filename": "qnx/QNXProcess.h",
+   "status": "added",
+   "additions": 35,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,35 @@"
+  },
+  {
+   "filename": "qnx/QNXProcessTable.c",
+   "status": "added",
+   "additions": 256,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,256 @@"
+  },
+  {
+   "filename": "qnx/QNXProcessTable.h",
+   "status": "added",
+   "additions": 20,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,20 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

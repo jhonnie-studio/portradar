@@ -1,0 +1,31 @@
+{
+ "repo": "open-amp",
+ "upstream": "OpenAMP/open-amp",
+ "branch": "qnx-v2025.04.0",
+ "merge_base": "604cdf9a4561bda7c2274fee64c0f5c90933b9d4",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "lib/include/openamp/remoteproc_virtio.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -29,7 +29,11 @@"
+  },
+  {
+   "filename": "lib/include/openamp/rpmsg_virtio.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -34,7 +34,11 @@"
+  },
+  {
+   "filename": "lib/include/openamp/virtqueue.h",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 0,
+   "patch": "@@ -49,14 +49,22 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

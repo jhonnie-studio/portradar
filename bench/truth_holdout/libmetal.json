@@ -1,0 +1,241 @@
+{
+ "repo": "libmetal",
+ "upstream": "OpenAMP/libmetal",
+ "branch": "qnx-v2024.10.0",
+ "merge_base": "f8a0e51aee8e6993b6df243422f705bd7fea6079",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "lib/CMakeLists.txt",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 1,
+   "patch": "@@ -51,8 +51,13 @@"
+  },
+  {
+   "filename": "lib/system/qnx/CMakeLists.txt",
+   "status": "added",
+   "additions": 21,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,21 @@"
+  },
+  {
+   "filename": "lib/system/qnx/alloc.h",
+   "status": "added",
+   "additions": 39,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,39 @@"
+  },
+  {
+   "filename": "lib/system/qnx/assert.h",
+   "status": "added",
+   "additions": 27,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,27 @@"
+  },
+  {
+   "filename": "lib/system/qnx/cache.h",
+   "status": "added",
+   "additions": 45,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,45 @@"
+  },
+  {
+   "filename": "lib/system/qnx/condition.c",
+   "status": "added",
+   "additions": 19,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,19 @@"
+  },
+  {
+   "filename": "lib/system/qnx/condition.h",
+   "status": "added",
+   "additions": 59,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,59 @@"
+  },
+  {
+   "filename": "lib/system/qnx/device.c",
+   "status": "added",
+   "additions": 29,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,29 @@"
+  },
+  {
+   "filename": "lib/system/qnx/init.c",
+   "status": "added",
+   "additions": 77,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,77 @@"
+  },
+  {
+   "filename": "lib/system/qnx/io.c",
+   "status": "added",
+   "additions": 45,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,45 @@"
+  },
+  {
+   "filename": "lib/system/qnx/io.h",
+   "status": "added",
+   "additions": 43,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,43 @@"
+  },
+  {
+   "filename": "lib/system/qnx/irq.c",
+   "status": "added",
+   "additions": 256,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,256 @@"
+  },
+  {
+   "filename": "lib/system/qnx/irq.h",
+   "status": "added",
+   "additions": 45,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,45 @@"
+  },
+  {
+   "filename": "lib/system/qnx/log.h",
+   "status": "added",
+   "additions": 27,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,27 @@"
+  },
+  {
+   "filename": "lib/system/qnx/mutex.h",
+   "status": "added",
+   "additions": 74,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,74 @@"
+  },
+  {
+   "filename": "lib/system/qnx/shmem.c",
+   "status": "added",
+   "additions": 103,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,103 @@"
+  },
+  {
+   "filename": "lib/system/qnx/sleep.h",
+   "status": "added",
+   "additions": 40,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,40 @@"
+  },
+  {
+   "filename": "lib/system/qnx/sys.h",
+   "status": "added",
+   "additions": 86,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,86 @@"
+  },
+  {
+   "filename": "lib/system/qnx/time.c",
+   "status": "added",
+   "additions": 30,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,30 @@"
+  },
+  {
+   "filename": "lib/system/qnx/utilities.c",
+   "status": "added",
+   "additions": 98,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,98 @@"
+  },
+  {
+   "filename": "test/CMakeLists.txt",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -39,7 +39,11 @@"
+  },
+  {
+   "filename": "test/system/qnx/CMakeLists.txt",
+   "status": "added",
+   "additions": 13,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,13 @@"
+  },
+  {
+   "filename": "test/system/qnx/alloc.c",
+   "status": "added",
+   "additions": 28,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,28 @@"
+  },
+  {
+   "filename": "test/system/qnx/atomic.c",
+   "status": "added",
+   "additions": 47,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,47 @@"
+  },
+  {
+   "filename": "test/system/qnx/condition.c",
+   "status": "added",
+   "additions": 101,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,101 @@"
+  },
+  {
+   "filename": "test/system/qnx/irq.c",
+   "status": "added",
+   "additions": 68,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,68 @@"
+  },
+  {
+   "filename": "test/system/qnx/main.c",
+   "status": "added",
+   "additions": 16,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,16 @@"
+  },
+  {
+   "filename": "test/system/qnx/mutex.c",
+   "status": "added",
+   "additions": 44,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,44 @@"
+  },
+  {
+   "filename": "test/system/qnx/rpi4/CMakeLists.txt",
+   "status": "added",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1 @@"
+  },
+  {
+   "filename": "test/system/qnx/rpi4/device.c",
+   "status": "added",
+   "additions": 83,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,83 @@"
+  },
+  {
+   "filename": "test/system/qnx/shmem.c",
+   "status": "added",
+   "additions": 58,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,58 @@"
+  },
+  {
+   "filename": "test/system/qnx/spinlock.c",
+   "status": "added",
+   "additions": 50,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,50 @@"
+  },
+  {
+   "filename": "test/system/qnx/threads.c",
+   "status": "added",
+   "additions": 61,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,61 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

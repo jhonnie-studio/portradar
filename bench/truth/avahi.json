@@ -1,0 +1,45 @@
+{
+ "repo": "avahi",
+ "upstream": "avahi/avahi",
+ "branch": "qnx-0.9.x",
+ "merge_base": "4294bbff57cbddbbe3cfd2bbde34823277eb8723",
+ "ahead_by": 2,
+ "files": [
+  {
+   "filename": "avahi-common/Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -20,6 +20,10 @@"
+  },
+  {
+   "filename": "avahi-compat-howl/include/salt/platform.h",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -77,7 +77,11 @@"
+  },
+  {
+   "filename": "avahi-daemon/main.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -90,6 +90,10 @@"
+  },
+  {
+   "filename": "avahi-utils/sigint.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -32,6 +32,10 @@"
+  },
+  {
+   "filename": "initscript/gentoo/avahi-daemon.in",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -7,7 +7,7 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

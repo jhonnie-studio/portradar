@@ -1,0 +1,17 @@
+{
+ "repo": "gflags",
+ "upstream": "gflags/gflags",
+ "branch": "qnx_v2.2.2",
+ "merge_base": "3c4399ba468e71947ca8945daa4dc274007c5e9b",
+ "ahead_by": 2,
+ "files": [
+  {
+   "filename": "test/CMakeLists.txt",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 0,
+   "patch": "@@ -168,6 +168,24 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

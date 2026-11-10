@@ -1,0 +1,66 @@
+{
+ "repo": "cJSON",
+ "upstream": "DaveGamble/cJSON",
+ "branch": "qnx-v1.7.18",
+ "merge_base": "86234db0959e7c1533948d825335a14e0dfabad5",
+ "ahead_by": 20,
+ "files": [
+  {
+   "filename": ".gitignore",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -14,3 +14,5 @@"
+  },
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 1,
+   "patch": "@@ -48,6 +48,10 @@\n@@ -64,7 +68,6 @@\n@@ -231,6 +234,10 @@"
+  },
+  {
+   "filename": "README.md",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 0,
+   "patch": "@@ -245,6 +245,12 @@\n@@ -255,6 +261,8 @@"
+  },
+  {
+   "filename": "cJSON.c",
+   "status": "modified",
+   "additions": 199,
+   "deletions": 133,
+   "patch": "@@ -39,7 +39,6 @@\n@@ -72,14 +71,26 @@\n@@ -224,16 +235,32 @@\n@@ -255,9 +282,9 @@\n@@ -318,21 +345,7 @@\n@@ -342,18 +355,7 @@\n@@ -470,11 +472,15 @@\n@@ -486,21 +492,24 @@\n@@ -813,6 +822,7 @@\n@@ -841,12 +851,13 @@\n@@ -967,6 +978,11 @@\n@@ -996,8 +1012,23 @@\n@@ -1006,13 +1037,13 @@\n@@ -1082,7 +1113,12 @@\n@@ -1109,6 +1145,8 @@\n@@ -1130,6 +1168,7 @@\n@@ -1138,11 +1177,13 @@\n@@ -1183,26 +1224,27 @@\n@@ -1216,51 +1258,75 @@\n@@ -1276,31 +1342,40 @@\n@@ -1716,8 +1791,7 @@\n@@ -1729,13 +1803,25 @@\n@@ -2276,12 +2362,12 @@\n@@ -2294,20 +2380,7 @@\n@@ -2882,6 +2955,14 @@\n@@ -2897,22 +2978,6 @@\n@@ -2929,4 +2994,5 @@"
+  },
+  {
+   "filename": "cJSON.h",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 2,
+   "patch": "@@ -138,9 +138,11 @@\n@@ -152,7 +154,7 @@\n@@ -165,8 +167,9 @@"
+  },
+  {
+   "filename": "tests/CMakeLists.txt",
+   "status": "modified",
+   "additions": 14,
+   "deletions": 0,
+   "patch": "@@ -84,6 +84,20 @@"
+  },
+  {
+   "filename": "tests/misc_tests.c",
+   "status": "modified",
+   "additions": 34,
+   "deletions": 0,
+   "patch": "@@ -463,6 +463,19 @@\n@@ -527,6 +540,24 @@\n@@ -546,10 +577,13 @@"
+  },
+  {
+   "filename": "tests/parse_examples.c",
+   "status": "modified",
+   "additions": 57,
+   "deletions": 0,
+   "patch": "@@ -195,6 +195,61 @@\n@@ -210,5 +265,7 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

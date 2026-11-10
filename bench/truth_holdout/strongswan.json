@@ -1,0 +1,101 @@
+{
+ "repo": "strongswan",
+ "upstream": "strongswan/strongswan",
+ "branch": "qnx-6.0.6",
+ "merge_base": "4d709df8b25fcf3cacb55cb4f28ab81014829ab1",
+ "ahead_by": 4,
+ "files": [
+  {
+   "filename": "configure.ac",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1920,7 +1920,7 @@"
+  },
+  {
+   "filename": "src/libcharon/plugins/kernel_pfkey/kernel_pfkey_ipsec.c",
+   "status": "modified",
+   "additions": 117,
+   "deletions": 2,
+   "patch": "@@ -513,6 +513,13 @@\n@@ -539,6 +546,17 @@\n@@ -602,6 +620,16 @@\n@@ -693,7 +721,7 @@\n@@ -713,7 +741,7 @@\n@@ -750,6 +778,24 @@\n@@ -929,6 +975,13 @@\n@@ -941,6 +994,11 @@\n@@ -958,6 +1016,20 @@\n@@ -1070,6 +1142,24 @@\n@@ -2228,6 +2318,7 @@\n@@ -2730,6 +2821,14 @@\n@@ -2959,6 +3058,14 @@\n@@ -3129,6 +3236,14 @@"
+  },
+  {
+   "filename": "src/libcharon/plugins/socket_default/socket_default_socket.c",
+   "status": "modified",
+   "additions": 14,
+   "deletions": 0,
+   "patch": "@@ -45,6 +45,15 @@\n@@ -463,7 +472,12 @@"
+  },
+  {
+   "filename": "src/libcharon/plugins/vici/Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -47,9 +47,13 @@"
+  },
+  {
+   "filename": "src/libcharon/tests/Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -1,6 +1,10 @@"
+  },
+  {
+   "filename": "src/libipsec/tests/Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -1,6 +1,10 @@"
+  },
+  {
+   "filename": "src/libstrongswan/networking/tun_device.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -62,7 +62,9 @@"
+  },
+  {
+   "filename": "src/libstrongswan/plugins/sshkey/sshkey_builder.c",
+   "status": "modified",
+   "additions": 59,
+   "deletions": 0,
+   "patch": "@@ -195,6 +195,7 @@\n@@ -206,6 +207,64 @@"
+  },
+  {
+   "filename": "src/libstrongswan/tests/Makefile.am",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -13,10 +13,14 @@"
+  },
+  {
+   "filename": "src/libstrongswan/tests/suites/test_threading.c",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 1,
+   "patch": "@@ -52,7 +52,12 @@"
+  },
+  {
+   "filename": "src/libstrongswan/utils/utils/align.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 2,
+   "patch": "@@ -26,19 +26,21 @@"
+  },
+  {
+   "filename": "src/libtls/tests/Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -1,6 +1,10 @@"
+  },
+  {
+   "filename": "src/starter/tests/Makefile.am",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -1,6 +1,10 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

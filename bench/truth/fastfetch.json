@@ -1,0 +1,9 @@
+{
+ "repo": "fastfetch",
+ "upstream": "fastfetch-cli/fastfetch",
+ "branch": "qnx-2.68.1",
+ "merge_base": "1c1136ebd1e943d6d2ba7c204a11deee3e948dd8",
+ "ahead_by": 0,
+ "files": [],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

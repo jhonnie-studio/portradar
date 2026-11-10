@@ -1,0 +1,17 @@
+{
+ "repo": "re2",
+ "upstream": "google/re2",
+ "branch": "qnx_main",
+ "merge_base": "6dcd83d60f7944926bfd308cc13979fc53dd69ca",
+ "ahead_by": 3,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -266,3 +266,8 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

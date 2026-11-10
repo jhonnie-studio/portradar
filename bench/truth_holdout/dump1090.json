@@ -1,0 +1,24 @@
+{
+ "repo": "dump1090",
+ "upstream": "antirez/dump1090",
+ "branch": "port-dump1090-qnx",
+ "merge_base": "0c3bb23eb447d4ae47c7013346fa6fa97482bb1d",
+ "ahead_by": 2,
+ "files": [
+  {
+   "filename": "Makefile",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 6,
+   "patch": "@@ -3,13 +3,18 @@"
+  },
+  {
+   "filename": "dump1090.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 1,
+   "patch": "@@ -274,7 +274,9 @@\n@@ -1830,7 +1832,6 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

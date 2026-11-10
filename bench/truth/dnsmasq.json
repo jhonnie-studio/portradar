@@ -1,0 +1,38 @@
+{
+ "repo": "dnsmasq",
+ "upstream": "imp/dnsmasq",
+ "branch": "qnx-v2.92",
+ "merge_base": "e4d0bb45799a055f222704f66b0373697cbaa86d",
+ "ahead_by": 3,
+ "files": [
+  {
+   "filename": "src/bpf.c",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 1,
+   "patch": "@@ -16,7 +16,7 @@\n@@ -247,6 +247,7 @@\n@@ -258,6 +259,17 @@"
+  },
+  {
+   "filename": "src/config.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -303,7 +303,7 @@"
+  },
+  {
+   "filename": "src/dhcp.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -158,7 +158,7 @@"
+  },
+  {
+   "filename": "src/dnsmasq.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -125,7 +125,7 @@\n@@ -1306,7 +1306,7 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

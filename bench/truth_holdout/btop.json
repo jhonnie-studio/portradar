@@ -1,0 +1,94 @@
+{
+ "repo": "btop",
+ "upstream": "aristocratos/btop",
+ "branch": "qnx-1.4.6",
+ "merge_base": "975e3951daa7d3114112d2cd4ee689cf5ee38745",
+ "ahead_by": 4,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -78,6 +78,9 @@"
+  },
+  {
+   "filename": "Makefile",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -129,6 +129,11 @@"
+  },
+  {
+   "filename": "src/btop.cpp",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 2,
+   "patch": "@@ -213,7 +213,11 @@\n@@ -826,11 +830,11 @@\n@@ -998,6 +1002,13 @@"
+  },
+  {
+   "filename": "src/btop_config.cpp",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -292,7 +292,12 @@"
+  },
+  {
+   "filename": "src/btop_draw.cpp",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 2,
+   "patch": "@@ -906,10 +906,15 @@"
+  },
+  {
+   "filename": "src/btop_shared.hpp",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -94,7 +94,7 @@\n@@ -201,7 +201,7 @@"
+  },
+  {
+   "filename": "src/btop_tools.cpp",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 0,
+   "patch": "@@ -38,6 +38,9 @@"
+  },
+  {
+   "filename": "src/freebsd/btop_collect.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -79,7 +79,7 @@"
+  },
+  {
+   "filename": "src/netbsd/btop_collect.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -86,7 +86,7 @@"
+  },
+  {
+   "filename": "src/openbsd/btop_collect.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -84,7 +84,7 @@"
+  },
+  {
+   "filename": "src/osx/btop_collect.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -79,7 +79,7 @@"
+  },
+  {
+   "filename": "src/qnx/btop_collect.cpp",
+   "status": "added",
+   "additions": 1085,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,1085 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

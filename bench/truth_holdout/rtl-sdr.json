@@ -1,0 +1,31 @@
+{
+ "repo": "rtl-sdr",
+ "upstream": "osmocom/rtl-sdr",
+ "branch": "qnx_2.0.2",
+ "merge_base": "ae0dd6d4f09088d13500a854091b45ad281ca4f0",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 13,
+   "deletions": 5,
+   "patch": "@@ -139,11 +139,19 @@"
+  },
+  {
+   "filename": "src/CMakeLists.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -132,7 +132,7 @@"
+  },
+  {
+   "filename": "src/librtlsdr.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -16,7 +16,7 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

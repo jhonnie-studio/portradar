@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+portradar-out/
+bench/src/
+bench/index-src/
+build-qnx*/
+*.egg-info/
+.venv/

@@ -1,0 +1,164 @@
+{
+ "repo": "vsomeip",
+ "upstream": "COVESA/vsomeip",
+ "branch": "qnx_3.4.10",
+ "merge_base": "02c199dff8aba814beebe3ca417fd991058fe90c",
+ "ahead_by": 12,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 5,
+   "patch": "@@ -23,7 +23,7 @@\n@@ -209,12 +209,15 @@\n@@ -251,7 +254,7 @@\n@@ -406,7 +409,7 @@\n@@ -660,7 +663,7 @@"
+  },
+  {
+   "filename": "build_qnx/Makefile",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 8,
+   "patch": "@@ -1,8 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/common.mk",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 109,
+   "patch": "@@ -1,109 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/nto/Makefile",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 8,
+   "patch": "@@ -1,8 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/nto/aarch64/Makefile",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 8,
+   "patch": "@@ -1,8 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/nto/aarch64/le/Makefile",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 5,
+   "patch": "@@ -1,5 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/nto/x86_64/Makefile",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 8,
+   "patch": "@@ -1,8 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/nto/x86_64/o/Makefile",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 3,
+   "patch": "@@ -1,3 +0,0 @@"
+  },
+  {
+   "filename": "build_qnx/qnx.nto.toolchain.cmake",
+   "status": "removed",
+   "additions": 0,
+   "deletions": 43,
+   "patch": "@@ -1,43 +0,0 @@"
+  },
+  {
+   "filename": "implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp",
+   "status": "modified",
+   "additions": 39,
+   "deletions": 2,
+   "patch": "@@ -12,6 +12,17 @@\n@@ -50,7 +61,7 @@\n@@ -68,13 +79,25 @@\n@@ -106,21 +129,35 @@"
+  },
+  {
+   "filename": "implementation/endpoints/include/udp_server_endpoint_impl_receive_op.hpp",
+   "status": "modified",
+   "additions": 27,
+   "deletions": 3,
+   "patch": "@@ -19,6 +19,10 @@\n@@ -62,7 +66,7 @@\n@@ -241,8 +245,13 @@\n@@ -275,7 +284,7 @@\n@@ -296,11 +305,11 @@\n@@ -313,6 +322,21 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/credentials.cpp",
+   "status": "modified",
+   "additions": 26,
+   "deletions": 2,
+   "patch": "@@ -3,7 +3,7 @@\n@@ -21,28 +21,38 @@\n@@ -52,9 +62,15 @@\n@@ -64,10 +80,12 @@\n@@ -76,6 +94,7 @@\n@@ -85,6 +104,7 @@\n@@ -102,7 +122,11 @@\n@@ -137,4 +161,4 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/local_uds_client_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 0,
+   "deletions": 4,
+   "patch": "@@ -11,9 +11,7 @@\n@@ -128,7 +126,6 @@\n@@ -141,7 +138,6 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/local_uds_server_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 8,
+   "patch": "@@ -12,9 +12,7 @@\n@@ -64,13 +62,12 @@\n@@ -95,13 +92,11 @@\n@@ -279,7 +274,6 @@\n@@ -374,7 +368,6 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/server_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 5,
+   "patch": "@@ -877,18 +877,14 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/tcp_client_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -173,7 +173,7 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/tcp_server_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -50,7 +50,7 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/udp_client_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -112,7 +112,7 @@"
+  },
+  {
+   "filename": "implementation/endpoints/src/udp_server_endpoint_impl.cpp",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 1,
+   "patch": "@@ -67,7 +67,7 @@\n@@ -852,6 +852,7 @@\n@@ -864,6 +865,7 @@"
+  },
+  {
+   "filename": "implementation/utility/src/wrappers_qnx.cpp",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 0,
+   "patch": "@@ -16,7 +16,12 @@\n@@ -58,7 +63,11 @@"
+  },
+  {
+   "filename": "interface/vsomeip/plugins/application_plugin.hpp",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 0,
+   "patch": "@@ -14,6 +14,12 @@"
+  },
+  {
+   "filename": "qnx/README.md",
+   "status": "added",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

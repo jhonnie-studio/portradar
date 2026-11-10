@@ -1,0 +1,108 @@
+{
+ "repo": "pistache",
+ "upstream": "pistacheio/pistache",
+ "branch": "qnx-v0.4.26",
+ "merge_base": "ddffda861aa49012dcda28f1362d0339e718cd52",
+ "ahead_by": 2,
+ "files": [
+  {
+   "filename": "include/pistache/emosandlibevdefs.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -39,7 +39,7 @@"
+  },
+  {
+   "filename": "include/pistache/pist_strerror_r.h",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -16,7 +16,7 @@"
+  },
+  {
+   "filename": "include/pistache/ps_sendfile.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 4,
+   "patch": "@@ -19,7 +19,7 @@\n@@ -34,23 +34,23 @@"
+  },
+  {
+   "filename": "include/pistache/pst_errno.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -23,6 +23,8 @@"
+  },
+  {
+   "filename": "include/pistache/winornix.h",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 1,
+   "patch": "@@ -135,6 +135,12 @@\n@@ -182,7 +188,7 @@"
+  },
+  {
+   "filename": "meson.build",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -21,7 +21,8 @@\n@@ -185,7 +186,7 @@"
+  },
+  {
+   "filename": "src/common/eventmeth.cc",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 3,
+   "patch": "@@ -1916,8 +1916,8 @@\n@@ -3549,7 +3549,7 @@"
+  },
+  {
+   "filename": "src/common/pist_check.cc",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 0,
+   "patch": "@@ -28,6 +28,9 @@\n@@ -131,6 +134,12 @@"
+  },
+  {
+   "filename": "src/common/pist_strerror_r.cc",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -261,7 +261,7 @@"
+  },
+  {
+   "filename": "src/common/ps_sendfile.cc",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -138,7 +138,7 @@"
+  },
+  {
+   "filename": "src/common/transport.cc",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 3,
+   "patch": "@@ -16,7 +16,7 @@\n@@ -51,7 +51,7 @@\n@@ -849,7 +849,6 @@"
+  },
+  {
+   "filename": "tests/headers_test.cc",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -571,7 +571,7 @@"
+  },
+  {
+   "filename": "tests/meson.build",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 1,
+   "patch": "@@ -2,7 +2,12 @@"
+  },
+  {
+   "filename": "version.txt",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -1 +1 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

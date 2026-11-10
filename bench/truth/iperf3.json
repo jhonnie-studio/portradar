@@ -1,0 +1,31 @@
+{
+ "repo": "iperf3",
+ "upstream": "esnet/iperf",
+ "branch": "qnx-3.7",
+ "merge_base": "dfcea9f6a09ead01089a3c9d20c7032f2c0af2c1",
+ "ahead_by": 3,
+ "files": [
+  {
+   "filename": "src/iperf_udp.c",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 4,
+   "patch": "@@ -381,8 +381,9 @@\n@@ -493,8 +494,9 @@"
+  },
+  {
+   "filename": "src/portable_endian.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -65,6 +65,10 @@"
+  },
+  {
+   "filename": "src/timer.h",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -30,7 +30,11 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

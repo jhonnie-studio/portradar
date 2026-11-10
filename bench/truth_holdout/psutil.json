@@ -1,0 +1,206 @@
+{
+ "repo": "psutil",
+ "upstream": "giampaolo/psutil",
+ "branch": "qnx-7.2.2",
+ "merge_base": "9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1",
+ "ahead_by": 14,
+ "files": [
+  {
+   "filename": "docs/index.rst",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -223,7 +223,7 @@\n@@ -293,7 +293,7 @@"
+  },
+  {
+   "filename": "psutil/__init__.py",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 0,
+   "patch": "@@ -63,6 +63,7 @@\n@@ -133,6 +134,11 @@"
+  },
+  {
+   "filename": "psutil/_common.py",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 1,
+   "patch": "@@ -37,7 +37,7 @@\n@@ -80,6 +80,7 @@\n@@ -102,6 +103,8 @@"
+  },
+  {
+   "filename": "psutil/_ntuples.py",
+   "status": "modified",
+   "additions": 27,
+   "deletions": 0,
+   "patch": "@@ -9,6 +9,7 @@\n@@ -427,3 +428,29 @@"
+  },
+  {
+   "filename": "psutil/_psqnx.py",
+   "status": "added",
+   "additions": 476,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,476 @@"
+  },
+  {
+   "filename": "psutil/_psutil_bsd.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -132,7 +132,7 @@"
+  },
+  {
+   "filename": "psutil/_psutil_osx.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -28,8 +28,9 @@"
+  },
+  {
+   "filename": "psutil/_psutil_qnx.c",
+   "status": "added",
+   "additions": 95,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,95 @@"
+  },
+  {
+   "filename": "psutil/arch/all/init.h",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -33,6 +33,8 @@"
+  },
+  {
+   "filename": "psutil/arch/bsd/proc.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -48,7 +48,7 @@"
+  },
+  {
+   "filename": "psutil/arch/freebsd/cpu.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -43,7 +43,7 @@"
+  },
+  {
+   "filename": "psutil/arch/freebsd/disk.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 4,
+   "patch": "@@ -62,10 +62,10 @@"
+  },
+  {
+   "filename": "psutil/arch/freebsd/proc_socks.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -370,8 +370,8 @@"
+  },
+  {
+   "filename": "psutil/arch/linux/heap.c",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 1,
+   "patch": "@@ -46,7 +46,7 @@"
+  },
+  {
+   "filename": "psutil/arch/osx/disk.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 3,
+   "patch": "@@ -114,7 +114,7 @@\n@@ -285,8 +285,9 @@"
+  },
+  {
+   "filename": "psutil/arch/posix/init.c",
+   "status": "modified",
+   "additions": 7,
+   "deletions": 5,
+   "patch": "@@ -52,12 +52,14 @@\n@@ -101,7 +103,7 @@\n@@ -159,7 +161,7 @@\n@@ -191,7 +193,7 @@"
+  },
+  {
+   "filename": "psutil/arch/posix/init.h",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 3,
+   "patch": "@@ -14,12 +14,12 @@\n@@ -33,7 +33,7 @@\n@@ -54,8 +54,11 @@"
+  },
+  {
+   "filename": "psutil/arch/posix/net.c",
+   "status": "modified",
+   "additions": 6,
+   "deletions": 1,
+   "patch": "@@ -25,7 +25,7 @@\n@@ -43,6 +43,11 @@"
+  },
+  {
+   "filename": "psutil/arch/posix/proc.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 0,
+   "patch": "@@ -49,6 +49,7 @@\n@@ -89,3 +90,4 @@"
+  },
+  {
+   "filename": "psutil/arch/qnx/cpu.c",
+   "status": "added",
+   "additions": 54,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,54 @@"
+  },
+  {
+   "filename": "psutil/arch/qnx/init.h",
+   "status": "added",
+   "additions": 18,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,18 @@"
+  },
+  {
+   "filename": "psutil/arch/qnx/net.c",
+   "status": "added",
+   "additions": 92,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,92 @@"
+  },
+  {
+   "filename": "psutil/arch/qnx/proc.c",
+   "status": "added",
+   "additions": 161,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,161 @@"
+  },
+  {
+   "filename": "psutil/arch/qnx/sys.c",
+   "status": "added",
+   "additions": 21,
+   "deletions": 0,
+   "patch": "@@ -0,0 +1,21 @@"
+  },
+  {
+   "filename": "psutil/arch/windows/cpu.c",
+   "status": "modified",
+   "additions": 3,
+   "deletions": 2,
+   "patch": "@@ -203,8 +203,9 @@"
+  },
+  {
+   "filename": "psutil/arch/windows/proc.c",
+   "status": "modified",
+   "additions": 2,
+   "deletions": 2,
+   "patch": "@@ -199,8 +199,8 @@"
+  },
+  {
+   "filename": "psutil/arch/windows/proc_info.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 6,
+   "patch": "@@ -26,12 +26,11 @@"
+  },
+  {
+   "filename": "setup.py",
+   "status": "modified",
+   "additions": 18,
+   "deletions": 0,
+   "patch": "@@ -63,6 +63,7 @@\n@@ -455,6 +456,23 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

@@ -1,0 +1,24 @@
+{
+ "repo": "libyaml",
+ "upstream": "yaml/libyaml",
+ "branch": "qnx-0.2.5",
+ "merge_base": "2c891fc7a770e8ba2fec34fc6b545c672beb37e6",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 0,
+   "patch": "@@ -81,11 +81,19 @@"
+  },
+  {
+   "filename": "tests/CMakeLists.txt",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 1,
+   "patch": "@@ -2,6 +2,11 @@\n@@ -24,4 +29,3 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

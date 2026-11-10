@@ -1,0 +1,9 @@
+{
+ "repo": "brotli",
+ "upstream": "google/brotli",
+ "branch": "qnx-v1.1.0",
+ "merge_base": "ed738e842d2fbdf2d6459e39267a633c4a9b2f5d",
+ "ahead_by": 0,
+ "files": [],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

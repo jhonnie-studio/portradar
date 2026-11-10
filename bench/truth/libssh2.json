@@ -1,0 +1,66 @@
+{
+ "repo": "libssh2",
+ "upstream": "libssh2/libssh2",
+ "branch": "qnx-libssh2-1.11.1",
+ "merge_base": "a312b43325e3383c865a87bb1d26cb52e3292641",
+ "ahead_by": 1,
+ "files": [
+  {
+   "filename": "CMakeLists.txt",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 1,
+   "patch": "@@ -117,6 +117,7 @@\n@@ -466,7 +467,9 @@"
+  },
+  {
+   "filename": "example/direct_tcpip.c",
+   "status": "modified",
+   "additions": 4,
+   "deletions": 0,
+   "patch": "@@ -25,6 +25,10 @@"
+  },
+  {
+   "filename": "example/scp.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -29,8 +29,13 @@"
+  },
+  {
+   "filename": "example/ssh2_agent_forwarding.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -29,6 +29,11 @@"
+  },
+  {
+   "filename": "example/ssh2_echo.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -24,6 +24,11 @@"
+  },
+  {
+   "filename": "example/ssh2_exec.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -26,6 +26,11 @@"
+  },
+  {
+   "filename": "example/tcpip-forward.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -25,6 +25,11 @@"
+  },
+  {
+   "filename": "example/x11.c",
+   "status": "modified",
+   "additions": 5,
+   "deletions": 0,
+   "patch": "@@ -12,6 +12,11 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

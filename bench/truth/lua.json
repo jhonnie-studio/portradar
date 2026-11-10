@@ -1,0 +1,9 @@
+{
+ "repo": "lua",
+ "upstream": "lua/lua",
+ "branch": "qnx_v5.4",
+ "merge_base": "cb88c1cd5d22fe7c56f4f374ded7c16f7cf14bf3",
+ "ahead_by": 0,
+ "files": [],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}

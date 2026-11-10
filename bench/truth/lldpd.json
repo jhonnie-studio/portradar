@@ -1,0 +1,66 @@
+{
+ "repo": "lldpd",
+ "upstream": "lldpd/lldpd",
+ "branch": "qnx-1.0.22",
+ "merge_base": "df8d7298598f4ff4cbb20957ccb4e8e2bde96f06",
+ "ahead_by": 6,
+ "files": [
+  {
+   "filename": "configure.ac",
+   "status": "modified",
+   "additions": 11,
+   "deletions": 0,
+   "patch": "@@ -164,6 +164,17 @@"
+  },
+  {
+   "filename": "m4/os.m4",
+   "status": "modified",
+   "additions": 1,
+   "deletions": 0,
+   "patch": "@@ -23,6 +23,7 @@"
+  },
+  {
+   "filename": "src/daemon/Makefile.am",
+   "status": "modified",
+   "additions": 8,
+   "deletions": 0,
+   "patch": "@@ -92,6 +92,14 @@"
+  },
+  {
+   "filename": "src/daemon/interfaces-bsd.c",
+   "status": "modified",
+   "additions": 25,
+   "deletions": 5,
+   "patch": "@@ -28,7 +28,7 @@\n@@ -89,7 +89,7 @@\n@@ -141,7 +141,7 @@\n@@ -360,10 +360,10 @@\n@@ -586,7 +586,11 @@\n@@ -620,11 +624,23 @@\n@@ -641,7 +657,11 @@"
+  },
+  {
+   "filename": "src/daemon/lldpd.c",
+   "status": "modified",
+   "additions": 47,
+   "deletions": 5,
+   "patch": "@@ -1821,7 +1821,21 @@\n@@ -1912,6 +1926,33 @@\n@@ -1947,10 +1988,11 @@"
+  },
+  {
+   "filename": "src/daemon/lldpd.h",
+   "status": "modified",
+   "additions": 12,
+   "deletions": 0,
+   "patch": "@@ -214,6 +214,11 @@\n@@ -226,6 +231,9 @@\n@@ -391,6 +399,10 @@"
+  },
+  {
+   "filename": "src/daemon/priv-bsd.c",
+   "status": "modified",
+   "additions": 9,
+   "deletions": 1,
+   "patch": "@@ -102,14 +102,22 @@"
+  },
+  {
+   "filename": "src/daemon/priv.c",
+   "status": "modified",
+   "additions": 166,
+   "deletions": 3,
+   "patch": "@@ -37,13 +37,14 @@\n@@ -188,6 +189,111 @@\n@@ -262,7 +368,7 @@\n@@ -324,6 +430,59 @@\n@@ -391,7 +550,11 @@"
+  }
+ ],
+ "note": "Patch bodies removed; only file names and hunk ranges are kept (enough for the backtest)."
+}
