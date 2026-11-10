@@ -2,6 +2,10 @@
 # Prove the generated scaffolds build for QNX 8.0: scan -> scaffold -> cross-build -> check the ELF.
 # Usage: verify/build-ports.sh [aarch64le|x86_64]   (after install-sdp.sh). Logs land in verify/logs/.
 set -eu
+if [ "$(uname)" = "Darwin" ]; then   # Apple Silicon: x86_64 Linux via colima + Rosetta
+  colima status --profile qnx >/dev/null 2>&1 || colima start --profile qnx --arch aarch64 --vm-type vz --vz-rosetta --cpu 4 --memory 6 --disk 40
+  export DOCKER_CONTEXT=colima-qnx
+fi
 ARCH="${1:-aarch64le}"
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(dirname "$HERE")
 mkdir -p "$HERE/logs"

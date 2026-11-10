@@ -4,6 +4,10 @@
 # (qnx-setup-*-linux.run) downloaded from myQNX into ~/Downloads.
 # The password is typed by you at the prompt; it is never stored in a file.
 set -eu
+if [ "$(uname)" = "Darwin" ]; then   # Apple Silicon: x86_64 Linux via colima + Rosetta
+  colima status --profile qnx >/dev/null 2>&1 || colima start --profile qnx --arch aarch64 --vm-type vz --vz-rosetta --cpu 4 --memory 6 --disk 40
+  export DOCKER_CONTEXT=colima-qnx
+fi
 HERE=$(cd "$(dirname "$0")" && pwd)
 RUN=$(ls ~/Downloads/qnx-setup-*-linux.run | tail -1)
 docker build --platform linux/amd64 -t portradar-qnx "$HERE"
