@@ -61,6 +61,10 @@ def main():
         + bar("Random file", ho["random_precision"], ho["file_precision"], f"{ho['random_precision']*100:.1f}%", "rand"),
         cards="".join(cards), per_rows=per_rows, idx_rows=idx_rows)
     (OUT / "index.html").write_text(page)
+    shutil.copy(ROOT / "site" / "try.html", OUT / "try.html")
+    (OUT / "py").mkdir()
+    for f in ("__init__.py", "rules.py", "scanner.py", "report.py", "scaffold.py", "calibration.json"):
+        shutil.copy(ROOT / "portradar" / f, OUT / "py" / f)
     print("site ->", OUT, len(list(OUT.rglob('*'))), "files")
 
 
@@ -93,7 +97,7 @@ footer{{color:var(--muted);font-size:13px;padding:48px 0}}
 @media (max-width:760px){{.stats,.grid,.two{{grid-template-columns:1fr 1fr}}.bar{{grid-template-columns:1fr 54px}}.bar .bl{{grid-column:1/-1}}}}
 @media (max-width:480px){{.stats,.grid,.two{{grid-template-columns:1fr}}}}
 </style></head><body><div class="w">
-<nav><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><path d="M16 16 L27 9" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="12" r="2" fill="#0f766e"/></svg>Port Radar<span style="margin-left:auto"></span><a href="#backtest">Backtest</a><a href="#index">Index</a><a href="#reports">Reports</a><a href="#agents">Agents</a></nav>
+<nav><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><path d="M16 16 L27 9" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="12" r="2" fill="#0f766e"/></svg>Port Radar<span style="margin-left:auto"></span><a href="#backtest">Backtest</a><a href="#index">Index</a><a href="#reports">Reports</a><a href="#agents">Agents</a><a href="try.html"><b>Try it in your browser</b></a></nav>
 <section class="hero">
 <h1>Know where your Linux code breaks on QNX 8.0, before you port it.</h1>
 <p class="lead">Point Port Radar at any C/C++ project. It flags the exact lines QNX will reject, explains each fix with evidence from real QNX ports, estimates the effort, and hands an AI agent a ready-made porting plan.</p>
@@ -102,7 +106,7 @@ cJSON: readiness 97/100 (grade A), ~0.9 h, 4 blockers, 5 findings in 4 of 101 fi
   [blocker] QNX101 C89/C90 standard forced (4)
   [review ] QNX107 Tests are not installed (1)
 <span class="k">wrote</span> report.html, PORTING-BRIEF.md, brief.json, qnx/</pre>
-<p class="sub">Those two findings are the two build changes QNX engineers made in their own cJSON port.</p>
+<p class="sub">Those two findings are the two build changes QNX engineers made in their own cJSON port. <a href="try.html">Scan any GitHub repo in your browser &rarr;</a></p>
 <div class="stats">
 <div class="st"><b>{prec}%</b><span>of flagged files really were patched by QNX engineers (held-out)</span></div>
 <div class="st"><b>{lift}&times;</b><span>better than picking files at random ({rand}%)</span></div>

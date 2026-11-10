@@ -71,7 +71,8 @@ SOURCE_RULES: list[Rule] = [
          patterns=(r"#\s*include\s*<sys/inotify\.h>", _w("inotify_init1?", "inotify_add_watch", "inotify_rm_watch"))),
     Rule("QNX006", "Linux kernel header", "header", "blocker", 60,
          "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX.",
-         "Gate the include and the code using it on __linux__, and provide a QNX path (io-sock, devctl, resource manager).",
+         "If this file is a Linux-only tool or backend, exclude it from the QNX build. Otherwise gate the include and the "
+         "code using it on __linux__ and provide a QNX path (io-sock, devctl, resource manager).",
          "QNX is a microkernel; Linux UAPI headers do not exist (Port Radar heuristic).", "high",
          patterns=(r"#\s*include\s*<linux/[\w/]+\.h>",)),
     Rule("QNX007", "prctl() is Linux-only", "syscall", "blocker", 20,

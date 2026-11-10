@@ -55,6 +55,7 @@ def build_brief(scan: dict, project: str | None = None) -> dict:
 
     steps = OrderedDict()
     for f in sorted(active, key=lambda f: (ORDER[f["severity"]],
+                                           -CALIBRATION.get(f["rule"], {}).get("precision", 0),
                                            CATEGORY_ORDER.index(f["category"]) if f["category"] in CATEGORY_ORDER else 99,
                                            f["rule"])):
         s = steps.setdefault(f["rule"], {"rule": f["rule"], "title": f["title"], "severity": f["severity"],
@@ -198,8 +199,8 @@ a{{color:var(--accent-2)}} footer{{margin-top:36px;color:var(--muted);font-size:
     <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
     <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
       stroke-dasharray="{dash:.1f} {ring:.1f}" transform="rotate(-90 60 60)"/>
-    <text x="60" y="58" text-anchor="middle" font-size="30" font-weight="700">{e['readiness']}</text>
-    <text x="60" y="78" text-anchor="middle" font-size="11" opacity=".7">readiness &middot; grade {e['grade']}</text>
+    <text x="60" y="60" text-anchor="middle" font-size="30" font-weight="700">{e['readiness']}</text>
+    <text x="60" y="78" text-anchor="middle" font-size="11" opacity=".7">grade {e['grade']}</text>
   </svg>
   <div>
     <div class="kpis">
