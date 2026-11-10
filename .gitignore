@@ -6,3 +6,4 @@ bench/index-src/
 build-qnx*/
 *.egg-info/
 .venv/
+site/dist/

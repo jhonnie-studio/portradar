@@ -1,0 +1,229 @@
+[
+ {
+  "project": "libmodbus",
+  "repo": "stephane/libmodbus",
+  "commit": "a9b025d",
+  "loc": 8316,
+  "files": 24,
+  "readiness": 99,
+  "grade": "A",
+  "hours": 0.2,
+  "blockers": 0,
+  "findings": 2,
+  "files_flagged": 2,
+  "opportunities": 2,
+  "top": [
+   "Sockets need libsocket",
+   "Platform list without QNX"
+  ]
+ },
+ {
+  "project": "paho.mqtt.c",
+  "repo": "eclipse-paho/paho.mqtt.c",
+  "commit": "4a939dd",
+  "loc": 64373,
+  "files": 115,
+  "readiness": 96,
+  "grade": "A",
+  "hours": 1.2,
+  "blockers": 0,
+  "findings": 6,
+  "files_flagged": 4,
+  "opportunities": 114,
+  "top": [
+   "CMAKE_SYSTEM_PROCESSOR is 'unknown' on QNX",
+   "Platform dispatch in CMake without QNX",
+   "Platform list without QNX"
+  ]
+ },
+ {
+  "project": "nng",
+  "repo": "nanomsg/nng",
+  "commit": "caf6f9f",
+  "loc": 113591,
+  "files": 325,
+  "readiness": 88,
+  "grade": "B",
+  "hours": 3.9,
+  "blockers": 2,
+  "findings": 13,
+  "files_flagged": 9,
+  "opportunities": 10,
+  "top": [
+   "eventfd is Linux-only",
+   "Sockets need libsocket",
+   "Platform dispatch in CMake without QNX"
+  ]
+ },
+ {
+  "project": "libgpiod",
+  "repo": "brgl/libgpiod",
+  "commit": "ff4b298",
+  "loc": 38584,
+  "files": 237,
+  "readiness": 76,
+  "grade": "C",
+  "hours": 8.1,
+  "blockers": 11,
+  "findings": 16,
+  "files_flagged": 9,
+  "opportunities": 2,
+  "top": [
+   "Linux kernel header",
+   "prctl() is Linux-only",
+   "Missing implicit include"
+  ]
+ },
+ {
+  "project": "open62541",
+  "repo": "open62541/open62541",
+  "commit": "a8685a7",
+  "loc": 411352,
+  "files": 721,
+  "readiness": 72,
+  "grade": "C",
+  "hours": 9.8,
+  "blockers": 7,
+  "findings": 40,
+  "files_flagged": 17,
+  "opportunities": 6,
+  "top": [
+   "epoll is Linux-only",
+   "eventfd is Linux-only",
+   "Sockets need libsocket"
+  ]
+ },
+ {
+  "project": "nginx",
+  "repo": "nginx/nginx",
+  "commit": "2a3a19c",
+  "loc": 258442,
+  "files": 414,
+  "readiness": 71,
+  "grade": "C",
+  "hours": 10.1,
+  "blockers": 12,
+  "findings": 15,
+  "files_flagged": 10,
+  "opportunities": 53,
+  "top": [
+   "Linux kernel header",
+   "epoll is Linux-only",
+   "prctl() is Linux-only"
+  ]
+ },
+ {
+  "project": "cyclonedds",
+  "repo": "eclipse-cyclonedds/cyclonedds",
+  "commit": "179ae6f",
+  "loc": 396317,
+  "files": 997,
+  "readiness": 65,
+  "grade": "C",
+  "hours": 13.0,
+  "blockers": 9,
+  "findings": 57,
+  "files_flagged": 34,
+  "opportunities": 3,
+  "top": [
+   "epoll is Linux-only",
+   "#error reached on QNX",
+   "Sockets need libsocket"
+  ]
+ },
+ {
+  "project": "redis",
+  "repo": "redis/redis",
+  "commit": "5364030",
+  "loc": 431066,
+  "files": 880,
+  "readiness": 62,
+  "grade": "C",
+  "hours": 14.3,
+  "blockers": 25,
+  "findings": 104,
+  "files_flagged": 30,
+  "opportunities": 32,
+  "top": [
+   "C89/C90 standard forced",
+   "Raw Linux syscall",
+   "#error reached on QNX"
+  ]
+ },
+ {
+  "project": "libzmq",
+  "repo": "zeromq/libzmq",
+  "commit": "4649337",
+  "loc": 86751,
+  "files": 499,
+  "readiness": 61,
+  "grade": "C",
+  "hours": 14.8,
+  "blockers": 19,
+  "findings": 40,
+  "files_flagged": 12,
+  "opportunities": 16,
+  "top": [
+   "Linux kernel header",
+   "epoll is Linux-only",
+   "eventfd is Linux-only"
+  ]
+ },
+ {
+  "project": "libcoap",
+  "repo": "obgm/libcoap",
+  "commit": "3479c58",
+  "loc": 110728,
+  "files": 225,
+  "readiness": 18,
+  "grade": "D",
+  "hours": 52.2,
+  "blockers": 29,
+  "findings": 31,
+  "files_flagged": 13,
+  "opportunities": 25,
+  "top": [
+   "Linux kernel header",
+   "epoll is Linux-only",
+   "timerfd is Linux-only"
+  ]
+ },
+ {
+  "project": "can-utils",
+  "repo": "linux-can/can-utils",
+  "commit": "834ceef",
+  "loc": 38777,
+  "files": 102,
+  "readiness": 8,
+  "grade": "E",
+  "hours": 77.5,
+  "blockers": 106,
+  "findings": 129,
+  "files_flagged": 55,
+  "opportunities": 7,
+  "top": [
+   "Linux kernel header",
+   "epoll is Linux-only",
+   "Sockets need libsocket"
+  ]
+ },
+ {
+  "project": "fluent-bit",
+  "repo": "fluent/fluent-bit",
+  "commit": "d9464c0",
+  "loc": 2779621,
+  "files": 6219,
+  "readiness": 1,
+  "grade": "E",
+  "hours": 144.4,
+  "blockers": 88,
+  "findings": 838,
+  "files_flagged": 282,
+  "opportunities": 173,
+  "top": [
+   "C89/C90 standard forced",
+   "Linux kernel header",
+   "epoll is Linux-only"
+  ]
+ }
+]
