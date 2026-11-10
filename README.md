@@ -93,6 +93,14 @@ It provides three tools:
 - `portradar_explain` explains a rule and its evidence.
 - `portradar_scaffold` writes the QNX build scaffold.
 
+## Try it in your browser
+
+`site/try.html` runs the unmodified Port Radar Python inside the browser via Pyodide. It pulls a public GitHub repo's C/C++ and build files directly from GitHub, and nothing goes to a server. Build the site with `python3 site/build.py` and open `site/dist/try.html`. It is also published with the GitHub Pages site.
+
+## Codelab
+
+[`docs/codelab.md`](docs/codelab.md) is "Predict your QNX 8.0 port before you start", a 30-minute walkthrough. It covers scanning, the classic fixes, the real-time upgrades (pulse timers instead of sleep loops), the SDP 8.0 build, and agent hand-off.
+
 ## Install and use
 
 ```
@@ -128,7 +136,10 @@ Fixes the brief implies are wired in automatically: `-DCMAKE_C_STANDARD=99`, `-l
 |---|---|
 | Scanner, report, MCP server, CLI | Tested: 34 unit and end-to-end tests (`python3 -m unittest discover -s tests`) |
 | Backtest numbers | Reproducible from public GitHub data with the scripts in `bench/` |
-| Scaffold builds on QNX SDP 8.0 / QEMU | **Pending.** Will be run with a QNX Everywhere license before submission |
+| Python 3.10 and 3.15 | Test suite passes on both |
+| In-browser scanner (Pyodide) | Tested: cJSON scanned in 6 s with the same result as the CLI |
+| Verification harness (`verify/`) | x86_64 Ubuntu container on Apple Silicon (colima + Rosetta) tested up to scan and scaffold |
+| Scaffold builds on QNX SDP 8.0 | **Pending.** `verify/install-sdp.sh` + `verify/build-ports.sh` will run with a QNX Everywhere license before submission |
 
 ## Testing
 
