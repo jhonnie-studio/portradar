@@ -52,7 +52,8 @@ else
 fi
 cmake --build build-qnx${{ARCH:+-$ARCH}} -j4 2>&1 | tee qnx/build-$ARCH.log"""
 
-AUTOTOOLS_BODY = """if [ "$ARCH" = "native" ]; then
+AUTOTOOLS_BODY = """[ -x ./configure ] || {{ if [ -x ./autogen.sh ]; then ./autogen.sh; else autoreconf -fi; fi; }}
+if [ "$ARCH" = "native" ]; then
   ./configure {cfg}
 else
   : "${{QNX_TARGET:?source qnxsdp-env.sh first}}"
