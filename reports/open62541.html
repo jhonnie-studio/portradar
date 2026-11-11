@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port Radar: open62541</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#e1e6eb;--accent:#0f766e;--accent-2:#1d4ed8;
+--block:#b42318;--link:#7c3aed;--review:#1d4ed8;--opp:#0f766e;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#151b23;--ink:#e6edf3;--muted:#9aa7b4;
+--line:#26303b;--accent:#2dd4bf;--accent-2:#60a5fa;--block:#f87171;--link:#c4b5fd;--review:#93c5fd;--opp:#5eead4;--code:#1c2430}}
+:root[data-theme="dark"]{--bg:#0d1117;--card:#151b23;--ink:#e6edf3;--muted:#9aa7b4;--line:#26303b;--accent:#2dd4bf;--accent-2:#60a5fa;
+--block:#f87171;--link:#c4b5fd;--review:#93c5fd;--opp:#5eead4;--code:#1c2430}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.logo{width:26px;height:26px} h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.01em} .sub{color:var(--muted);margin:0 0 22px}
+.hero{display:grid;grid-template-columns:180px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ring text{fill:var(--ink)} .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:center}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px} .kpi b{display:block;font-size:24px} .kpi span{color:var(--muted);font-size:12.5px}
+.note{margin:14px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:30px 0 12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.step summary{display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.step summary::-webkit-details-marker{display:none}
+.n{color:var(--muted);font-variant-numeric:tabular-nums;width:22px} .t{font-weight:600;flex:1} .c{color:var(--muted);font-size:13px}
+.pill{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.sev-blocker .pill{color:var(--block)} .sev-link .pill{color:var(--link)} .sev-review .pill{color:var(--review)}
+.body{padding:0 16px 14px 46px} .body p{margin:6px 0} .msg{color:var(--muted)} .ev{font-size:13px;color:var(--muted)}
+.conf{margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--code)}
+ul.sites{list-style:none;padding:0;margin:10px 0 0} ul.sites li{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0;border-top:1px dashed var(--line)}
+code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace} .loc{color:var(--accent-2)} .snip{background:var(--code);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.more{color:var(--muted);font-size:13px} .opp li{margin:6px 0} .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+a{color:var(--accent-2)} footer{margin-top:36px;color:var(--muted);font-size:12.5px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.body{padding-left:16px}}
+</style></head><body><div class="wrap">
+<header class="top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/><path d="M16 16 L27 9" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="12" r="2" fill="#0f766e"/></svg>Port Radar &middot; QNX 8.0 porting brief</header>
+<h1>open62541</h1>
+<p class="sub">Where will this Linux code break on QNX 8.0, and what does it take to fix it? Generated 2026-11-11T15:16:23+00:00 by portradar 0.1.0.</p>
+<section class="hero">
+  <svg class="ring" viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Readiness 72 of 100">
+    <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
+    <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="235.2 326.7" transform="rotate(-90 60 60)"/>
+    <text x="60" y="60" text-anchor="middle" font-size="30" font-weight="700">72</text>
+    <text x="60" y="78" text-anchor="middle" font-size="11" opacity=".7">grade C</text>
+  </svg>
+  <div>
+    <div class="kpis">
+      <div class="kpi"><b>9.8 h</b><span>estimated porting effort</span></div>
+      <div class="kpi"><b>7</b><span>blockers</span></div>
+      <div class="kpi"><b>17</b><span>of 721 files to touch</span></div>
+      <div class="kpi"><b>6</b><span>real-time upgrades</span></div>
+    </div>
+    <p class="note">411,352 lines scanned. 7 Linux-only sites are already compiled out on QNX and are not counted.
+    Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence.</p>
+  </div>
+</section>
+<h2>Porting plan, in order</h2>
+
+<details class="step sev-blocker" open>
+  <summary><span class="n">1</span><span class="pill">Blocker</span>
+    <span class="t">epoll is Linux-only</span><span class="c">6 sites</span></summary>
+  <div class="body">
+    <p class="msg">epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way.</p>
+    <p><b>Fix.</b> Use poll()/select() for simple loops, ionotify() with the resource-manager event model for the full readiness model, or link the qnx-ports epoll compatibility library.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md</a> &middot; <a href="https://github.com/qnx-ports/epoll">qnx-ports/epoll</a><br><b>Backtest.</b> No backtest data yet for this rule. <span class="conf">confidence: high</span></p>
+    <ul class="sites"><li><code class="loc">arch/posix/eventloop_posix.c:219</code><code class="snip">el-&gt;epollfd = epoll_create1(0);</code></li><li><code class="loc">arch/posix/eventloop_posix.c:236</code><code class="snip">err = epoll_ctl(el-&gt;epollfd, EPOLL_CTL_ADD, el-&gt;selfpipe[0], &amp;event);</code></li><li><code class="loc">arch/posix/eventloop_posix.c:920</code><code class="snip">int err = epoll_ctl(el-&gt;epollfd, EPOLL_CTL_ADD, rfd-&gt;fd, &amp;event);</code></li><li><code class="loc">arch/posix/eventloop_posix.c:942</code><code class="snip">int err = epoll_ctl(el-&gt;epollfd, EPOLL_CTL_MOD, rfd-&gt;fd, &amp;event);</code></li><li><code class="loc">arch/posix/eventloop_posix.c:955</code><code class="snip">int res = epoll_ctl(el-&gt;epollfd, EPOLL_CTL_DEL, rfd-&gt;fd, NULL);</code></li><li><code class="loc">arch/posix/eventloop_posix.c:979</code><code class="snip">int events = epoll_wait(el-&gt;epollfd, epoll_events, 64, timeout);</code></li></ul>
+  </div>
+</details>
+<details class="step sev-blocker" open>
+  <summary><span class="n">2</span><span class="pill">Blocker</span>
+    <span class="t">eventfd is Linux-only</span><span class="c">1 site</span></summary>
+  <div class="body">
+    <p class="msg">QNX has no eventfd; the 64-bit counter semantics need a shim.</p>
+    <p><b>Fix.</b> Add a small eventfd shim (pipe + counter) gated on __QNX__, or signal with a QNX pulse.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md</a><br><b>Backtest.</b> No backtest data yet for this rule. <span class="conf">confidence: high</span></p>
+    <ul class="sites"><li><code class="loc">arch/zephyr/eventloop_zephyr.c:140</code><code class="snip">el-&gt;ef = eventfd(0, EFD_NONBLOCK);</code></li></ul>
+  </div>
+</details>
+<details class="step sev-link" open>
+  <summary><span class="n">3</span><span class="pill">Link</span>
+    <span class="t">Sockets need libsocket</span><span class="c">3 sites</span></summary>
+  <div class="body">
+    <p class="msg">On QNX the BSD socket API lives in libsocket, not libc. Without -lsocket the link fails with undefined socket symbols.</p>
+    <p><b>Fix.</b> Link socket explicitly for QNX (CMake: if(QNX) target_link_libraries(&lt;tgt&gt; socket)). Autotools projects with AC_SEARCH_LIBS(socket, ...) usually find it on their own.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 2 of 16 files this rule flagged (e.g. libusb, lldpd). <span class="conf">confidence: high</span></p>
+    <ul class="sites"><li><code class="loc">CMakeLists.txt:1</code><code class="snip">(targets here compile sources that call the BSD socket API)</code></li><li><code class="loc">examples/CMakeLists.txt:1</code><code class="snip">(targets here compile sources that call the BSD socket API)</code></li><li><code class="loc">tests/fuzz/CMakeLists.txt:1</code><code class="snip">(targets here compile sources that call the BSD socket API)</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">4</span><span class="pill">Review</span>
+    <span class="t">Platform dispatch in CMake without QNX</span><span class="c">4 sites</span></summary>
+  <div class="body">
+    <p class="msg">CMake branches on the OS (APPLE, Linux) but never mentions QNX.</p>
+    <p><b>Fix.</b> Add an if(QNX) / CMAKE_SYSTEM_NAME STREQUAL &quot;QNX&quot; branch where needed (CMAKE_SYSTEM_NAME is &#x27;QNX&#x27;).</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. c-ares, libssh2). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">CMakeLists.txt:809</code><code class="snip">if(APPLE)</code></li><li><code class="loc">arch/posix/posix.cmake:21</code><code class="snip">if(NOT APPLE AND (NOT ${CMAKE_SYSTEM_NAME} MATCHES &quot;OpenBSD&quot;) AND NOT ANDROID_NDK_TOOLCHAIN_INCLUDED)</code></li><li><code class="loc">examples/CMakeLists.txt:139</code><code class="snip">if(CMAKE_SYSTEM_NAME STREQUAL &quot;Linux&quot; OR WIN32)</code></li><li><code class="loc">tests/CMakeLists.txt:18</code><code class="snip">if(NOT WIN32 AND NOT APPLE AND NOT (CMAKE_HOST_SYSTEM_NAME MATCHES &quot;OpenBSD&quot;) AND NOT (CMAKE_HOST_SYSTEM_NAME MATCHES &quot;F</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">5</span><span class="pill">Review</span>
+    <span class="t">Tests are not installed</span><span class="c">1 site</span></summary>
+  <div class="body">
+    <p class="msg">QNX ports run the test suite on the target, so tests must be installed. QNX engineers added install() rules for tests in cJSON, jansson and libuv.</p>
+    <p><b>Fix.</b> Add if(QNX) install(TARGETS &lt;tests&gt; DESTINATION bin/&lt;pkg&gt;_tests) plus test data.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/cJSON">qnx-ports/cJSON</a> &middot; <a href="https://github.com/qnx-ports/jansson">qnx-ports/jansson</a> &middot; <a href="https://github.com/qnx-ports/libuv">qnx-ports/libuv</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. cJSON, nghttp2). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">tests/CMakeLists.txt:1</code><code class="snip">(tests are built here but never installed to the target)</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">6</span><span class="pill">Review</span>
+    <span class="t">Missing implicit include</span><span class="c">3 sites</span></summary>
+  <div class="body">
+    <p class="msg">This file uses fd_set but never includes &lt;sys/select.h&gt; (directly or via project headers). glibc pulls it in transitively; QNX headers do not. QNX engineers added exactly these includes in libssh2, iperf3 and unbound.</p>
+    <p><b>Fix.</b> Add #include &lt;{hdr}&gt; (gated on __QNX__ if you want a minimal upstream diff).</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/libssh2">qnx-ports/libssh2</a> &middot; <a href="https://github.com/qnx-ports/iperf3">qnx-ports/iperf3</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 9 of 25 files this rule flagged (e.g. iperf3, libssh2, unbound). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">arch/lwip/eventloop_lwip.c:921</code><code class="snip">setFDSets(UA_EventLoopLWIP *el, fd_set *readset, fd_set *writeset, fd_set *errset) {</code></li><li><code class="loc">arch/lwip/eventloop_lwip.c:970</code><code class="snip">struct timeval tmptv = {</code></li><li><code class="loc">arch/zephyr/eventloop_zephyr.c:647</code><code class="snip">struct timeval tmptv = {(long)(listenTimeout / UA_DATETIME_SEC),</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">7</span><span class="pill">Review</span>
+    <span class="t">Platform list without QNX</span><span class="c">18 sites</span></summary>
+  <div class="body">
+    <p class="msg">This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding &#x27;|| defined(__QNX__)&#x27; to lists like this is the single most common change in qnx-ports patches.</p>
+    <p><b>Fix.</b> Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/libuv">qnx-ports/libuv</a> &middot; <a href="https://github.com/qnx-ports/dnsmasq">qnx-ports/dnsmasq</a> &middot; <a href="https://github.com/qnx-ports/dhcpcd">qnx-ports/dhcpcd</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">arch/lwip/eventloop_lwip.c:246</code><code class="snip">#if defined(UA_ARCHITECTURE_LWIP) &amp;&amp; !defined(UA_ARCHITECTURE_FREERTOS) &amp;&amp; !defined(__APPLE__) &amp;&amp; !defined(__MACH__)</code></li><li><code class="loc">arch/lwip/eventloop_lwip.c:497</code><code class="snip">#if defined(UA_ARCHITECTURE_LWIP) &amp;&amp; !defined(UA_ARCHITECTURE_FREERTOS) &amp;&amp; !defined(__APPLE__) &amp;&amp; !defined(__MACH__)</code></li><li><code class="loc">arch/lwip/eventloop_lwip.c:511</code><code class="snip">#if defined(UA_ARCHITECTURE_LWIP) &amp;&amp; !defined(UA_ARCHITECTURE_FREERTOS) &amp;&amp; !defined(__APPLE__) &amp;&amp; !defined(__MACH__)</code></li><li><code class="loc">arch/lwip/eventloop_lwip.h:281</code><code class="snip">#if defined(UA_ARCHITECTURE_LWIP) &amp;&amp; !defined(__APPLE__) &amp;&amp; !defined(__MACH__)</code></li><li><code class="loc">arch/posix/clock_posix.c:21</code><code class="snip">#if defined(__APPLE__) &amp;&amp; defined(__MACH__)</code></li><li><code class="loc">arch/posix/clock_posix.c:53</code><code class="snip">#if defined(__APPLE__) &amp;&amp; defined(__MACH__)</code></li><li><code class="loc">arch/posix/eventloop_posix.h:56</code><code class="snip">#if defined(__unix__) || (defined(__APPLE__) &amp;&amp; defined(__MACH__))</code></li><li><code class="loc">arch/posix/eventloop_posix.h:58</code><code class="snip"># if defined(BSD)</code></li><li><code class="loc">plugins/crypto/ua_certificategroup_filestore.c:18</code><code class="snip">#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || defined(__APPLE__) || defined(__OpenBSD__)</code></li><li><code class="loc">plugins/include/open62541/plugin/certificategroup_default.h:42</code><code class="snip">#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || defined(__APPLE__) || defined(__OpenBSD__)</code></li><li><code class="loc">plugins/ua_config_json.c:1037</code><code class="snip">#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || defined(__APPLE__) || defined(__OpenBSD__)</code></li><li><code class="loc">tests/encryption/check_certificategroup.c:29</code><code class="snip">#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || \</code></li><li class="more">+6 more in the JSON brief</li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">8</span><span class="pill">Review</span>
+    <span class="t">Linux-only clock id</span><span class="c">4 sites</span></summary>
+  <div class="body">
+    <p class="msg">CLOCK_MONOTONIC_RAW, CLOCK_BOOTTIME and the *_COARSE clocks are Linux extensions.</p>
+    <p><b>Fix.</b> Use CLOCK_MONOTONIC (or ClockCycles() for cycle-accurate timing).</p>
+    <p class="ev"><b>Evidence.</b> Port Radar heuristic (verify on SDP)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 0 of 1 files this rule flagged. <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">arch/lwip/eventloop_lwip.c:252</code><code class="snip">el-&gt;clockSourceMonotonic = CLOCK_MONOTONIC_RAW;</code></li><li><code class="loc">arch/posix/clock_posix.c:67</code><code class="snip">clock_gettime(CLOCK_MONOTONIC_RAW, &amp;ts);</code></li><li><code class="loc">arch/posix/eventloop_glib.c:533</code><code class="snip">el-&gt;clockSourceMonotonic = CLOCK_MONOTONIC_RAW;</code></li><li><code class="loc">arch/posix/eventloop_posix.c:592</code><code class="snip">el-&gt;clockSourceMonotonic = CLOCK_MONOTONIC_RAW;</code></li></ul>
+  </div>
+</details>
+<h2>Real-time upgrade opportunities</h2>
+<div class="card"><ul class="opp"><li><code class="loc">tests/check_eventloop_mqtt_lws.c:63</code> <b>Sleep-polling loop</b> &mdash; Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer&#x27;s priority.</li><li><code class="loc">tests/multithreading/check_mt_addDeleteObject.c:91</code> <b>Sleep-polling loop</b> &mdash; Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer&#x27;s priority.</li><li><code class="loc">tests/server/check_discovery_mdnsd.c:2061</code> <b>Sleep-polling loop</b> &mdash; Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer&#x27;s priority.</li><li><code class="loc">tests/server/check_session_errorpaths.c:418</code> <b>Sleep-polling loop</b> &mdash; Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer&#x27;s priority.</li><li><code class="loc">arch/posix/eventloop_posix.c:1060</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">tests/check_eventloop.c:86</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li></ul></div>
+<h2>Validation gate</h2>
+<div class="card"><ol><li>Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.</li><li>Run the project&#x27;s own test suite on the QNX target; record pass/fail counts.</li><li>Link and run one small downstream program against the installed result.</li><li>Do not claim a fix works until the command output proves it.</li></ol></div>
+<footer>Port Radar is open source (Apache-2.0). Rules cite QNX platform facts and patches QNX engineers wrote in the qnx-ports GitHub org.
+Machine-readable brief: <code>portradar.brief/1</code>.</footer>
+</div></body></html>

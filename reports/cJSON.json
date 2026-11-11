@@ -1,0 +1,94 @@
+{
+ "schema": "portradar.brief/1",
+ "tool": "portradar 0.1.0",
+ "generated": "2026-11-11T15:16:09+00:00",
+ "project": "cJSON",
+ "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
+ "stats": {
+  "files_scanned": 101,
+  "source_files": 95,
+  "build_files": 6,
+  "loc": 21346,
+  "findings": 5,
+  "files_flagged": 4,
+  "guarded": 0,
+  "opportunities": 0,
+  "by_severity": {
+   "blocker": 4,
+   "review": 1
+  },
+  "already_qnx_aware_files": 0
+ },
+ "estimate": {
+  "hours": 0.9,
+  "grade": "A",
+  "readiness": 97,
+  "model": "first occurrence of a rule in a file = rule effort; repeats = 2 min. A rough triage aid, not a quote."
+ },
+ "plan": [
+  {
+   "rule": "QNX101",
+   "title": "C89/C90 standard forced",
+   "severity": "blocker",
+   "category": "build",
+   "fix": "Raise to C99 (e.g. -DCMAKE_C_STANDARD=99) or gate the flag: if(QNX) list(REMOVE_ITEM ... -std=c89).",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md ; https://github.com/qnx-ports/cJSON",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 6 files this rule flagged (e.g. c-ares, cJSON).",
+   "sites": [
+    {
+     "file": "CMakeLists.txt",
+     "line": 23,
+     "snippet": "-std=c89",
+     "message": "QNX 8.0 system headers use C99 'inline'; any translation unit compiled at -std=c89/c90 fails in <stdlib.h>."
+    },
+    {
+     "file": "Makefile",
+     "line": 37,
+     "snippet": "R_CFLAGS = -fPIC -std=c89 -pedantic -Wall -Werror -Wstrict-prototypes -Wwrite-strings -Wshadow -Winit-self -Wcast-align -Wformat=2 -Wmissing-prototypes -Wstrict",
+     "message": "QNX 8.0 system headers use C99 'inline'; any translation unit compiled at -std=c89/c90 fails in <stdlib.h>."
+    },
+    {
+     "file": "tests/unity/extras/fixture/test/Makefile",
+     "line": 40,
+     "snippet": "$(CC) $(CFLAGS) $(DEFINES) $(SRC) $(INC_DIR) -o $(TARGET) -std=c89 && ./$(TARGET)",
+     "message": "QNX 8.0 system headers use C99 'inline'; any translation unit compiled at -std=c89/c90 fails in <stdlib.h>."
+    },
+    {
+     "file": "tests/unity/extras/fixture/test/Makefile",
+     "line": 41,
+     "snippet": "$(CC) $(CFLAGS) $(DEFINES) $(SRC) $(INC_DIR) -o $(TARGET) -D UNITY_EXCLUDE_STDLIB_MALLOC -std=c89",
+     "message": "QNX 8.0 system headers use C99 'inline'; any translation unit compiled at -std=c89/c90 fails in <stdlib.h>."
+    }
+   ]
+  },
+  {
+   "rule": "QNX107",
+   "title": "Tests are not installed",
+   "severity": "review",
+   "category": "packaging",
+   "fix": "Add if(QNX) install(TARGETS <tests> DESTINATION bin/<pkg>_tests) plus test data.",
+   "source": "https://github.com/qnx-ports/cJSON ; https://github.com/qnx-ports/jansson ; https://github.com/qnx-ports/libuv",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. cJSON, nghttp2).",
+   "sites": [
+    {
+     "file": "tests/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(tests are built here but never installed to the target)",
+     "message": "QNX ports run the test suite on the target, so tests must be installed. QNX engineers added install() rules for tests in cJSON, jansson and libuv."
+    }
+   ]
+  }
+ ],
+ "guarded": [],
+ "info": [],
+ "realtime_opportunities": [],
+ "validation_gate": [
+  "Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.",
+  "Run the project's own test suite on the QNX target; record pass/fail counts.",
+  "Link and run one small downstream program against the installed result.",
+  "Do not claim a fix works until the command output proves it."
+ ],
+ "disclaimer": "Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence."
+}

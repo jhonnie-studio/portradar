@@ -1,0 +1,389 @@
+{
+ "schema": "portradar.brief/1",
+ "tool": "portradar 0.1.0",
+ "generated": "2026-11-11T15:16:10+00:00",
+ "project": "dnsmasq",
+ "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
+ "stats": {
+  "files_scanned": 58,
+  "source_files": 54,
+  "build_files": 4,
+  "loc": 49179,
+  "findings": 18,
+  "files_flagged": 6,
+  "guarded": 20,
+  "opportunities": 7,
+  "by_severity": {
+   "blocker": 8,
+   "review": 10
+  },
+  "already_qnx_aware_files": 0
+ },
+ "estimate": {
+  "hours": 3.9,
+  "grade": "B",
+  "readiness": 88,
+  "model": "first occurrence of a rule in a file = rule effort; repeats = 2 min. A rough triage aid, not a quote."
+ },
+ "plan": [
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "severity": "blocker",
+   "category": "header",
+   "fix": "If this file is a Linux-only tool or backend, exclude it from the QNX build. Otherwise gate the include and the code using it on __linux__ and provide a QNX path (io-sock, devctl, resource manager).",
+   "source": "QNX is a microkernel; Linux UAPI headers do not exist (Port Radar heuristic).",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 0 of 9 files this rule flagged.",
+   "sites": [
+    {
+     "file": "contrib/lease-tools/dhcp_lease_time.c",
+     "line": 37,
+     "snippet": "#include <linux/types.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/lease-tools/dhcp_lease_time.c",
+     "line": 38,
+     "snippet": "#include <linux/netlink.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/lease-tools/dhcp_lease_time.c",
+     "line": 39,
+     "snippet": "#include <linux/rtnetlink.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/lease-tools/dhcp_release.c",
+     "line": 47,
+     "snippet": "#include <linux/types.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/lease-tools/dhcp_release.c",
+     "line": 48,
+     "snippet": "#include <linux/netlink.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/lease-tools/dhcp_release.c",
+     "line": 49,
+     "snippet": "#include <linux/rtnetlink.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/leasequery/leasequery.c",
+     "line": 36,
+     "snippet": "#include <linux/types.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    },
+    {
+     "file": "contrib/leasequery/leasequery.c",
+     "line": 37,
+     "snippet": "#include <linux/capability.h>",
+     "message": "<linux/...> headers are Linux kernel UAPI headers and are absent on QNX."
+    }
+   ]
+  },
+  {
+   "rule": "QNX026",
+   "title": "Platform list without QNX",
+   "severity": "review",
+   "category": "platform-guard",
+   "fix": "Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.",
+   "source": "https://github.com/qnx-ports/libuv ; https://github.com/qnx-ports/dnsmasq ; https://github.com/qnx-ports/dhcpcd",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq).",
+   "sites": [
+    {
+     "file": "src/bpf.c",
+     "line": 30,
+     "snippet": "#if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 212,
+     "snippet": "#   if defined(__FreeBSD__) || defined (__OpenBSD__) || defined(__DragonFly__) || defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 214,
+     "snippet": "#   elif defined(__sun__) || defined (__sun)",
+     "message": "This conditional enumerates other Unix platforms (__sun, __sun__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 224,
+     "snippet": "#   if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 280,
+     "snippet": "#elif defined(__FreeBSD__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __FreeBSD_kernel__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 306,
+     "snippet": "#elif defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 311,
+     "snippet": "#elif defined(__sun) || defined(__sun__)",
+     "message": "This conditional enumerates other Unix platforms (__sun, __sun__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/config.h",
+     "line": 383,
+     "snippet": "#  elif defined (__FreeBSD__) && __FreeBSD__ + 0 >= 15",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/dnsmasq.h",
+     "line": 40,
+     "snippet": "#if defined(__sun) || defined(__sun__)",
+     "message": "This conditional enumerates other Unix platforms (__sun, __sun__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/dnsmasq.h",
+     "line": 128,
+     "snippet": "#if defined(__OpenBSD__) || defined(__NetBSD__) || defined(__sun__) || defined (__sun) || defined (__ANDROID__)",
+     "message": "This conditional enumerates other Unix platforms (__ANDROID__, __NetBSD__, __OpenBSD__, __sun, __sun__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    }
+   ]
+  }
+ ],
+ "guarded": [
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/inotify.c",
+   "line": 20,
+   "guard": "feature-gated (defined(HAVE_INOTIFY))"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/inotify.c",
+   "line": 92,
+   "guard": "feature-gated (defined(HAVE_INOTIFY))"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/inotify.c",
+   "line": 121,
+   "guard": "feature-gated (defined(HAVE_INOTIFY))"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/inotify.c",
+   "line": 207,
+   "guard": "feature-gated (defined(HAVE_INOTIFY))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/dnsmasq.h",
+   "line": 148,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/dnsmasq.h",
+   "line": 149,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/dnsmasq.h",
+   "line": 150,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/ipset.c",
+   "line": 26,
+   "guard": "feature-gated (defined(HAVE_LINUX_IPSET))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/netlink.c",
+   "line": 21,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/netlink.c",
+   "line": 22,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/netlink.c",
+   "line": 23,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/netlink.c",
+   "line": 39,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX007",
+   "title": "prctl() is Linux-only",
+   "file": "src/dnsmasq.c",
+   "line": 768,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX007",
+   "title": "prctl() is Linux-only",
+   "file": "src/dnsmasq.c",
+   "line": 825,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX007",
+   "title": "prctl() is Linux-only",
+   "file": "src/dnsmasq.h",
+   "line": 159,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/radv.c",
+   "line": 435,
+   "guard": "feature-gated (defined(HAVE_DHCP6))"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/util.c",
+   "line": 801,
+   "guard": "feature-gated (defined(HAVE_LINUX_NETWORK))"
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/dnsmasq.c",
+   "line": 2222,
+   "guard": "feature-gated (defined(HAVE_DNSSEC))"
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/helper.c",
+   "line": 88,
+   "guard": "feature-gated (defined(HAVE_SCRIPT))"
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/helper.c",
+   "line": 509,
+   "guard": "feature-gated (defined(HAVE_SCRIPT))"
+  }
+ ],
+ "info": [
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/dnsmasq.c",
+   "line": 626
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/dnsmasq.c",
+   "line": 651
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/dnsmasq.c",
+   "line": 2097
+  }
+ ],
+ "realtime_opportunities": [
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "contrib/lease-tools/dhcp_release6.c",
+   "line": 371,
+   "snippet": "sleep(1);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "src/log.c",
+   "line": 437,
+   "snippet": "nanosleep(&waiter, NULL);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "src/log.c",
+   "line": 472,
+   "snippet": "nanosleep(&waiter, NULL);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/log.c",
+   "line": 144,
+   "snippet": "log_fd = socket(AF_UNIX, connection_type, 0);",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/log.c",
+   "line": 247,
+   "snippet": "logaddr.sun_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/option.c",
+   "line": 916,
+   "snippet": "sdetails->addr_type = AF_LOCAL;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/option.c",
+   "line": 1096,
+   "snippet": "else if (sdetails->addr_type != AF_LOCAL)",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  }
+ ],
+ "validation_gate": [
+  "Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.",
+  "Run the project's own test suite on the QNX target; record pass/fail counts.",
+  "Link and run one small downstream program against the installed result.",
+  "Do not claim a fix works until the command output proves it."
+ ],
+ "disclaimer": "Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence."
+}

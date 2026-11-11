@@ -1,0 +1,101 @@
+{
+ "schema": "portradar.brief/1",
+ "tool": "portradar 0.1.0",
+ "generated": "2026-11-11T15:16:23+00:00",
+ "project": "libmodbus",
+ "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
+ "stats": {
+  "files_scanned": 24,
+  "source_files": 20,
+  "build_files": 4,
+  "loc": 8316,
+  "findings": 2,
+  "files_flagged": 2,
+  "guarded": 1,
+  "opportunities": 2,
+  "by_severity": {
+   "link": 1,
+   "review": 1
+  },
+  "already_qnx_aware_files": 0
+ },
+ "estimate": {
+  "hours": 0.2,
+  "grade": "A",
+  "readiness": 99,
+  "model": "first occurrence of a rule in a file = rule effort; repeats = 2 min. A rough triage aid, not a quote."
+ },
+ "plan": [
+  {
+   "rule": "QNX105",
+   "title": "Sockets need libsocket",
+   "severity": "link",
+   "category": "build",
+   "fix": "Link socket explicitly for QNX (CMake: if(QNX) target_link_libraries(<tgt> socket)). Autotools projects with AC_SEARCH_LIBS(socket, ...) usually find it on their own.",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 16 files this rule flagged (e.g. libusb, lldpd).",
+   "sites": [
+    {
+     "file": "tests/Makefile.am",
+     "line": 1,
+     "snippet": "(targets here compile sources that call the BSD socket API)",
+     "message": "On QNX the BSD socket API lives in libsocket, not libc. Without -lsocket the link fails with undefined socket symbols."
+    }
+   ]
+  },
+  {
+   "rule": "QNX026",
+   "title": "Platform list without QNX",
+   "severity": "review",
+   "category": "platform-guard",
+   "fix": "Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.",
+   "source": "https://github.com/qnx-ports/libuv ; https://github.com/qnx-ports/dnsmasq ; https://github.com/qnx-ports/dhcpcd",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq).",
+   "sites": [
+    {
+     "file": "src/modbus-tcp.c",
+     "line": 40,
+     "snippet": "#if defined(__OpenBSD__) || (defined(__FreeBSD__) && __FreeBSD__ < 5)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    }
+   ]
+  }
+ ],
+ "guarded": [
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "src/modbus-rtu.c",
+   "line": 29,
+   "guard": "feature-gated (HAVE_DECL_TIOCSRS485)"
+  }
+ ],
+ "info": [],
+ "realtime_opportunities": [
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "src/modbus.c",
+   "line": 109,
+   "snippet": "while (nanosleep(&request, &remaining) == -1 && errno == EINTR) {",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "tests/unit-test-server.c",
+   "line": 205,
+   "snippet": "usleep(5000);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  }
+ ],
+ "validation_gate": [
+  "Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.",
+  "Run the project's own test suite on the QNX target; record pass/fail counts.",
+  "Link and run one small downstream program against the installed result.",
+  "Do not claim a fix works until the command output proves it."
+ ],
+ "disclaimer": "Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence."
+}

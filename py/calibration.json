@@ -1,0 +1,191 @@
+{
+ "QNX003": {
+  "confirmed_in": [],
+  "files": 1,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX006": {
+  "confirmed_in": [],
+  "files": 9,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX007": {
+  "confirmed_in": [],
+  "files": 1,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX008": {
+  "confirmed_in": [],
+  "files": 2,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX009": {
+  "confirmed_in": [
+   "lldpd"
+  ],
+  "files": 6,
+  "hits": 1,
+  "precision": 0.167
+ },
+ "QNX011": {
+  "confirmed_in": [],
+  "files": 2,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX012": {
+  "confirmed_in": [],
+  "files": 1,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX013": {
+  "confirmed_in": [],
+  "files": 3,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX014": {
+  "confirmed_in": [
+   "libuv"
+  ],
+  "files": 1,
+  "hits": 1,
+  "precision": 1.0
+ },
+ "QNX015": {
+  "confirmed_in": [
+   "libuv"
+  ],
+  "files": 1,
+  "hits": 1,
+  "precision": 1.0
+ },
+ "QNX016": {
+  "confirmed_in": [
+   "avahi",
+   "lldpd"
+  ],
+  "files": 5,
+  "hits": 3,
+  "precision": 0.6
+ },
+ "QNX017": {
+  "confirmed_in": [
+   "libuv"
+  ],
+  "files": 2,
+  "hits": 2,
+  "precision": 1.0
+ },
+ "QNX020": {
+  "confirmed_in": [
+   "iperf3"
+  ],
+  "files": 1,
+  "hits": 1,
+  "precision": 1.0
+ },
+ "QNX021": {
+  "confirmed_in": [
+   "libuv"
+  ],
+  "files": 3,
+  "hits": 1,
+  "precision": 0.333
+ },
+ "QNX024": {
+  "confirmed_in": [],
+  "files": 1,
+  "hits": 0,
+  "precision": 0.0
+ },
+ "QNX025": {
+  "confirmed_in": [
+   "iperf3",
+   "libssh2",
+   "unbound"
+  ],
+  "files": 25,
+  "hits": 9,
+  "precision": 0.36
+ },
+ "QNX026": {
+  "confirmed_in": [
+   "avahi",
+   "dhcpcd",
+   "dnsmasq",
+   "iperf3",
+   "libuv"
+  ],
+  "files": 97,
+  "hits": 21,
+  "precision": 0.216
+ },
+ "QNX101": {
+  "confirmed_in": [
+   "c-ares",
+   "cJSON"
+  ],
+  "files": 6,
+  "hits": 2,
+  "precision": 0.333
+ },
+ "QNX102": {
+  "confirmed_in": [
+   "c-ares",
+   "dhcpcd",
+   "htop"
+  ],
+  "files": 19,
+  "hits": 3,
+  "precision": 0.158
+ },
+ "QNX103": {
+  "confirmed_in": [
+   "c-ares"
+  ],
+  "files": 2,
+  "hits": 1,
+  "precision": 0.5
+ },
+ "QNX105": {
+  "confirmed_in": [
+   "libusb",
+   "lldpd"
+  ],
+  "files": 16,
+  "hits": 2,
+  "precision": 0.125
+ },
+ "QNX106": {
+  "confirmed_in": [
+   "lldpd"
+  ],
+  "files": 2,
+  "hits": 1,
+  "precision": 0.5
+ },
+ "QNX107": {
+  "confirmed_in": [
+   "cJSON",
+   "nghttp2"
+  ],
+  "files": 4,
+  "hits": 2,
+  "precision": 0.5
+ },
+ "QNX108": {
+  "confirmed_in": [
+   "c-ares",
+   "libssh2"
+  ],
+  "files": 4,
+  "hits": 2,
+  "precision": 0.5
+ }
+}

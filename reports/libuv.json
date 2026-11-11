@@ -1,0 +1,2126 @@
+{
+ "schema": "portradar.brief/1",
+ "tool": "portradar 0.1.0",
+ "generated": "2026-11-11T15:16:12+00:00",
+ "project": "libuv",
+ "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
+ "stats": {
+  "files_scanned": 370,
+  "source_files": 360,
+  "build_files": 10,
+  "loc": 109651,
+  "findings": 164,
+  "files_flagged": 54,
+  "guarded": 101,
+  "opportunities": 25,
+  "by_severity": {
+   "blocker": 8,
+   "review": 156
+  },
+  "already_qnx_aware_files": 6
+ },
+ "estimate": {
+  "hours": 16.4,
+  "grade": "C",
+  "readiness": 58,
+  "model": "first occurrence of a rule in a file = rule effort; repeats = 2 min. A rough triage aid, not a quote."
+ },
+ "plan": [
+  {
+   "rule": "QNX014",
+   "title": "Linux-only I/O API",
+   "severity": "blocker",
+   "category": "syscall",
+   "fix": "sendfile/splice: read()/write() loop. memfd_create: shm_open(SHM_ANON, ...). io_uring: event loop on poll().",
+   "source": "Port Radar heuristic (verify on SDP)",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 1 of 1 files this rule flagged (e.g. libuv).",
+   "sites": [
+    {
+     "file": "src/unix/fs.c",
+     "line": 54,
+     "snippet": "# include <sys/sendfile.h>",
+     "message": "sendfile(), splice(), memfd_create(), io_uring and similar are Linux kernel features."
+    }
+   ]
+  },
+  {
+   "rule": "QNX008",
+   "title": "sysinfo()/get_nprocs() are glibc/Linux",
+   "severity": "blocker",
+   "category": "libc",
+   "fix": "CPU count: sysconf(_SC_NPROCESSORS_ONLN) or _syspage_ptr->num_cpu. Memory: see QNX010.",
+   "source": "Port Radar heuristic (verify on SDP)",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 0 of 2 files this rule flagged.",
+   "sites": [
+    {
+     "file": "src/unix/sysinfo-loadavg.c",
+     "line": 26,
+     "snippet": "#include <sys/sysinfo.h>",
+     "message": "<sys/sysinfo.h>, sysinfo() and get_nprocs() come from Linux/glibc."
+    },
+    {
+     "file": "src/unix/sysinfo-loadavg.c",
+     "line": 31,
+     "snippet": "if (sysinfo(&info) < 0) return;",
+     "message": "<sys/sysinfo.h>, sysinfo() and get_nprocs() come from Linux/glibc."
+    },
+    {
+     "file": "src/unix/sysinfo-memory.c",
+     "line": 26,
+     "snippet": "#include <sys/sysinfo.h>",
+     "message": "<sys/sysinfo.h>, sysinfo() and get_nprocs() come from Linux/glibc."
+    },
+    {
+     "file": "src/unix/sysinfo-memory.c",
+     "line": 31,
+     "snippet": "if (sysinfo(&info) == 0)",
+     "message": "<sys/sysinfo.h>, sysinfo() and get_nprocs() come from Linux/glibc."
+    },
+    {
+     "file": "src/unix/sysinfo-memory.c",
+     "line": 39,
+     "snippet": "if (sysinfo(&info) == 0)",
+     "message": "<sys/sysinfo.h>, sysinfo() and get_nprocs() come from Linux/glibc."
+    }
+   ]
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "severity": "blocker",
+   "category": "realtime",
+   "fix": "Use ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT, ...) with a runmask.",
+   "source": "Port Radar heuristic (verify on SDP)",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 0 of 2 files this rule flagged.",
+   "sites": [
+    {
+     "file": "src/unix/thread.c",
+     "line": 223,
+     "snippet": "r = pthread_setaffinity_np(*tid, sizeof(cpuset), &cpuset);",
+     "message": "sched_setaffinity()/pthread_setaffinity_np()/cpu_set_t are GNU extensions."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 251,
+     "snippet": "r = pthread_getaffinity_np(*tid, sizeof(cpuset), &cpuset);",
+     "message": "sched_setaffinity()/pthread_setaffinity_np()/cpu_set_t are GNU extensions."
+    }
+   ]
+  },
+  {
+   "rule": "QNX015",
+   "title": "POLLRDHUP is Linux-only",
+   "severity": "review",
+   "category": "syscall",
+   "fix": "Guard it: #ifndef POLLRDHUP / #define POLLRDHUP 0, and detect peer shutdown via read() == 0.",
+   "source": "https://github.com/qnx-ports/libuv (src/unix/internal.h)",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 1 of 1 files this rule flagged (e.g. libuv).",
+   "sites": [
+    {
+     "file": "src/unix/internal.h",
+     "line": 143,
+     "snippet": "# define UV__POLLRDHUP POLLRDHUP",
+     "message": "POLLRDHUP is not available on QNX; QNX engineers define it to 0 in libuv."
+    }
+   ]
+  },
+  {
+   "rule": "QNX017",
+   "title": "_SC_IOV_MAX handling differs",
+   "severity": "review",
+   "category": "libc",
+   "fix": "Add && !defined(__QNX__) to the _SC_IOV_MAX branch and use IOV_MAX.",
+   "source": "https://github.com/qnx-ports/libuv (src/unix/core.c)",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 2 files this rule flagged (e.g. libuv).",
+   "sites": [
+    {
+     "file": "src/unix/core.c",
+     "line": 290,
+     "snippet": "iovmax = sysconf(_SC_IOV_MAX);",
+     "message": "QNX engineers excluded the _SC_IOV_MAX path for QNX in libuv."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 158,
+     "snippet": "iovmax = sysconf(_SC_IOV_MAX);",
+     "message": "QNX engineers excluded the _SC_IOV_MAX path for QNX in libuv."
+    }
+   ]
+  },
+  {
+   "rule": "QNX016",
+   "title": "SA_RESTART may be undefined",
+   "severity": "review",
+   "category": "libc",
+   "fix": "Wrap the flag: #ifndef SA_RESTART #define SA_RESTART 0 #endif, and make sure the code retries on EINTR.",
+   "source": "https://github.com/qnx-ports/avahi (avahi-daemon/main.c)",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 3 of 5 files this rule flagged (e.g. avahi, lldpd).",
+   "sites": [
+    {
+     "file": "src/unix/signal.c",
+     "line": 32,
+     "snippet": "# define SA_RESTART 0",
+     "message": "QNX engineers had to add '#ifndef SA_RESTART / #define SA_RESTART 0' when porting avahi."
+    },
+    {
+     "file": "src/unix/signal.c",
+     "line": 233,
+     "snippet": "sa.sa_flags = SA_RESTART;",
+     "message": "QNX engineers had to add '#ifndef SA_RESTART / #define SA_RESTART 0' when porting avahi."
+    }
+   ]
+  },
+  {
+   "rule": "QNX021",
+   "title": "Process-wide priority (setpriority)",
+   "severity": "review",
+   "category": "realtime",
+   "fix": "Use pthread_setschedparam() per thread, with QNX priorities (1-255) and SCHED_FIFO/RR/SPORADIC.",
+   "source": "https://github.com/qnx-ports/libuv (src/unix/core.c: 'QNX priority is not process-based')",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 1 of 3 files this rule flagged (e.g. libuv).",
+   "sites": [
+    {
+     "file": "src/unix/core.c",
+     "line": 1620,
+     "snippet": "r = getpriority(PRIO_PROCESS, (int) pid);",
+     "message": "QNX priority is per-thread, not per-process; libuv returns ENOSYS for it on QNX."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1634,
+     "snippet": "if (setpriority(PRIO_PROCESS, (int) pid, priority) != 0)",
+     "message": "QNX priority is per-thread, not per-process; libuv returns ENOSYS for it on QNX."
+    }
+   ]
+  },
+  {
+   "rule": "QNX026",
+   "title": "Platform list without QNX",
+   "severity": "review",
+   "category": "platform-guard",
+   "fix": "Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.",
+   "source": "https://github.com/qnx-ports/libuv ; https://github.com/qnx-ports/dnsmasq ; https://github.com/qnx-ports/dhcpcd",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq).",
+   "sites": [
+    {
+     "file": "include/uv/errno.h",
+     "line": 413,
+     "snippet": "#elif defined(__APPLE__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "include/uv/errno.h",
+     "line": 465,
+     "snippet": "#elif defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "include/uv/unix.h",
+     "line": 60,
+     "snippet": "#elif defined(__DragonFly__)       || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "include/uv/unix.h",
+     "line": 141,
+     "snippet": "#if defined(_AIX) || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/thread-common.c",
+     "line": 35,
+     "snippet": "#if defined(_AIX) || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/bsd-ifaddrs.c",
+     "line": 30,
+     "snippet": "#if !defined(__CYGWIN__) && !defined(__MSYS__) && !defined(__GNU__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __GNU__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/bsd-ifaddrs.c",
+     "line": 43,
+     "snippet": "#if !defined(__CYGWIN__) && !defined(__MSYS__) && !defined(__GNU__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __GNU__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/bsd-ifaddrs.c",
+     "line": 52,
+     "snippet": "#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__DragonFly__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __HAIKU__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/bsd-ifaddrs.c",
+     "line": 60,
+     "snippet": "#elif defined(__NetBSD__) || defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/bsd-ifaddrs.c",
+     "line": 133,
+     "snippet": "#if !(defined(__CYGWIN__) || defined(__MSYS__)) && !defined(__GNU__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __GNU__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 71,
+     "snippet": "#if defined(__DragonFly__)      || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 79,
+     "snippet": "# if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 83,
+     "snippet": "# if defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 100,
+     "snippet": "#if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 105,
+     "snippet": "#if defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 208,
+     "snippet": "#if defined(__sun) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (__MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 720,
+     "snippet": "#if defined(__ANDROID__)   || \\",
+     "message": "This conditional enumerates other Unix platforms (__ANDROID__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1039,
+     "snippet": "#if !defined(__MVS__) && !defined(__HAIKU__)",
+     "message": "This conditional enumerates other Unix platforms (__HAIKU__, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1168,
+     "snippet": "#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __NetBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1806,
+     "snippet": "#if defined(_AIX) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1951,
+     "snippet": "#if defined(__linux__) || defined (__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1953,
+     "snippet": "#elif defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1991,
+     "snippet": "#elif defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 1998,
+     "snippet": "#elif defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 2023,
+     "snippet": "#elif defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 2065,
+     "snippet": "#if defined(__FreeBSD__) && __FreeBSD__ >= 12 && defined(SO_REUSEPORT_LB)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/core.c",
+     "line": 2071,
+     "snippet": "#elif (defined(__linux__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 69,
+     "snippet": "#if defined(__APPLE__)            ||                                      \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 195,
+     "snippet": "#if defined(__linux__) || defined(__sun) || defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 206,
+     "snippet": "#if defined(__APPLE__)                                                        \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __HAIKU__, __NetBSD__, __OpenBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 243,
+     "snippet": "#if defined(__APPLE__)                                                        \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __HAIKU__, __NetBSD__, __OpenBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1036,
+     "snippet": "#if defined(__linux__) || defined(__sun)",
+     "message": "This conditional enumerates other Unix platforms (__linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1076,
+     "snippet": "#elif (defined(__APPLE__) && !TARGET_OS_IPHONE)                               \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1088,
+     "snippet": "#if defined(__FreeBSD__) || defined(__DragonFly__)",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1089,
+     "snippet": "#if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1142,
+     "snippet": "#if defined(__APPLE__)                                                        \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __HAIKU__, __NetBSD__, __OpenBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1176,
+     "snippet": "#if defined(__APPLE__)                                                        \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __HAIKU__, __NetBSD__, __OpenBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1467,
+     "snippet": "#elif !defined(_AIX) &&         \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __DragonFly__, __FreeBSD__, __MVS__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/fs.c",
+     "line": 1484,
+     "snippet": "# if defined(__FreeBSD__)    || \\",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/internal.h",
+     "line": 38,
+     "snippet": "#if defined(__APPLE__) || defined(__DragonFly__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/internal.h",
+     "line": 154,
+     "snippet": "#if !defined(O_CLOEXEC) && defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/internal.h",
+     "line": 220,
+     "snippet": "#if defined(_AIX) || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/internal.h",
+     "line": 480,
+     "snippet": "#if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/internal.h",
+     "line": 490,
+     "snippet": "#if defined(__linux__) || (defined(__FreeBSD__) && __FreeBSD_version >= 1301000)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/internal.h",
+     "line": 500,
+     "snippet": "#if defined(__sun) && !defined(__illumos__)",
+     "message": "This conditional enumerates other Unix platforms (__illumos__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/pipe.c",
+     "line": 160,
+     "snippet": "#if defined(__MVS__) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (__MVS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/pipe.c",
+     "line": 312,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/pipe.c",
+     "line": 501,
+     "snippet": "#if defined(__linux__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__, __illumos__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/process.c",
+     "line": 58,
+     "snippet": "#if defined(__linux__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__GNU__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/stream.c",
+     "line": 1093,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/stream.c",
+     "line": 1323,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/tcp.c",
+     "line": 322,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/tcp.c",
+     "line": 461,
+     "snippet": "#if (defined(UV__SOLARIS_11_4) && !UV__SOLARIS_11_4) || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 50,
+     "snippet": "#elif defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 102,
+     "snippet": "#if defined(__APPLE__) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 458,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 730,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 770,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 813,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 848,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 900,
+     "snippet": "#if defined(_AIX) || defined(__MVS__) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 914,
+     "snippet": "#elif defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 921,
+     "snippet": "#elif defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 938,
+     "snippet": "#if (defined(__ANDROID_API__) && __ANDROID_API__ < 26) || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/thread.c",
+     "line": 945,
+     "snippet": "#elif defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/tty.c",
+     "line": 84,
+     "snippet": "#if defined(__linux__) || defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/tty.c",
+     "line": 92,
+     "snippet": "#elif defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/tty.c",
+     "line": 247,
+     "snippet": "#if defined __sun || defined __MVS__",
+     "message": "This conditional enumerates other Unix platforms (__MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/tty.c",
+     "line": 463,
+     "snippet": "#if defined(_AIX) || defined(__DragonFly__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __DragonFly__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 155,
+     "snippet": "#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __FreeBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 332,
+     "snippet": "#elif defined(SO_REUSEPORT) && \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __GNU__, __illumos__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 563,
+     "snippet": "#if defined(BSD)  /* The macro BSD is from sys/param.h */",
+     "message": "This conditional enumerates other Unix platforms (BSD) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 893,
+     "snippet": "#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __FreeBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 1024,
+     "snippet": "#if defined(__sun) || defined(_AIX) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 1026,
+     "snippet": "#elif defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/unix/udp.c",
+     "line": 1314,
+     "snippet": "#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __FreeBSD__, __linux__, __sun__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/uv-common.h",
+     "line": 446,
+     "snippet": "#elif defined(__NetBSD__) || defined(__illumos__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__, __illumos__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "src/uv-common.h",
+     "line": 450,
+     "snippet": "#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/task.h",
+     "line": 361,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/task.h",
+     "line": 381,
+     "snippet": "#if !defined(__linux__) && \\",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-emfile.c",
+     "line": 46,
+     "snippet": "#if defined(_AIX) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fork.c",
+     "line": 475,
+     "snippet": "#if defined(__APPLE__) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fork.c",
+     "line": 595,
+     "snippet": "#if defined(__APPLE__) || defined (__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fork.c",
+     "line": 611,
+     "snippet": "#if defined(__sun) || defined(_AIX) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-event.c",
+     "line": 139,
+     "snippet": "#if defined(__APPLE__) || defined(_WIN32) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-event.c",
+     "line": 159,
+     "snippet": "#if defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-event.c",
+     "line": 235,
+     "snippet": "#if defined(__APPLE__) || defined(_WIN32) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-event.c",
+     "line": 329,
+     "snippet": "#if defined(__APPLE__) || defined(_WIN32) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-event.c",
+     "line": 362,
+     "snippet": "#if defined(__APPLE__) || defined(_WIN32) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-event.c",
+     "line": 378,
+     "snippet": "#if defined(__APPLE__) || defined(_WIN32) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs-open-flags.c",
+     "line": 27,
+     "snippet": "#if defined(__unix__) || defined(__POSIX__) || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __APPLE__, __HAIKU__, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 193,
+     "snippet": "#if defined(_WIN32) || defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 358,
+     "snippet": "#if defined(_WIN32) || defined(__sun) || defined(_AIX) || defined(__MVS__) || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __NetBSD__, __OpenBSD__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 1567,
+     "snippet": "#elif defined(_AIX)    || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 1582,
+     "snippet": "#elif defined(__sun)           || \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 1598,
+     "snippet": "# if defined(__FreeBSD__)    || \\",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 1613,
+     "snippet": "#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 2850,
+     "snippet": "#if !defined(__linux__)     && \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __FreeBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 2935,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 3042,
+     "snippet": "#if (defined(_AIX) && !defined(_AIX71)) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 3469,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-fs.c",
+     "line": 3879,
+     "snippet": "#if defined(__FreeBSD__)   || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __DragonFly__, __FreeBSD__, __MVS__, __NetBSD__, __OpenBSD__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-get-currentexe.c",
+     "line": 38,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-ip6-addr.c",
+     "line": 35,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-list.h",
+     "line": 487,
+     "snippet": "#if (defined(__unix__) || (defined(__APPLE__) && defined(__MACH__))) && \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-list.h",
+     "line": 985,
+     "snippet": "#if (defined(__unix__) || (defined(__APPLE__) && defined(__MACH__))) && \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-metrics.c",
+     "line": 51,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-ping-pong.c",
+     "line": 31,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-pipe-bind-error.c",
+     "line": 185,
+     "snippet": "#if defined(_AIX) && !defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-platform-output.c",
+     "line": 133,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-poll.c",
+     "line": 86,
+     "snippet": "#if !defined(__sun) && !defined(_AIX) && !defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-poll.c",
+     "line": 412,
+     "snippet": "#if !defined(__sun) && !defined(_AIX) && !defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-poll.c",
+     "line": 590,
+     "snippet": "#if !defined(__sun) && !defined(_AIX) && !defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-poll.c",
+     "line": 639,
+     "snippet": "#if !defined(__sun) && \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __CYGWIN__, __MSYS__, __MVS__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-poll.c",
+     "line": 653,
+     "snippet": "#if defined(__APPLE__)     || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-process-title-threadsafe.c",
+     "line": 87,
+     "snippet": "#if defined(__sun) || defined(__CYGWIN__) || defined(__MSYS__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__, __MVS__, __PASE__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-process-title.c",
+     "line": 63,
+     "snippet": "#if defined(__sun) || defined(__CYGWIN__) || defined(__MSYS__) || \\",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__, __PASE__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-signal-multiple-loops.c",
+     "line": 202,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-spawn.c",
+     "line": 96,
+     "snippet": "#if defined(__APPLE__) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-spawn.c",
+     "line": 1579,
+     "snippet": "#if defined(__MVS__) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (__MVS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-spawn.c",
+     "line": 1586,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MVS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MVS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-spawn.c",
+     "line": 1823,
+     "snippet": "#elif defined(__MVS__) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (__MVS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-spawn.c",
+     "line": 1841,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-tcp-create-socket-early.c",
+     "line": 171,
+     "snippet": "#if !defined(_WIN32) && !defined(__CYGWIN__) && !defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-tcp-reuseport.c",
+     "line": 29,
+     "snippet": "#if !defined(__linux__) && !defined(__FreeBSD__) && \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-tcp-rst.c",
+     "line": 79,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-thread-name.c",
+     "line": 69,
+     "snippet": "#if defined(__ANDROID_API__) && __ANDROID_API__ < 26 || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __MVS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-thread-name.c",
+     "line": 182,
+     "snippet": "#if defined(_AIX) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-tty.c",
+     "line": 33,
+     "snippet": "# elif defined(__OpenBSD__) || defined(__NetBSD__) || defined(__APPLE__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-tty.c",
+     "line": 35,
+     "snippet": "# elif defined(__FreeBSD__) || defined(__DragonFly__)",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-tty.c",
+     "line": 428,
+     "snippet": "#if defined(__APPLE__)                            || \\",
+     "message": "This conditional enumerates other Unix platforms (__ANDROID__, __APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-connect.c",
+     "line": 101,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-connect6.c",
+     "line": 101,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-create-socket-early.c",
+     "line": 111,
+     "snippet": "#if !defined(_WIN32) && !defined(__CYGWIN__) && !defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-ipv6.c",
+     "line": 29,
+     "snippet": "#if defined(__FreeBSD__) || defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-ipv6.c",
+     "line": 52,
+     "snippet": "#if defined(__FreeBSD__) || defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-ipv6.c",
+     "line": 223,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-ipv6.c",
+     "line": 231,
+     "snippet": "#if defined(__FreeBSD__) || defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__FreeBSD__, __NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-ipv6.c",
+     "line": 234,
+     "snippet": "#elif defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-multicast-interface6.c",
+     "line": 80,
+     "snippet": "#if defined(__APPLE__) || defined(__FreeBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __FreeBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-multicast-join.c",
+     "line": 128,
+     "snippet": "#if !defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-multicast-join.c",
+     "line": 147,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-multicast-join6.c",
+     "line": 33,
+     "snippet": "#if defined(__APPLE__)          || \\",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __APPLE__, __FreeBSD__, __MVS__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-udp-reuseport.c",
+     "line": 29,
+     "snippet": "#if !defined(__linux__) && !defined(__FreeBSD__) && \\",
+     "message": "This conditional enumerates other Unix platforms (__DragonFly__, __FreeBSD__, __linux__, __sun) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-uname.c",
+     "line": 60,
+     "snippet": "# if defined(_AIX) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (_AIX, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "test/test-watcher-cross-stop.c",
+     "line": 29,
+     "snippet": "#if defined(__CYGWIN__) || defined(__MSYS__) || defined(__PASE__)",
+     "message": "This conditional enumerates other Unix platforms (__CYGWIN__, __MSYS__, __PASE__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    }
+   ]
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "severity": "review",
+   "category": "platform",
+   "fix": "Replace with the QNX source of the same data: devctl() on /proc/<pid>/as, sysconf(), the system page, or pidin output.",
+   "source": "QNX /proc layout differs; libuv's QNX backend reads system info differently (https://github.com/qnx-ports/libuv)",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 1 of 6 files this rule flagged (e.g. lldpd).",
+   "sites": [
+    {
+     "file": "src/unix/procfs-exepath.c",
+     "line": 36,
+     "snippet": "n = readlink(\"/proc/self/exe\", buffer, n);",
+     "message": "QNX's /proc is a different interface (per-process 'as' files, devctl) and there is no /sys."
+    }
+   ]
+  },
+  {
+   "rule": "QNX102",
+   "title": "Host-OS list without QNX",
+   "severity": "review",
+   "category": "build",
+   "fix": "Add '*qnx*' / 'nto-qnx*' to the matching branch.",
+   "source": "https://github.com/qnx-ports/dhcpcd ; https://github.com/qnx-ports/lldpd",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 3 of 19 files this rule flagged (e.g. c-ares, dhcpcd, htop).",
+   "sites": [
+    {
+     "file": "m4/ax_pthread.m4",
+     "line": 211,
+     "snippet": "darwin* | hpux* | linux* | osf* | solaris*)",
+     "message": "This configure case lists host operating systems but not QNX (nto-qnx*), so QNX hits the default branch. QNX engineers patched exactly this in dhcpcd's configure and lldpd's m4/os.m4."
+    },
+    {
+     "file": "m4/libuv-check-flags.m4",
+     "line": 131,
+     "snippet": "*-freebsd* | *-openbsd*) ;;",
+     "message": "This configure case lists host operating systems but not QNX (nto-qnx*), so QNX hits the default branch. QNX engineers patched exactly this in dhcpcd's configure and lldpd's m4/os.m4."
+    }
+   ]
+  }
+ ],
+ "guarded": [
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 44,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 589,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 649,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 731,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 744,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 749,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 1426,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 1433,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 1465,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 1527,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "test/test-poll.c",
+   "line": 36,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "test/test-poll.c",
+   "line": 694,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX002",
+   "title": "eventfd is Linux-only",
+   "file": "src/unix/async.c",
+   "line": 38,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX002",
+   "title": "eventfd is Linux-only",
+   "file": "src/unix/async.c",
+   "line": 269,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 45,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 2498,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 2592,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 2709,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX007",
+   "title": "prctl() is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 48,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX007",
+   "title": "prctl() is Linux-only",
+   "file": "src/unix/linux.c",
+   "line": 2057,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX008",
+   "title": "sysinfo()/get_nprocs() are glibc/Linux",
+   "file": "src/unix/linux.c",
+   "line": 52,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX008",
+   "title": "sysinfo()/get_nprocs() are glibc/Linux",
+   "file": "src/unix/linux.c",
+   "line": 2093,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX008",
+   "title": "sysinfo()/get_nprocs() are glibc/Linux",
+   "file": "src/unix/linux.c",
+   "line": 2109,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX008",
+   "title": "sysinfo()/get_nprocs() are glibc/Linux",
+   "file": "src/unix/linux.c",
+   "line": 2474,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/core.c",
+   "line": 1975,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/core.c",
+   "line": 1983,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/thread.c",
+   "line": 49,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/thread.c",
+   "line": 218,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/thread.c",
+   "line": 246,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/core.c",
+   "line": 95,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/core.c",
+   "line": 96,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/core.c",
+   "line": 615,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/core.c",
+   "line": 619,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 51,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 60,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 64,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 68,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 73,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 75,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 77,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 79,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 81,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 83,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 85,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 87,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 93,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 95,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 97,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 99,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 101,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 103,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 105,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 111,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 113,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 115,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 117,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 119,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 121,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 123,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 383,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 406,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 421,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 431,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 443,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/linux.c",
+   "line": 454,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX013",
+   "title": "Raw Linux syscall",
+   "file": "src/unix/random-sysctl-linux.c",
+   "line": 71,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX014",
+   "title": "Linux-only I/O API",
+   "file": "src/unix/fs.c",
+   "line": 50,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 1667,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 1702,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 1789,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 1823,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 1890,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2067,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2166,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2170,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2181,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2182,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2206,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2208,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2231,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2248,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2259,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2272,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2282,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2309,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2419,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2430,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2453,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "src/unix/linux.c",
+   "line": 2470,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "test/test-platform-output.c",
+   "line": 100,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "test/test-platform-output.c",
+   "line": 111,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "file": "test/test-platform-output.c",
+   "line": 115,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX012",
+   "title": "Linux-only clock id",
+   "file": "src/unix/linux.c",
+   "line": 1644,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX012",
+   "title": "Linux-only clock id",
+   "file": "src/unix/linux.c",
+   "line": 1646,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX012",
+   "title": "Linux-only clock id",
+   "file": "src/unix/linux.c",
+   "line": 1706,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX019",
+   "title": "glibc-specific code path",
+   "file": "src/unix/thread.c",
+   "line": 44,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX019",
+   "title": "glibc-specific code path",
+   "file": "src/unix/thread.c",
+   "line": 533,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX021",
+   "title": "Process-wide priority (setpriority)",
+   "file": "src/unix/core.c",
+   "line": 1664,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX021",
+   "title": "Process-wide priority (setpriority)",
+   "file": "src/unix/core.c",
+   "line": 1686,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX022",
+   "title": "recvmmsg/sendmmsg batching",
+   "file": "src/unix/udp.c",
+   "line": 189,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX022",
+   "title": "recvmmsg/sendmmsg batching",
+   "file": "src/unix/udp.c",
+   "line": 1329,
+   "guard": "linux-only branch"
+  }
+ ],
+ "info": [
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/unix/process.c",
+   "line": 841
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/runner-unix.c",
+   "line": 141
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 110
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 146
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 199
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 269
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 327
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 393
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 538
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 648
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-fork.c",
+   "line": 737
+  },
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "test/test-pipe-close-stdout-read-stdin.c",
+   "line": 69
+  }
+ ],
+ "realtime_opportunities": [
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "docs/code/cgi/tick.c",
+   "line": 9,
+   "snippet": "sleep(1);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "docs/code/progress/main.c",
+   "line": 20,
+   "snippet": "sleep(1);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/pipe.c",
+   "line": 122,
+   "snippet": "err = uv__socket(AF_UNIX, SOCK_STREAM, 0);",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/pipe.c",
+   "line": 129,
+   "snippet": "saddr.sun_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/pipe.c",
+   "line": 290,
+   "snippet": "err = uv__socket(AF_UNIX, SOCK_STREAM, 0);",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/pipe.c",
+   "line": 298,
+   "snippet": "saddr.sun_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/stream.c",
+   "line": 323,
+   "snippet": "if (socketpair(AF_UNIX, SOCK_STREAM, 0, fds))",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/tcp.c",
+   "line": 640,
+   "snippet": "if (socketpair(AF_UNIX, flags, protocol, temp))",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/tcp.c",
+   "line": 649,
+   "snippet": "if (socketpair(AF_UNIX, type, protocol, temp))",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/tty.c",
+   "line": 474,
+   "snippet": "if (ss.ss_family == AF_UNIX)",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/udp.c",
+   "line": 316,
+   "snippet": "if (sockfd.sin_family == AF_UNIX) {",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/unix/udp.c",
+   "line": 1263,
+   "snippet": "case AF_UNIX:",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/uv-common.c",
+   "line": 474,
+   "snippet": "else if (addr->sa_family == AF_UNIX)",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-fork.c",
+   "line": 138,
+   "snippet": "ASSERT_OK(socketpair(AF_UNIX, SOCK_STREAM, 0, socket_fds));",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-fork.c",
+   "line": 184,
+   "snippet": "ASSERT_OK(socketpair(AF_UNIX, SOCK_STREAM, 0, socket_fds));",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-ip-name.c",
+   "line": 59,
+   "snippet": "addr->sa_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-pipe-sendmsg.c",
+   "line": 118,
+   "snippet": "ASSERT_OK(socketpair(AF_UNIX, SOCK_STREAM, 0, fds));",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-pipe-sendmsg.c",
+   "line": 120,
+   "snippet": "ASSERT_OK(socketpair(AF_UNIX, SOCK_STREAM, 0, send_fds + i));",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-udp-open.c",
+   "line": 317,
+   "snippet": "addr.sun_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "test/test-udp-open.c",
+   "line": 321,
+   "snippet": "fd = socket(AF_UNIX, SOCK_STREAM, 0);",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT004",
+   "title": "Explicit scheduling policy",
+   "file": "src/unix/core.c",
+   "line": 1758,
+   "snippet": "r = pthread_setschedparam(tid, policy, &param);",
+   "suggestion": "On QNX, priorities range 1-255 and SCHED_SPORADIC gives a budgeted real-time thread; check the mapping."
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/thread.c",
+   "line": 223,
+   "snippet": "r = pthread_setaffinity_np(*tid, sizeof(cpuset), &cpuset);",
+   "suggestion": "QNX runmasks pin threads per core and can be inherited by child threads, which is how you isolate a control loop from best-effort work."
+  },
+  {
+   "rule": "QNX011",
+   "title": "Linux CPU-affinity API",
+   "file": "src/unix/thread.c",
+   "line": 251,
+   "snippet": "r = pthread_getaffinity_np(*tid, sizeof(cpuset), &cpuset);",
+   "suggestion": "QNX runmasks pin threads per core and can be inherited by child threads, which is how you isolate a control loop from best-effort work."
+  },
+  {
+   "rule": "QNX021",
+   "title": "Process-wide priority (setpriority)",
+   "file": "src/unix/core.c",
+   "line": 1620,
+   "snippet": "r = getpriority(PRIO_PROCESS, (int) pid);",
+   "suggestion": "Per-thread priorities plus priority inheritance on QNX mutexes let you give the control thread a guaranteed slot instead of 'nice' hints."
+  },
+  {
+   "rule": "QNX021",
+   "title": "Process-wide priority (setpriority)",
+   "file": "src/unix/core.c",
+   "line": 1634,
+   "snippet": "if (setpriority(PRIO_PROCESS, (int) pid, priority) != 0)",
+   "suggestion": "Per-thread priorities plus priority inheritance on QNX mutexes let you give the control thread a guaranteed slot instead of 'nice' hints."
+  }
+ ],
+ "validation_gate": [
+  "Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.",
+  "Run the project's own test suite on the QNX target; record pass/fail counts.",
+  "Link and run one small downstream program against the installed result.",
+  "Do not claim a fix works until the command output proves it."
+ ],
+ "disclaimer": "Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence."
+}

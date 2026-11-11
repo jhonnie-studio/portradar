@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port Radar: libuv</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#e1e6eb;--accent:#0f766e;--accent-2:#1d4ed8;
+--block:#b42318;--link:#7c3aed;--review:#1d4ed8;--opp:#0f766e;--code:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--card:#151b23;--ink:#e6edf3;--muted:#9aa7b4;
+--line:#26303b;--accent:#2dd4bf;--accent-2:#60a5fa;--block:#f87171;--link:#c4b5fd;--review:#93c5fd;--opp:#5eead4;--code:#1c2430}}
+:root[data-theme="dark"]{--bg:#0d1117;--card:#151b23;--ink:#e6edf3;--muted:#9aa7b4;--line:#26303b;--accent:#2dd4bf;--accent-2:#60a5fa;
+--block:#f87171;--link:#c4b5fd;--review:#93c5fd;--opp:#5eead4;--code:#1c2430}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+header.top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.logo{width:26px;height:26px} h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.01em} .sub{color:var(--muted);margin:0 0 22px}
+.hero{display:grid;grid-template-columns:180px 1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ring text{fill:var(--ink)} .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:center}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px} .kpi b{display:block;font-size:24px} .kpi span{color:var(--muted);font-size:12.5px}
+.note{margin:14px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:30px 0 12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+.step summary{display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.step summary::-webkit-details-marker{display:none}
+.n{color:var(--muted);font-variant-numeric:tabular-nums;width:22px} .t{font-weight:600;flex:1} .c{color:var(--muted);font-size:13px}
+.pill{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.sev-blocker .pill{color:var(--block)} .sev-link .pill{color:var(--link)} .sev-review .pill{color:var(--review)}
+.body{padding:0 16px 14px 46px} .body p{margin:6px 0} .msg{color:var(--muted)} .ev{font-size:13px;color:var(--muted)}
+.conf{margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--code)}
+ul.sites{list-style:none;padding:0;margin:10px 0 0} ul.sites li{display:flex;gap:10px;flex-wrap:wrap;padding:5px 0;border-top:1px dashed var(--line)}
+code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace} .loc{color:var(--accent-2)} .snip{background:var(--code);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.more{color:var(--muted);font-size:13px} .opp li{margin:6px 0} .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+a{color:var(--accent-2)} footer{margin-top:36px;color:var(--muted);font-size:12.5px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.body{padding-left:16px}}
+</style></head><body><div class="wrap">
+<header class="top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/><path d="M16 16 L27 9" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="12" r="2" fill="#0f766e"/></svg>Port Radar &middot; QNX 8.0 porting brief</header>
+<h1>libuv</h1>
+<p class="sub">Where will this Linux code break on QNX 8.0, and what does it take to fix it? Generated 2026-11-11T15:16:12+00:00 by portradar 0.1.0.</p>
+<section class="hero">
+  <svg class="ring" viewBox="0 0 120 120" width="170" height="170" role="img" aria-label="Readiness 58 of 100">
+    <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
+    <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"
+      stroke-dasharray="189.5 326.7" transform="rotate(-90 60 60)"/>
+    <text x="60" y="60" text-anchor="middle" font-size="30" font-weight="700">58</text>
+    <text x="60" y="78" text-anchor="middle" font-size="11" opacity=".7">grade C</text>
+  </svg>
+  <div>
+    <div class="kpis">
+      <div class="kpi"><b>16.4 h</b><span>estimated porting effort</span></div>
+      <div class="kpi"><b>8</b><span>blockers</span></div>
+      <div class="kpi"><b>54</b><span>of 370 files to touch</span></div>
+      <div class="kpi"><b>25</b><span>real-time upgrades</span></div>
+    </div>
+    <p class="note">109,651 lines scanned. 101 Linux-only sites are already compiled out on QNX and are not counted.
+    Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence.</p>
+  </div>
+</section>
+<h2>Porting plan, in order</h2>
+
+<details class="step sev-blocker" open>
+  <summary><span class="n">1</span><span class="pill">Blocker</span>
+    <span class="t">Linux-only I/O API</span><span class="c">1 site</span></summary>
+  <div class="body">
+    <p class="msg">sendfile(), splice(), memfd_create(), io_uring and similar are Linux kernel features.</p>
+    <p><b>Fix.</b> sendfile/splice: read()/write() loop. memfd_create: shm_open(SHM_ANON, ...). io_uring: event loop on poll().</p>
+    <p class="ev"><b>Evidence.</b> Port Radar heuristic (verify on SDP)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 1 of 1 files this rule flagged (e.g. libuv). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/fs.c:54</code><code class="snip"># include &lt;sys/sendfile.h&gt;</code></li></ul>
+  </div>
+</details>
+<details class="step sev-blocker" open>
+  <summary><span class="n">2</span><span class="pill">Blocker</span>
+    <span class="t">sysinfo()/get_nprocs() are glibc/Linux</span><span class="c">5 sites</span></summary>
+  <div class="body">
+    <p class="msg">&lt;sys/sysinfo.h&gt;, sysinfo() and get_nprocs() come from Linux/glibc.</p>
+    <p><b>Fix.</b> CPU count: sysconf(_SC_NPROCESSORS_ONLN) or _syspage_ptr-&gt;num_cpu. Memory: see QNX010.</p>
+    <p class="ev"><b>Evidence.</b> Port Radar heuristic (verify on SDP)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 0 of 2 files this rule flagged. <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/sysinfo-loadavg.c:26</code><code class="snip">#include &lt;sys/sysinfo.h&gt;</code></li><li><code class="loc">src/unix/sysinfo-loadavg.c:31</code><code class="snip">if (sysinfo(&amp;info) &lt; 0) return;</code></li><li><code class="loc">src/unix/sysinfo-memory.c:26</code><code class="snip">#include &lt;sys/sysinfo.h&gt;</code></li><li><code class="loc">src/unix/sysinfo-memory.c:31</code><code class="snip">if (sysinfo(&amp;info) == 0)</code></li><li><code class="loc">src/unix/sysinfo-memory.c:39</code><code class="snip">if (sysinfo(&amp;info) == 0)</code></li></ul>
+  </div>
+</details>
+<details class="step sev-blocker" open>
+  <summary><span class="n">3</span><span class="pill">Blocker</span>
+    <span class="t">Linux CPU-affinity API</span><span class="c">2 sites</span></summary>
+  <div class="body">
+    <p class="msg">sched_setaffinity()/pthread_setaffinity_np()/cpu_set_t are GNU extensions.</p>
+    <p><b>Fix.</b> Use ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT, ...) with a runmask.</p>
+    <p class="ev"><b>Evidence.</b> Port Radar heuristic (verify on SDP)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 0 of 2 files this rule flagged. <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/thread.c:223</code><code class="snip">r = pthread_setaffinity_np(*tid, sizeof(cpuset), &amp;cpuset);</code></li><li><code class="loc">src/unix/thread.c:251</code><code class="snip">r = pthread_getaffinity_np(*tid, sizeof(cpuset), &amp;cpuset);</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">4</span><span class="pill">Review</span>
+    <span class="t">POLLRDHUP is Linux-only</span><span class="c">1 site</span></summary>
+  <div class="body">
+    <p class="msg">POLLRDHUP is not available on QNX; QNX engineers define it to 0 in libuv.</p>
+    <p><b>Fix.</b> Guard it: #ifndef POLLRDHUP / #define POLLRDHUP 0, and detect peer shutdown via read() == 0.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/libuv">qnx-ports/libuv</a> (src/unix/internal.h)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 1 of 1 files this rule flagged (e.g. libuv). <span class="conf">confidence: high</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/internal.h:143</code><code class="snip"># define UV__POLLRDHUP POLLRDHUP</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">5</span><span class="pill">Review</span>
+    <span class="t">_SC_IOV_MAX handling differs</span><span class="c">2 sites</span></summary>
+  <div class="body">
+    <p class="msg">QNX engineers excluded the _SC_IOV_MAX path for QNX in libuv.</p>
+    <p><b>Fix.</b> Add &amp;&amp; !defined(__QNX__) to the _SC_IOV_MAX branch and use IOV_MAX.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/libuv">qnx-ports/libuv</a> (src/unix/core.c)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 2 of 2 files this rule flagged (e.g. libuv). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/core.c:290</code><code class="snip">iovmax = sysconf(_SC_IOV_MAX);</code></li><li><code class="loc">test/test-fs.c:158</code><code class="snip">iovmax = sysconf(_SC_IOV_MAX);</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">6</span><span class="pill">Review</span>
+    <span class="t">SA_RESTART may be undefined</span><span class="c">2 sites</span></summary>
+  <div class="body">
+    <p class="msg">QNX engineers had to add &#x27;#ifndef SA_RESTART / #define SA_RESTART 0&#x27; when porting avahi.</p>
+    <p><b>Fix.</b> Wrap the flag: #ifndef SA_RESTART #define SA_RESTART 0 #endif, and make sure the code retries on EINTR.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/avahi">qnx-ports/avahi</a> (avahi-daemon/main.c)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 3 of 5 files this rule flagged (e.g. avahi, lldpd). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/signal.c:32</code><code class="snip"># define SA_RESTART 0</code></li><li><code class="loc">src/unix/signal.c:233</code><code class="snip">sa.sa_flags = SA_RESTART;</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">7</span><span class="pill">Review</span>
+    <span class="t">Process-wide priority (setpriority)</span><span class="c">2 sites</span></summary>
+  <div class="body">
+    <p class="msg">QNX priority is per-thread, not per-process; libuv returns ENOSYS for it on QNX.</p>
+    <p><b>Fix.</b> Use pthread_setschedparam() per thread, with QNX priorities (1-255) and SCHED_FIFO/RR/SPORADIC.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/libuv">qnx-ports/libuv</a> (src/unix/core.c: &#x27;QNX priority is not process-based&#x27;)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 1 of 3 files this rule flagged (e.g. libuv). <span class="conf">confidence: high</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/core.c:1620</code><code class="snip">r = getpriority(PRIO_PROCESS, (int) pid);</code></li><li><code class="loc">src/unix/core.c:1634</code><code class="snip">if (setpriority(PRIO_PROCESS, (int) pid, priority) != 0)</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">8</span><span class="pill">Review</span>
+    <span class="t">Platform list without QNX</span><span class="c">146 sites</span></summary>
+  <div class="body">
+    <p class="msg">This conditional enumerates other Unix platforms (__APPLE__, __DragonFly__, __FreeBSD__, __NetBSD__, __OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding &#x27;|| defined(__QNX__)&#x27; to lists like this is the single most common change in qnx-ports patches.</p>
+    <p><b>Fix.</b> Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/libuv">qnx-ports/libuv</a> &middot; <a href="https://github.com/qnx-ports/dnsmasq">qnx-ports/dnsmasq</a> &middot; <a href="https://github.com/qnx-ports/dhcpcd">qnx-ports/dhcpcd</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">include/uv/errno.h:413</code><code class="snip">#elif defined(__APPLE__) || \</code></li><li><code class="loc">include/uv/errno.h:465</code><code class="snip">#elif defined(__FreeBSD__)</code></li><li><code class="loc">include/uv/unix.h:60</code><code class="snip">#elif defined(__DragonFly__)       || \</code></li><li><code class="loc">include/uv/unix.h:141</code><code class="snip">#if defined(_AIX) || \</code></li><li><code class="loc">src/thread-common.c:35</code><code class="snip">#if defined(_AIX) || \</code></li><li><code class="loc">src/unix/bsd-ifaddrs.c:30</code><code class="snip">#if !defined(__CYGWIN__) &amp;&amp; !defined(__MSYS__) &amp;&amp; !defined(__GNU__)</code></li><li><code class="loc">src/unix/bsd-ifaddrs.c:43</code><code class="snip">#if !defined(__CYGWIN__) &amp;&amp; !defined(__MSYS__) &amp;&amp; !defined(__GNU__)</code></li><li><code class="loc">src/unix/bsd-ifaddrs.c:52</code><code class="snip">#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__DragonFly__) || \</code></li><li><code class="loc">src/unix/bsd-ifaddrs.c:60</code><code class="snip">#elif defined(__NetBSD__) || defined(__OpenBSD__)</code></li><li><code class="loc">src/unix/bsd-ifaddrs.c:133</code><code class="snip">#if !(defined(__CYGWIN__) || defined(__MSYS__)) &amp;&amp; !defined(__GNU__)</code></li><li><code class="loc">src/unix/core.c:71</code><code class="snip">#if defined(__DragonFly__)      || \</code></li><li><code class="loc">src/unix/core.c:79</code><code class="snip"># if defined(__FreeBSD__)</code></li><li class="more">+134 more in the JSON brief</li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">9</span><span class="pill">Review</span>
+    <span class="t">Linux /proc or /sys path</span><span class="c">1 site</span></summary>
+  <div class="body">
+    <p class="msg">QNX&#x27;s /proc is a different interface (per-process &#x27;as&#x27; files, devctl) and there is no /sys.</p>
+    <p><b>Fix.</b> Replace with the QNX source of the same data: devctl() on /proc/&lt;pid&gt;/as, sysconf(), the system page, or pidin output.</p>
+    <p class="ev"><b>Evidence.</b> QNX /proc layout differs; libuv&#x27;s QNX backend reads system info differently (https://github.com/qnx-ports/libuv)<br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 1 of 6 files this rule flagged (e.g. lldpd). <span class="conf">confidence: high</span></p>
+    <ul class="sites"><li><code class="loc">src/unix/procfs-exepath.c:36</code><code class="snip">n = readlink(&quot;/proc/self/exe&quot;, buffer, n);</code></li></ul>
+  </div>
+</details>
+<details class="step sev-review" >
+  <summary><span class="n">10</span><span class="pill">Review</span>
+    <span class="t">Host-OS list without QNX</span><span class="c">2 sites</span></summary>
+  <div class="body">
+    <p class="msg">This configure case lists host operating systems but not QNX (nto-qnx*), so QNX hits the default branch. QNX engineers patched exactly this in dhcpcd&#x27;s configure and lldpd&#x27;s m4/os.m4.</p>
+    <p><b>Fix.</b> Add &#x27;*qnx*&#x27; / &#x27;nto-qnx*&#x27; to the matching branch.</p>
+    <p class="ev"><b>Evidence.</b> <a href="https://github.com/qnx-ports/dhcpcd">qnx-ports/dhcpcd</a> &middot; <a href="https://github.com/qnx-ports/lldpd">qnx-ports/lldpd</a><br><b>Backtest.</b> In the 17-port calibration set, QNX engineers changed 3 of 19 files this rule flagged (e.g. c-ares, dhcpcd, htop). <span class="conf">confidence: medium</span></p>
+    <ul class="sites"><li><code class="loc">m4/ax_pthread.m4:211</code><code class="snip">darwin* | hpux* | linux* | osf* | solaris*)</code></li><li><code class="loc">m4/libuv-check-flags.m4:131</code><code class="snip">*-freebsd* | *-openbsd*) ;;</code></li></ul>
+  </div>
+</details>
+<h2>Real-time upgrade opportunities</h2>
+<div class="card"><ul class="opp"><li><code class="loc">docs/code/cgi/tick.c:9</code> <b>Sleep-polling loop</b> &mdash; Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer&#x27;s priority.</li><li><code class="loc">docs/code/progress/main.c:20</code> <b>Sleep-polling loop</b> &mdash; Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer&#x27;s priority.</li><li><code class="loc">src/unix/pipe.c:122</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/pipe.c:129</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/pipe.c:290</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/pipe.c:298</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/stream.c:323</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/tcp.c:640</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/tcp.c:649</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/tty.c:474</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/udp.c:316</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li><li><code class="loc">src/unix/udp.c:1263</code> <b>Unix-domain socket IPC</b> &mdash; If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client&#x27;s priority.</li></ul></div>
+<h2>Validation gate</h2>
+<div class="card"><ol><li>Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.</li><li>Run the project&#x27;s own test suite on the QNX target; record pass/fail counts.</li><li>Link and run one small downstream program against the installed result.</li><li>Do not claim a fix works until the command output proves it.</li></ol></div>
+<footer>Port Radar is open source (Apache-2.0). Rules cite QNX platform facts and patches QNX engineers wrote in the qnx-ports GitHub org.
+Machine-readable brief: <code>portradar.brief/1</code>.</footer>
+</div></body></html>

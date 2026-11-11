@@ -1,0 +1,476 @@
+{
+ "schema": "portradar.brief/1",
+ "tool": "portradar 0.1.0",
+ "generated": "2026-11-11T15:16:23+00:00",
+ "project": "open62541",
+ "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
+ "stats": {
+  "files_scanned": 721,
+  "source_files": 688,
+  "build_files": 33,
+  "loc": 411352,
+  "findings": 40,
+  "files_flagged": 17,
+  "guarded": 7,
+  "opportunities": 6,
+  "by_severity": {
+   "blocker": 7,
+   "link": 3,
+   "review": 30
+  },
+  "already_qnx_aware_files": 1
+ },
+ "estimate": {
+  "hours": 9.8,
+  "grade": "C",
+  "readiness": 72,
+  "model": "first occurrence of a rule in a file = rule effort; repeats = 2 min. A rough triage aid, not a quote."
+ },
+ "plan": [
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "severity": "blocker",
+   "category": "syscall",
+   "fix": "Use poll()/select() for simple loops, ionotify() with the resource-manager event model for the full readiness model, or link the qnx-ports epoll compatibility library.",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md ; https://github.com/qnx-ports/epoll",
+   "confidence": "high",
+   "evidence": "No backtest data yet for this rule.",
+   "sites": [
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 219,
+     "snippet": "el->epollfd = epoll_create1(0);",
+     "message": "epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 236,
+     "snippet": "err = epoll_ctl(el->epollfd, EPOLL_CTL_ADD, el->selfpipe[0], &event);",
+     "message": "epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 920,
+     "snippet": "int err = epoll_ctl(el->epollfd, EPOLL_CTL_ADD, rfd->fd, &event);",
+     "message": "epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 942,
+     "snippet": "int err = epoll_ctl(el->epollfd, EPOLL_CTL_MOD, rfd->fd, &event);",
+     "message": "epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 955,
+     "snippet": "int res = epoll_ctl(el->epollfd, EPOLL_CTL_DEL, rfd->fd, NULL);",
+     "message": "epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 979,
+     "snippet": "int events = epoll_wait(el->epollfd, epoll_events, 64, timeout);",
+     "message": "epoll has no drop-in equivalent on QNX 8.0; readiness state must be tracked another way."
+    }
+   ]
+  },
+  {
+   "rule": "QNX002",
+   "title": "eventfd is Linux-only",
+   "severity": "blocker",
+   "category": "syscall",
+   "fix": "Add a small eventfd shim (pipe + counter) gated on __QNX__, or signal with a QNX pulse.",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "high",
+   "evidence": "No backtest data yet for this rule.",
+   "sites": [
+    {
+     "file": "arch/zephyr/eventloop_zephyr.c",
+     "line": 140,
+     "snippet": "el->ef = eventfd(0, EFD_NONBLOCK);",
+     "message": "QNX has no eventfd; the 64-bit counter semantics need a shim."
+    }
+   ]
+  },
+  {
+   "rule": "QNX105",
+   "title": "Sockets need libsocket",
+   "severity": "link",
+   "category": "build",
+   "fix": "Link socket explicitly for QNX (CMake: if(QNX) target_link_libraries(<tgt> socket)). Autotools projects with AC_SEARCH_LIBS(socket, ...) usually find it on their own.",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 16 files this rule flagged (e.g. libusb, lldpd).",
+   "sites": [
+    {
+     "file": "CMakeLists.txt",
+     "line": 1,
+     "snippet": "(targets here compile sources that call the BSD socket API)",
+     "message": "On QNX the BSD socket API lives in libsocket, not libc. Without -lsocket the link fails with undefined socket symbols."
+    },
+    {
+     "file": "examples/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(targets here compile sources that call the BSD socket API)",
+     "message": "On QNX the BSD socket API lives in libsocket, not libc. Without -lsocket the link fails with undefined socket symbols."
+    },
+    {
+     "file": "tests/fuzz/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(targets here compile sources that call the BSD socket API)",
+     "message": "On QNX the BSD socket API lives in libsocket, not libc. Without -lsocket the link fails with undefined socket symbols."
+    }
+   ]
+  },
+  {
+   "rule": "QNX108",
+   "title": "Platform dispatch in CMake without QNX",
+   "severity": "review",
+   "category": "build",
+   "fix": "Add an if(QNX) / CMAKE_SYSTEM_NAME STREQUAL \"QNX\" branch where needed (CMAKE_SYSTEM_NAME is 'QNX').",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. c-ares, libssh2).",
+   "sites": [
+    {
+     "file": "CMakeLists.txt",
+     "line": 809,
+     "snippet": "if(APPLE)",
+     "message": "CMake branches on the OS (APPLE, Linux) but never mentions QNX."
+    },
+    {
+     "file": "arch/posix/posix.cmake",
+     "line": 21,
+     "snippet": "if(NOT APPLE AND (NOT ${CMAKE_SYSTEM_NAME} MATCHES \"OpenBSD\") AND NOT ANDROID_NDK_TOOLCHAIN_INCLUDED)",
+     "message": "CMake branches on the OS (APPLE) but never mentions QNX."
+    },
+    {
+     "file": "examples/CMakeLists.txt",
+     "line": 139,
+     "snippet": "if(CMAKE_SYSTEM_NAME STREQUAL \"Linux\" OR WIN32)",
+     "message": "CMake branches on the OS (Linux) but never mentions QNX."
+    },
+    {
+     "file": "tests/CMakeLists.txt",
+     "line": 18,
+     "snippet": "if(NOT WIN32 AND NOT APPLE AND NOT (CMAKE_HOST_SYSTEM_NAME MATCHES \"OpenBSD\") AND NOT (CMAKE_HOST_SYSTEM_NAME MATCHES \"FreeBSD\"))",
+     "message": "CMake branches on the OS (FreeBSD, OpenBSD) but never mentions QNX."
+    }
+   ]
+  },
+  {
+   "rule": "QNX107",
+   "title": "Tests are not installed",
+   "severity": "review",
+   "category": "packaging",
+   "fix": "Add if(QNX) install(TARGETS <tests> DESTINATION bin/<pkg>_tests) plus test data.",
+   "source": "https://github.com/qnx-ports/cJSON ; https://github.com/qnx-ports/jansson ; https://github.com/qnx-ports/libuv",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. cJSON, nghttp2).",
+   "sites": [
+    {
+     "file": "tests/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(tests are built here but never installed to the target)",
+     "message": "QNX ports run the test suite on the target, so tests must be installed. QNX engineers added install() rules for tests in cJSON, jansson and libuv."
+    }
+   ]
+  },
+  {
+   "rule": "QNX025",
+   "title": "Missing implicit include",
+   "severity": "review",
+   "category": "header",
+   "fix": "Add #include <{hdr}> (gated on __QNX__ if you want a minimal upstream diff).",
+   "source": "https://github.com/qnx-ports/libssh2 ; https://github.com/qnx-ports/iperf3",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 9 of 25 files this rule flagged (e.g. iperf3, libssh2, unbound).",
+   "sites": [
+    {
+     "file": "arch/lwip/eventloop_lwip.c",
+     "line": 921,
+     "snippet": "setFDSets(UA_EventLoopLWIP *el, fd_set *readset, fd_set *writeset, fd_set *errset) {",
+     "message": "This file uses fd_set but never includes <sys/select.h> (directly or via project headers). glibc pulls it in transitively; QNX headers do not. QNX engineers added exactly these includes in libssh2, iperf3 and unbound."
+    },
+    {
+     "file": "arch/lwip/eventloop_lwip.c",
+     "line": 970,
+     "snippet": "struct timeval tmptv = {",
+     "message": "This file uses struct timeval but never includes <sys/time.h> (directly or via project headers). glibc pulls it in transitively; QNX headers do not. QNX engineers added exactly these includes in libssh2, iperf3 and unbound."
+    },
+    {
+     "file": "arch/zephyr/eventloop_zephyr.c",
+     "line": 647,
+     "snippet": "struct timeval tmptv = {(long)(listenTimeout / UA_DATETIME_SEC),",
+     "message": "This file uses struct timeval but never includes <sys/time.h> (directly or via project headers). glibc pulls it in transitively; QNX headers do not. QNX engineers added exactly these includes in libssh2, iperf3 and unbound."
+    }
+   ]
+  },
+  {
+   "rule": "QNX026",
+   "title": "Platform list without QNX",
+   "severity": "review",
+   "category": "platform-guard",
+   "fix": "Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.",
+   "source": "https://github.com/qnx-ports/libuv ; https://github.com/qnx-ports/dnsmasq ; https://github.com/qnx-ports/dhcpcd",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq).",
+   "sites": [
+    {
+     "file": "arch/lwip/eventloop_lwip.c",
+     "line": 246,
+     "snippet": "#if defined(UA_ARCHITECTURE_LWIP) && !defined(UA_ARCHITECTURE_FREERTOS) && !defined(__APPLE__) && !defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/lwip/eventloop_lwip.c",
+     "line": 497,
+     "snippet": "#if defined(UA_ARCHITECTURE_LWIP) && !defined(UA_ARCHITECTURE_FREERTOS) && !defined(__APPLE__) && !defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/lwip/eventloop_lwip.c",
+     "line": 511,
+     "snippet": "#if defined(UA_ARCHITECTURE_LWIP) && !defined(UA_ARCHITECTURE_FREERTOS) && !defined(__APPLE__) && !defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/lwip/eventloop_lwip.h",
+     "line": 281,
+     "snippet": "#if defined(UA_ARCHITECTURE_LWIP) && !defined(__APPLE__) && !defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/posix/clock_posix.c",
+     "line": 21,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/posix/clock_posix.c",
+     "line": 53,
+     "snippet": "#if defined(__APPLE__) && defined(__MACH__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.h",
+     "line": 56,
+     "snippet": "#if defined(__unix__) || (defined(__APPLE__) && defined(__MACH__))",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __MACH__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.h",
+     "line": 58,
+     "snippet": "# if defined(BSD)",
+     "message": "This conditional enumerates other Unix platforms (BSD) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "plugins/crypto/ua_certificategroup_filestore.c",
+     "line": 18,
+     "snippet": "#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || defined(__APPLE__) || defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "plugins/include/open62541/plugin/certificategroup_default.h",
+     "line": 42,
+     "snippet": "#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || defined(__APPLE__) || defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "plugins/ua_config_json.c",
+     "line": 1037,
+     "snippet": "#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || defined(__APPLE__) || defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/encryption/check_certificategroup.c",
+     "line": 29,
+     "snippet": "#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/encryption/check_certificategroup.c",
+     "line": 665,
+     "snippet": "#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/encryption/check_certificategroup.c",
+     "line": 932,
+     "snippet": "#if defined(__linux__) || defined(UA_ARCHITECTURE_WIN32) || \\",
+     "message": "This conditional enumerates other Unix platforms (__APPLE__, __OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/server/check_server_password.c",
+     "line": 17,
+     "snippet": "#if defined(__OpenBSD__) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/server/check_server_password.c",
+     "line": 29,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/server/check_server_password.c",
+     "line": 148,
+     "snippet": "#if defined(__OpenBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    },
+    {
+     "file": "tests/server/check_server_password.c",
+     "line": 157,
+     "snippet": "#if defined(__OpenBSD__) || defined(__linux__)",
+     "message": "This conditional enumerates other Unix platforms (__OpenBSD__, __linux__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    }
+   ]
+  },
+  {
+   "rule": "QNX012",
+   "title": "Linux-only clock id",
+   "severity": "review",
+   "category": "realtime",
+   "fix": "Use CLOCK_MONOTONIC (or ClockCycles() for cycle-accurate timing).",
+   "source": "Port Radar heuristic (verify on SDP)",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 0 of 1 files this rule flagged.",
+   "sites": [
+    {
+     "file": "arch/lwip/eventloop_lwip.c",
+     "line": 252,
+     "snippet": "el->clockSourceMonotonic = CLOCK_MONOTONIC_RAW;",
+     "message": "CLOCK_MONOTONIC_RAW, CLOCK_BOOTTIME and the *_COARSE clocks are Linux extensions."
+    },
+    {
+     "file": "arch/posix/clock_posix.c",
+     "line": 67,
+     "snippet": "clock_gettime(CLOCK_MONOTONIC_RAW, &ts);",
+     "message": "CLOCK_MONOTONIC_RAW, CLOCK_BOOTTIME and the *_COARSE clocks are Linux extensions."
+    },
+    {
+     "file": "arch/posix/eventloop_glib.c",
+     "line": 533,
+     "snippet": "el->clockSourceMonotonic = CLOCK_MONOTONIC_RAW;",
+     "message": "CLOCK_MONOTONIC_RAW, CLOCK_BOOTTIME and the *_COARSE clocks are Linux extensions."
+    },
+    {
+     "file": "arch/posix/eventloop_posix.c",
+     "line": 592,
+     "snippet": "el->clockSourceMonotonic = CLOCK_MONOTONIC_RAW;",
+     "message": "CLOCK_MONOTONIC_RAW, CLOCK_BOOTTIME and the *_COARSE clocks are Linux extensions."
+    }
+   ]
+  }
+ ],
+ "guarded": [
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "arch/posix/eventloop_posix.h",
+   "line": 122,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "arch/posix/eventloop_posix.h",
+   "line": 134,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "plugins/crypto/ua_certificategroup_filestore.c",
+   "line": 523,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "plugins/crypto/ua_certificategroup_filestore.c",
+   "line": 530,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX005",
+   "title": "inotify is Linux-only",
+   "file": "plugins/crypto/ua_certificategroup_filestore.c",
+   "line": 539,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "arch/posix/eventloop_posix_eth.c",
+   "line": 18,
+   "guard": "linux-only branch"
+  },
+  {
+   "rule": "QNX006",
+   "title": "Linux kernel header",
+   "file": "arch/posix/eventloop_posix_eth.c",
+   "line": 19,
+   "guard": "linux-only branch"
+  }
+ ],
+ "info": [],
+ "realtime_opportunities": [
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "tests/check_eventloop_mqtt_lws.c",
+   "line": 63,
+   "snippet": "usleep(10000);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "tests/multithreading/check_mt_addDeleteObject.c",
+   "line": 91,
+   "snippet": "nanosleep(&ts, NULL);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "tests/server/check_discovery_mdnsd.c",
+   "line": 2061,
+   "snippet": "nanosleep(&ts, NULL);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "tests/server/check_session_errorpaths.c",
+   "line": 418,
+   "snippet": "nanosleep(&delay, NULL);",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "arch/posix/eventloop_posix.c",
+   "line": 1060,
+   "snippet": "int err = socketpair(AF_UNIX, SOCK_STREAM, 0, fds);",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "tests/check_eventloop.c",
+   "line": 86,
+   "snippet": "ck_assert_int_eq(socketpair(AF_UNIX, SOCK_STREAM, 0, sockets), 0);",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  }
+ ],
+ "validation_gate": [
+  "Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.",
+  "Run the project's own test suite on the QNX target; record pass/fail counts.",
+  "Link and run one small downstream program against the installed result.",
+  "Do not claim a fix works until the command output proves it."
+ ],
+ "disclaimer": "Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence."
+}

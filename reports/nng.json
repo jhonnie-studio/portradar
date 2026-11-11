@@ -1,0 +1,374 @@
+{
+ "schema": "portradar.brief/1",
+ "tool": "portradar 0.1.0",
+ "generated": "2026-11-11T15:16:25+00:00",
+ "project": "nng",
+ "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
+ "stats": {
+  "files_scanned": 325,
+  "source_files": 276,
+  "build_files": 49,
+  "loc": 113591,
+  "findings": 13,
+  "files_flagged": 9,
+  "guarded": 10,
+  "opportunities": 10,
+  "by_severity": {
+   "blocker": 2,
+   "link": 1,
+   "review": 10
+  },
+  "already_qnx_aware_files": 0
+ },
+ "estimate": {
+  "hours": 3.9,
+  "grade": "B",
+  "readiness": 88,
+  "model": "first occurrence of a rule in a file = rule effort; repeats = 2 min. A rough triage aid, not a quote."
+ },
+ "plan": [
+  {
+   "rule": "QNX002",
+   "title": "eventfd is Linux-only",
+   "severity": "blocker",
+   "category": "syscall",
+   "fix": "Add a small eventfd shim (pipe + counter) gated on __QNX__, or signal with a QNX pulse.",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "high",
+   "evidence": "No backtest data yet for this rule.",
+   "sites": [
+    {
+     "file": "src/platform/posix/posix_pipe.c",
+     "line": 30,
+     "snippet": "#include <sys/eventfd.h>",
+     "message": "QNX has no eventfd; the 64-bit counter semantics need a shim."
+    },
+    {
+     "file": "src/platform/posix/posix_pipe.c",
+     "line": 44,
+     "snippet": "if ((fd = eventfd(0, NNI_EVENTFD_FLAGS)) < 0) {",
+     "message": "QNX has no eventfd; the 64-bit counter semantics need a shim."
+    }
+   ]
+  },
+  {
+   "rule": "QNX105",
+   "title": "Sockets need libsocket",
+   "severity": "link",
+   "category": "build",
+   "fix": "Link socket explicitly for QNX (CMake: if(QNX) target_link_libraries(<tgt> socket)). Autotools projects with AC_SEARCH_LIBS(socket, ...) usually find it on their own.",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 16 files this rule flagged (e.g. libusb, lldpd).",
+   "sites": [
+    {
+     "file": "demo/stream/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(targets here compile sources that call the BSD socket API)",
+     "message": "On QNX the BSD socket API lives in libsocket, not libc. Without -lsocket the link fails with undefined socket symbols."
+    }
+   ]
+  },
+  {
+   "rule": "QNX108",
+   "title": "Platform dispatch in CMake without QNX",
+   "severity": "review",
+   "category": "build",
+   "fix": "Add an if(QNX) / CMAKE_SYSTEM_NAME STREQUAL \"QNX\" branch where needed (CMAKE_SYSTEM_NAME is 'QNX').",
+   "source": "https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. c-ares, libssh2).",
+   "sites": [
+    {
+     "file": "demo/stream/CMakeLists.txt",
+     "line": 19,
+     "snippet": "if (CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+     "message": "CMake branches on the OS (Linux) but never mentions QNX."
+    },
+    {
+     "file": "src/tools/nngcat/CMakeLists.txt",
+     "line": 20,
+     "snippet": "if (NNG_TESTS AND CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+     "message": "CMake branches on the OS (Linux) but never mentions QNX."
+    }
+   ]
+  },
+  {
+   "rule": "QNX107",
+   "title": "Tests are not installed",
+   "severity": "review",
+   "category": "packaging",
+   "fix": "Add if(QNX) install(TARGETS <tests> DESTINATION bin/<pkg>_tests) plus test data.",
+   "source": "https://github.com/qnx-ports/cJSON ; https://github.com/qnx-ports/jansson ; https://github.com/qnx-ports/libuv",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 2 of 4 files this rule flagged (e.g. cJSON, nghttp2).",
+   "sites": [
+    {
+     "file": "src/tools/perf/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(tests are built here but never installed to the target)",
+     "message": "QNX ports run the test suite on the target, so tests must be installed. QNX engineers added install() rules for tests in cJSON, jansson and libuv."
+    },
+    {
+     "file": "tests/CMakeLists.txt",
+     "line": 1,
+     "snippet": "(tests are built here but never installed to the target)",
+     "message": "QNX ports run the test suite on the target, so tests must be installed. QNX engineers added install() rules for tests in cJSON, jansson and libuv."
+    }
+   ]
+  },
+  {
+   "rule": "QNX025",
+   "title": "Missing implicit include",
+   "severity": "review",
+   "category": "header",
+   "fix": "Add #include <{hdr}> (gated on __QNX__ if you want a minimal upstream diff).",
+   "source": "https://github.com/qnx-ports/libssh2 ; https://github.com/qnx-ports/iperf3",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 9 of 25 files this rule flagged (e.g. iperf3, libssh2, unbound).",
+   "sites": [
+    {
+     "file": "src/supplemental/tls/openssl/openssl.c",
+     "line": 332,
+     "snippet": "struct timeval tv;",
+     "message": "This file uses struct timeval but never includes <sys/time.h> (directly or via project headers). glibc pulls it in transitively; QNX headers do not. QNX engineers added exactly these includes in libssh2, iperf3 and unbound."
+    }
+   ]
+  },
+  {
+   "rule": "QNX026",
+   "title": "Platform list without QNX",
+   "severity": "review",
+   "category": "platform-guard",
+   "fix": "Decide which branch QNX needs (its networking stack, io-sock, is FreeBSD-derived, so BSD branches often fit) and add defined(__QNX__) to that condition.",
+   "source": "https://github.com/qnx-ports/libuv ; https://github.com/qnx-ports/dnsmasq ; https://github.com/qnx-ports/dhcpcd",
+   "confidence": "medium",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 21 of 97 files this rule flagged (e.g. avahi, dhcpcd, dnsmasq).",
+   "sites": [
+    {
+     "file": "src/platform/posix/posix_thread.c",
+     "line": 269,
+     "snippet": "#elif defined(__NetBSD__)",
+     "message": "This conditional enumerates other Unix platforms (__NetBSD__) but not QNX, so QNX silently takes the other branch. Adding '|| defined(__QNX__)' to lists like this is the single most common change in qnx-ports patches."
+    }
+   ]
+  },
+  {
+   "rule": "QNX009",
+   "title": "Linux /proc or /sys path",
+   "severity": "review",
+   "category": "platform",
+   "fix": "Replace with the QNX source of the same data: devctl() on /proc/<pid>/as, sysconf(), the system page, or pidin output.",
+   "source": "QNX /proc layout differs; libuv's QNX backend reads system info differently (https://github.com/qnx-ports/libuv)",
+   "confidence": "high",
+   "evidence": "In the 17-port calibration set, QNX engineers changed 1 of 6 files this rule flagged (e.g. lldpd).",
+   "sites": [
+    {
+     "file": "src/testing/acutest.h",
+     "line": 1769,
+     "snippet": "fd = open(\"/proc/self/status\", O_RDONLY);",
+     "message": "QNX's /proc is a different interface (per-process 'as' files, devctl) and there is no /sys."
+    }
+   ]
+  },
+  {
+   "rule": "QNX019",
+   "title": "glibc-specific code path",
+   "severity": "review",
+   "category": "libc",
+   "fix": "Check the non-glibc branch is complete for QNX; replace gnu_get_libc_version()/mallinfo()/backtrace().",
+   "source": "Port Radar heuristic",
+   "confidence": "medium",
+   "evidence": "No backtest data yet for this rule.",
+   "sites": [
+    {
+     "file": "src/core/panic.c",
+     "line": 17,
+     "snippet": "#include <execinfo.h>",
+     "message": "QNX's C library is not glibc; glibc-only APIs and __GLIBC__-gated paths will not be taken."
+    },
+    {
+     "file": "src/core/panic.c",
+     "line": 31,
+     "snippet": "nframes = backtrace(frames, sizeof(frames) / sizeof(frames[0]));",
+     "message": "QNX's C library is not glibc; glibc-only APIs and __GLIBC__-gated paths will not be taken."
+    },
+    {
+     "file": "src/core/panic.c",
+     "line": 33,
+     "snippet": "char **lines = backtrace_symbols(frames, nframes);",
+     "message": "QNX's C library is not glibc; glibc-only APIs and __GLIBC__-gated paths will not be taken."
+    }
+   ]
+  }
+ ],
+ "guarded": [
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 19,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 96,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 101,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 129,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 206,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 294,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 314,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX001",
+   "title": "epoll is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 320,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX002",
+   "title": "eventfd is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 20,
+   "guard": "linux-only file"
+  },
+  {
+   "rule": "QNX002",
+   "title": "eventfd is Linux-only",
+   "file": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 284,
+   "guard": "linux-only file"
+  }
+ ],
+ "info": [
+  {
+   "rule": "QNX023",
+   "title": "fork() usage",
+   "file": "src/testing/acutest.h",
+   "line": 1293
+  }
+ ],
+ "realtime_opportunities": [
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "src/platform/posix/posix_clock.c",
+   "line": 82,
+   "snippet": "if (nanosleep(&ts, &ts) == 0) {",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT001",
+   "title": "Sleep-polling loop",
+   "file": "src/testing/util.c",
+   "line": 159,
+   "snippet": "if (nanosleep(&ts, &ts) == 0) {",
+   "suggestion": "Arm a periodic QNX timer that delivers a pulse (timer_create + SIGEV_PULSE) and block in MsgReceivePulse(): wakeups become deterministic and run at the timer's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/platform/posix/posix_ipcdial.c",
+   "line": 172,
+   "snippet": "(ss.ss_family != AF_UNIX)) {",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/platform/posix/posix_ipclisten.c",
+   "line": 195,
+   "snippet": "sa.sun_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/platform/posix/posix_ipclisten.c",
+   "line": 202,
+   "snippet": "if ((fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0)) < 0) {",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/platform/posix/posix_ipclisten.c",
+   "line": 318,
+   "snippet": "(ss.ss_family != AF_UNIX)) {",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/platform/posix/posix_ipclisten.c",
+   "line": 452,
+   "snippet": "if ((fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0)) < 0) {",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/platform/posix/posix_sockaddr.c",
+   "line": 151,
+   "snippet": "case AF_UNIX:",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/sp/transport/ipc/ipc_test.c",
+   "line": 549,
+   "snippet": "sa.sun_family = AF_UNIX;",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  },
+  {
+   "rule": "RT002",
+   "title": "Unix-domain socket IPC",
+   "file": "src/sp/transport/ipc/ipc_test.c",
+   "line": 552,
+   "snippet": "NUTS_TRUE((stale = WSASocket(AF_UNIX, SOCK_STREAM, 0, NULL, 0,",
+   "suggestion": "If this IPC is central, QNX native message passing (MsgSend/MsgReceive/MsgReply) is synchronous, zero-copy and priority-inheriting: the server runs at the client's priority."
+  }
+ ],
+ "validation_gate": [
+  "Build on QNX 8.0 (self-hosted Developer Desktop or SDP cross toolchain) and keep the full log.",
+  "Run the project's own test suite on the QNX target; record pass/fail counts.",
+  "Link and run one small downstream program against the installed result.",
+  "Do not claim a fix works until the command output proves it."
+ ],
+ "disclaimer": "Static prediction. Port Radar has not compiled this project on QNX; every finding is a place to look, with its evidence."
+}
