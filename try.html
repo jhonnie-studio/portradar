@@ -24,10 +24,10 @@ iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;ba
 <form id="f"><input id="repo" placeholder="owner/repo or https://github.com/owner/repo" value="stephane/libmodbus" aria-label="GitHub repository"><button id="go">Scan for QNX 8.0</button></form>
 <p class="ex">Try: <a data-r="DaveGamble/cJSON">cJSON</a><a data-r="stephane/libmodbus">libmodbus</a><a data-r="eclipse-paho/paho.mqtt.c">paho.mqtt.c</a><a data-r="nanomsg/nng">nng</a><a data-r="obgm/libcoap">libcoap</a></p>
 <div id="log"></div><div id="dl"></div>
-<iframe id="out" title="Port Radar report"></iframe>
+<iframe id="out" title="Port Radar report" sandbox=""></iframe>
 <p class="note">Limits: public repositories, up to 1,500 source and build files (files over 400 KB are skipped). Uses the anonymous GitHub API (60 requests/hour per visitor). For big trees, use the CLI: <code>pip install . &amp;&amp; portradar scan &lt;git-url&gt;</code>.</p>
 </div>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js" integrity="sha384-Dz8WbRJS+zEg3mTsQKFzS7uiJxTV6CVDI6lD5b49KMnhy6hlO1vl+ru6YCYNiaXz" crossorigin="anonymous"></script>
 <script>
 const MODS = ["__init__.py", "rules.py", "scanner.py", "report.py", "scaffold.py", "calibration.json"];
 const SRC = new Set([".c",".h",".cc",".cpp",".cxx",".hpp",".hh",".hxx",".inl",".c++",".h++",".ipp",".cmake",".m4",".mk",".mak"]);

@@ -1,7 +1,7 @@
 {
  "schema": "portradar.brief/1",
  "tool": "portradar 0.1.0",
- "generated": "2026-11-11T15:16:23+00:00",
+ "generated": "2026-12-01T08:59:13+00:00",
  "project": "libmodbus",
  "target": "QNX SDP 8.0 (QNX OS 8.0, aarch64le / x86_64)",
  "stats": {
