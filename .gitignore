@@ -7,3 +7,4 @@ build-qnx*/
 *.egg-info/
 .venv/
 site/dist/
+verify/logs/
