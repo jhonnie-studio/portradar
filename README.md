@@ -8,7 +8,7 @@ Port Radar is a host tool for macOS, Linux, and Windows. It produces three thing
 - the same brief for **AI coding agents** (Markdown and JSON, plus an MCP server),
 - a **QNX SDP 8.0 build scaffold** tailored to what it found.
 
-Every finding cites its evidence. That is either a documented QNX 8.0 platform fact or a patch that QNX engineers actually wrote in the [qnx-ports](https://github.com/qnx-ports) GitHub org.
+Every finding shows its evidence. For most rules that is a documented platform fact or a patch that QNX engineers actually wrote in the [qnx-ports](https://github.com/qnx-ports) GitHub org; 9 of the 39 rules are labelled as Port Radar heuristics.
 
 ```
 $ portradar scan https://github.com/DaveGamble/cJSON --scaffold
