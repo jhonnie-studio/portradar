@@ -115,7 +115,7 @@ cJSON: readiness 97/100 (grade A), ~0.9 h, 4 blockers, 5 findings in 4 of 101 fi
 </div></section>
 
 <h2 id="backtest">Measured against the patches QNX engineers actually wrote</h2>
-<p class="sub">For each fork in the qnx-ports GitHub org we took the upstream commit QNX started from, ran Port Radar on that pristine code, and compared its predictions with the files QNX changed. Held-out projects were never used to write rules. Across {files} files it flagged {flagged}; {hit} of them were real QNX patch sites. Recall is {recall}%: many QNX patches are test-harness or feature work no static tool can predict.</p>
+<p class="sub">For each fork in the qnx-ports GitHub org we took the upstream commit QNX started from, ran Port Radar on that pristine code, and compared its predictions with the files QNX changed. We never read the held-out patches while writing rules. Across {files} files it flagged {flagged}; {hit} of them were real QNX patch sites. Recall is {recall}%: many QNX patches are test-harness or feature work no static tool can predict.</p>
 <div class="card">{bars}</div>
 <details class="card" style="margin-top:12px"><summary>Per-project held-out results</summary><div class="tw"><table><tr><th>Project</th><th>Files scanned</th><th>Flagged</th><th>Patched by QNX</th><th>Flagged &amp; patched</th></tr>{per_rows}</table></div></details>
 
@@ -138,7 +138,7 @@ cJSON: readiness 97/100 (grade A), ~0.9 h, 4 blockers, 5 findings in 4 of 101 fi
 <p>Tools: <code>portradar_scan</code>, <code>portradar_explain</code>, <code>portradar_scaffold</code>.</p></div>
 <div class="card"><p><b>QNX 8.0 build scaffold.</b> <code>--scaffold</code> writes a CMake toolchain (<code>CMAKE_SYSTEM_NAME QNX</code>, <code>qcc</code> with <code>gcc_nto&lt;arch&gt;</code>) and a <code>build.sh</code> for cross or self-hosted builds, with the fixes the brief implies already wired in (C99, <code>-lsocket</code>, <code>-lregex</code>, stack size).</p>
 <pre><span class="k">$</span> pip install . &amp;&amp; portradar scan &lt;dir|git-url&gt;</pre></div></div>
-<footer>Port Radar &middot; Apache-2.0 &middot; a QNX Global Hackathon 2026 entry. Rules cite QNX's public platform facts and the qnx-ports patches; no code from those repositories is included. Built with the help of an AI coding assistant. Scaffold builds on QNX SDP 8.0 are being verified.</footer>
+<footer>Port Radar &middot; Apache-2.0 &middot; a QNX Global Hackathon 2026 entry. Rules cite QNX's public platform facts and the qnx-ports patches; no code from those repositories is included. Built with the help of an AI coding assistant. Scaffolds for cJSON and libmodbus were cross-built on QNX SDP 8.0; the binaries were not run on a QNX target.</footer>
 </div></body></html>"""
 
 if __name__ == "__main__":
