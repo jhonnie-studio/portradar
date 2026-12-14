@@ -28,7 +28,7 @@ The method:
 - We ran Port Radar on that **pristine upstream code**.
 - We compared its predictions with the files QNX engineers actually changed.
 
-| Split | Projects | Files scanned | Files flagged | ...that QNX really patched | Precision | Random-guess precision | Lift | Projects with at least one real patch site found |
+| Split | Projects | Files scanned | Files flagged | ...that QNX really patched | Precision | Random-guess precision | Lift | Projects with at least one really patched file found |
 |---|---|---|---|---|---|---|---|---|
 | **Held-out** (patch contents never inspected while writing rules) | 25 | 6,160 | 187 | 48 | **25.7%** | 3.1% | **8.2x** | **19 / 25** |
 | Dev (used to design and calibrate rules) | 17 | 3,551 | 195 | 43 | 22.1% | 3.4% | 6.6x | 13 / 17 |
@@ -36,7 +36,7 @@ The method:
 What this means in plain words:
 - On projects it had never seen, Port Radar asks you to look at **3% of the files**.
 - **One in four** of the files it flags are files QNX engineers really had to change. That is **8x better than chance**.
-- In 19 of 25 projects it found at least one real patch site.
+- In 19 of 25 projects it found at least one file QNX really patched.
 
 File-level recall is 25% on the held-out set. Many QNX patches are not portability fixes at all (test harness changes, feature additions, packaging), and no static tool can predict those. The full per-project results are in [`bench/results.json`](bench/results.json). To reproduce:
 

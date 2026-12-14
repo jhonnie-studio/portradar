@@ -110,12 +110,12 @@ cJSON: readiness 97/100 (grade A), ~0.9 h, 4 blockers, 5 findings in 4 of 101 fi
 <div class="stats">
 <div class="st"><b>{prec}%</b><span>of flagged files really were patched by QNX engineers (held-out)</span></div>
 <div class="st"><b>{lift}&times;</b><span>better than picking files at random ({rand}%)</span></div>
-<div class="st"><b>{hitrepos} / {repos}</b><span>unseen projects where it found a real patch site</span></div>
+<div class="st"><b>{hitrepos} / {repos}</b><span>unseen projects where it found a file QNX really patched</span></div>
 <div class="st"><b>0</b><span>dependencies. Python stdlib, runs on any host</span></div>
 </div></section>
 
 <h2 id="backtest">Measured against the patches QNX engineers actually wrote</h2>
-<p class="sub">For each fork in the qnx-ports GitHub org we took the upstream commit QNX started from, ran Port Radar on that pristine code, and compared its predictions with the files QNX changed. We never read the held-out patches while writing rules. Across {files} files it flagged {flagged}; {hit} of them were real QNX patch sites. Recall is {recall}%: many QNX patches are test-harness or feature work no static tool can predict.</p>
+<p class="sub">For each fork in the qnx-ports GitHub org we took the upstream commit QNX started from, ran Port Radar on that pristine code, and compared its predictions with the files QNX changed. We never read the held-out patches while writing rules. Across {files} files it flagged {flagged}; {hit} of them were files QNX really patched. Recall is {recall}%: many QNX patches are test-harness or feature work no static tool can predict.</p>
 <div class="card">{bars}</div>
 <details class="card" style="margin-top:12px"><summary>Per-project held-out results</summary><div class="tw"><table><tr><th>Project</th><th>Files scanned</th><th>Flagged</th><th>Patched by QNX</th><th>Flagged &amp; patched</th></tr>{per_rows}</table></div></details>
 
