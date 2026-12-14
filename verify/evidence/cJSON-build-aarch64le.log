@@ -1,0 +1,83 @@
+-- The C compiler identification is QCC 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /root/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test FLAG_SUPPORTED_fvisibilityhidden
+-- Performing Test FLAG_SUPPORTED_fvisibilityhidden - Success
+-- Configuring done (1.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/cJSON/build-qnx-aarch64le
+[  4%] Building C object tests/CMakeFiles/unity.dir/unity/src/unity.c.o
+[  4%] Building C object CMakeFiles/cjson.dir/cJSON.c.o
+[  6%] Linking C static library libunity.a
+[  8%] Linking C shared library libcjson.so
+[  8%] Built target unity
+[  8%] Built target cjson
+[ 13%] Building C object tests/CMakeFiles/parse_number.dir/parse_number.c.o
+[ 13%] Building C object tests/CMakeFiles/parse_examples.dir/parse_examples.c.o
+[ 15%] Building C object tests/CMakeFiles/parse_hex4.dir/parse_hex4.c.o
+[ 17%] Building C object CMakeFiles/cJSON_test.dir/test.c.o
+[ 20%] Linking C executable cJSON_test
+[ 20%] Built target cJSON_test
+[ 22%] Building C object tests/CMakeFiles/parse_string.dir/parse_string.c.o
+[ 24%] Linking C executable parse_hex4
+[ 28%] Linking C executable parse_number
+[ 28%] Linking C executable parse_examples
+[ 28%] Built target parse_hex4
+[ 28%] Built target parse_examples
+[ 28%] Built target parse_number
+[ 33%] Building C object tests/CMakeFiles/parse_array.dir/parse_array.c.o
+[ 33%] Building C object tests/CMakeFiles/parse_object.dir/parse_object.c.o
+[ 35%] Building C object tests/CMakeFiles/parse_value.dir/parse_value.c.o
+[ 37%] Linking C executable parse_string
+[ 37%] Built target parse_string
+[ 40%] Building C object tests/CMakeFiles/print_string.dir/print_string.c.o
+[ 42%] Linking C executable parse_value
+[ 44%] Linking C executable parse_object
+[ 46%] Linking C executable parse_array
+[ 46%] Built target parse_value
+[ 46%] Built target parse_object
+[ 46%] Built target parse_array
+[ 48%] Building C object tests/CMakeFiles/print_number.dir/print_number.c.o
+[ 51%] Building C object tests/CMakeFiles/print_array.dir/print_array.c.o
+[ 53%] Building C object tests/CMakeFiles/print_object.dir/print_object.c.o
+[ 55%] Linking C executable print_string
+[ 55%] Built target print_string
+[ 57%] Building C object tests/CMakeFiles/print_value.dir/print_value.c.o
+[ 60%] Linking C executable print_number
+[ 62%] Linking C executable print_object
+[ 64%] Linking C executable print_array
+[ 64%] Built target print_number
+[ 64%] Built target print_object
+[ 64%] Built target print_array
+[ 66%] Building C object tests/CMakeFiles/misc_tests.dir/misc_tests.c.o
+[ 68%] Building C object tests/CMakeFiles/parse_with_opts.dir/parse_with_opts.c.o
+[ 71%] Building C object tests/CMakeFiles/compare_tests.dir/compare_tests.c.o
+[ 73%] Linking C executable print_value
+[ 73%] Built target print_value
+[ 75%] Building C object tests/CMakeFiles/cjson_add.dir/cjson_add.c.o
+[ 77%] Linking C executable parse_with_opts
+[ 80%] Linking C executable compare_tests
+[ 82%] Linking C executable misc_tests
+[ 82%] Built target parse_with_opts
+[ 82%] Built target compare_tests
+[ 82%] Built target misc_tests
+[ 84%] Building C object tests/CMakeFiles/readme_examples.dir/readme_examples.c.o
+[ 86%] Building C object tests/CMakeFiles/minify_tests.dir/minify_tests.c.o
+[ 88%] Building C object fuzzing/CMakeFiles/fuzz_main.dir/fuzz_main.c.o
+[ 91%] Linking C executable cjson_add
+[ 93%] Building C object fuzzing/CMakeFiles/fuzz_main.dir/cjson_read_fuzzer.c.o
+[ 93%] Built target cjson_add
+[ 95%] Linking C executable readme_examples
+[ 97%] Linking C executable fuzz_main
+[100%] Linking C executable minify_tests
+[100%] Built target readme_examples
+[100%] Built target fuzz_main
+[100%] Built target minify_tests
+cJSON/build-qnx-aarch64le/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=b1a45e7bd41f188ccde3a793d99a637c, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/CMakeFiles/3.28.3/CompilerIdC/a.out:               ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=17fd90a99ba54962d744e3f251803098, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/cJSON_test:                                        ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=02f5a805071ef7000cc8b408976f48b4, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/fuzzing/fuzz_main:                                 ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=45153b61677d8d6f7fdbe3f857a1306e, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/libcjson.so.1.7.19:                                ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=16898090d4288b76634fae76414a9668, not stripped

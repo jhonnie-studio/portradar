@@ -1,0 +1,23 @@
+QNX_HOST=/root/qnx800/host/linux/x86_64
+QNX_TARGET=/root/qnx800/target/qnx
+MAKEFLAGS=-I/root/qnx800/target/qnx/usr/include
+cJSON: readiness 97/100 (grade A), ~0.9 h, 4 blockers, 5 findings in 4 of 106 files, 0 real-time upgrades
+  [blocker] QNX101 C89/C90 standard forced (4)
+  [review ] QNX107 Tests are not installed (1)
+wrote /logs/cJSON-brief/report.html, PORTING-BRIEF.md, brief.json, qnx/
+cJSON: BUILD OK
+cJSON/build-qnx-aarch64le/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=b1a45e7bd41f188ccde3a793d99a637c, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/CMakeFiles/3.28.3/CompilerIdC/a.out:               ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=17fd90a99ba54962d744e3f251803098, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/cJSON_test:                                        ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=02f5a805071ef7000cc8b408976f48b4, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/fuzzing/fuzz_main:                                 ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=45153b61677d8d6f7fdbe3f857a1306e, with debug_info, not stripped
+cJSON/build-qnx-aarch64le/libcjson.so.1.7.19:                                ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=16898090d4288b76634fae76414a9668, not stripped
+libmodbus: readiness 99/100 (grade A), ~0.2 h, 0 blockers, 2 findings in 2 of 24 files, 2 real-time upgrades
+  [link   ] QNX105 Sockets need libsocket (1)
+  [review ] QNX026 Platform list without QNX (1)
+wrote /logs/libmodbus-brief/report.html, PORTING-BRIEF.md, brief.json, qnx/
+libmodbus: BUILD OK
+libmodbus/tests/.libs/random-test-server:       ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=46627c49caf56f4b8d47a21ff6d27b4c, with debug_info, not stripped
+libmodbus/tests/.libs/random-test-client:       ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=68d75d5bef0c2d8ef8ec70a71da35079, with debug_info, not stripped
+libmodbus/tests/.libs/unit-test-client:         ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=c3ed48e6265f9a80054a0fa5071147b1, with debug_info, not stripped
+libmodbus/tests/.libs/unit-test-server:         ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=acbe747b5278ef9e3948593f58faf6dc, with debug_info, not stripped
+libmodbus/tests/.libs/proxy-test-client:        ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=017418fa11280bbc5a405be9e2a8e8c9, with debug_info, not stripped

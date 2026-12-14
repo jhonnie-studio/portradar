@@ -13,6 +13,7 @@ These scripts turn "the scaffold follows SDP 8.0 conventions" into build logs.
 
    Logs go to `verify/logs/`.
 
-Status (2026-11-10):
-- The container, the clone, the scan and the scaffold generation steps were run successfully.
-- The SDP install and the cross-build are **not yet run**, because they need a QNX Everywhere license.
+Status (2026-11-12): **verified on real QNX SDP 8.0** (QNX Everywhere non-commercial license, `qcc` 12.2.0).
+- `build-ports.sh aarch64le`: **cJSON BUILD OK** (libcjson.so.1.7.19 + test binaries) and **libmodbus BUILD OK** (unit/random/proxy test client+server).
+- Every produced binary is `ELF 64-bit ARM aarch64 ... interpreter /usr/lib/ldqnx-64.so.2`, i.e. a real QNX 8.0 target binary.
+- Committed copies of the logs: `verify/evidence/`. See `verify/VERIFIED.md`. New runs write to `verify/logs/`.

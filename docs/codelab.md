@@ -125,4 +125,4 @@ The Markdown brief also drops straight into `projects/<package>/` of QNX's [qnx-
 - The real-time section turns a port into a better QNX citizen: use pulses and timers instead of sleeps, and message passing instead of sockets.
 - `--scaffold` plus `qnx/build.sh` gives you a QNX SDP 8.0 build with the fixes already applied.
 
-> Status note: the analysis steps (1–5, 7) were tested end to end. The SDP build commands in step 6 follow standard SDP 8.0 conventions and are being verified on a licensed SDP.
+> Status note: the analysis steps (1–5, 7) were tested end to end. The scaffold build in step 6 was run on QNX SDP 8.0 for `aarch64le` on 2026-11-12 with cJSON and libmodbus; see `verify/VERIFIED.md`.

@@ -128,7 +128,7 @@ Outputs:
 
 Fixes the brief implies are wired in automatically: `-DCMAKE_C_STANDARD=99`, `-lsocket`, `-lregex`, and the stack size.
 
-**Status: the scaffold follows standard SDP 8.0 conventions but has not yet been run against a licensed SDP.** See *Verification status* below.
+**Status: verified on real QNX SDP 8.0 (2026-11-12).** The generated scaffolds cross-built cJSON and libmodbus for `aarch64le` with `qcc`. Logs: [`verify/VERIFIED.md`](verify/VERIFIED.md).
 
 ## Verification status
 
@@ -138,8 +138,8 @@ Fixes the brief implies are wired in automatically: `-DCMAKE_C_STANDARD=99`, `-l
 | Backtest numbers | Reproducible from public GitHub data with the scripts in `bench/` |
 | Python 3.10 and 3.15 | Test suite passes on both |
 | In-browser scanner (Pyodide) | Tested: cJSON scanned in 6 s with the same result as the CLI |
-| Verification harness (`verify/`) | x86_64 Ubuntu container on Apple Silicon (colima + Rosetta) tested up to scan and scaffold |
-| Scaffold builds on QNX SDP 8.0 | **Pending.** `verify/install-sdp.sh` + `verify/build-ports.sh` will run with a QNX Everywhere license before submission |
+| Verification harness (`verify/`) | x86_64 Ubuntu container on Apple Silicon (colima + Rosetta) tested end to end: scan, scaffold, SDP install, cross-build |
+| Scaffold builds on QNX SDP 8.0 | **Done, 2026-11-12.** cJSON and libmodbus build for `aarch64le`; build logs and ELF listings in [`verify/evidence/`](verify/evidence/). The binaries were cross-built, not executed on a QNX target |
 
 ## Testing
 

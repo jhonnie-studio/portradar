@@ -1,0 +1,4 @@
+cJSON: readiness 97/100 (grade A), ~0.9 h, 4 blockers, 5 findings in 4 of 106 files, 0 real-time upgrades
+  [blocker] QNX101 C89/C90 standard forced (4)
+  [review ] QNX107 Tests are not installed (1)
+wrote /logs/cJSON-brief/report.html, PORTING-BRIEF.md, brief.json, qnx/

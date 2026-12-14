@@ -1,0 +1,4 @@
+libmodbus: readiness 99/100 (grade A), ~0.2 h, 0 blockers, 2 findings in 2 of 24 files, 2 real-time upgrades
+  [link   ] QNX105 Sockets need libsocket (1)
+  [review ] QNX026 Platform list without QNX (1)
+wrote /logs/libmodbus-brief/report.html, PORTING-BRIEF.md, brief.json, qnx/

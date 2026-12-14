@@ -9,7 +9,7 @@ fi
 ARCH="${1:-aarch64le}"
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(dirname "$HERE")
 mkdir -p "$HERE/logs"
-docker run --rm --platform linux/amd64 -v qnx800:/root/qnx800 -v "$ROOT":/portradar -v "$HERE/logs":/logs portradar-qnx sh -c "
+docker run --rm --platform linux/amd64 -v qnx800:/root/qnx800 -v qnxhome:/root/.qnx -v "$ROOT":/portradar -v "$HERE/logs":/logs portradar-qnx bash -c "
   set -e; . /root/qnx800/qnxsdp-env.sh; cd /work
   for repo in DaveGamble/cJSON stephane/libmodbus; do
     name=\${repo#*/}; git clone -q --depth 1 https://github.com/\$repo \$name
